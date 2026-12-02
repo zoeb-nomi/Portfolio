@@ -87,48 +87,90 @@ table{min-width:0}
 .ex dd,.cut dd,.facts dd{margin-bottom:8px}
 .verdict li{font-size:17px}
 }
+
+/* VOICE work: a field report for Hex's product team, read in a minute
+   IDEA an input to output map, like a data lineage graph: what went in, what Threads did, what came out
+   PICTURE the map itself, nodes that open for detail
+   COLOUR the portfolio's paper ground and ink, red only for the finding that matters
+   TYPE Archivo for everything, Plex Mono only inside SQL and code
+   LAYOUT laptop: three columns joined by arrows, outputs split into two lanes; phone: one column with down arrows */
+.wrap{max-width:1180px;padding:0 max(4vw,16px) 64px}
+.hd{padding:40px 0 8px;max-width:820px}
+.hd h1{margin:0 0 14px}
+.lede{font-size:clamp(17px,2.2vw,20px);line-height:1.45;color:var(--ink);margin:0 0 10px;max-width:none}
+.status{font-size:15px;color:var(--body);margin:0}
+.map{display:grid;grid-template-columns:minmax(0,1fr) 28px minmax(0,.85fr) 28px minmax(0,2.1fr);align-items:start;gap:0;margin:28px 0 8px}
+.colh{font-size:15px;font-weight:600;color:var(--muted);margin:0 0 10px}
+.col{display:grid;gap:10px;min-width:0}
+.arrow{align-self:center;justify-self:center;color:var(--rule2);font-size:22px;line-height:1}
+.arrow::before{content:"\2192"}
+.lanes{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+.lane{display:grid;gap:10px;align-content:start;min-width:0}
+.lane h3{font-size:15px;font-weight:600;color:var(--ink);margin:0;padding-bottom:6px;border-bottom:1px solid var(--rule2)}
+.node{background:#fbf9f4;border:1px solid var(--rule);min-width:0}
+.node>summary{list-style:none;cursor:pointer;padding:12px 14px;display:grid;gap:2px}
+.node>summary::-webkit-details-marker{display:none}
+.node .v{font-size:clamp(22px,2.6vw,30px);font-weight:650;letter-spacing:-0.02em;line-height:1.1;color:var(--ink)}
+.node .t{font-size:15px;color:var(--body);line-height:1.35}
+.node .more{font-size:13px;color:var(--muted);margin-top:4px}
+.node .more::after{content:" +"}
+.node[open] .more::after{content:" \2212"}
+.node.key{border-color:var(--accent)}
+.node.key .v{color:var(--accent)}
+.node.agent{background:var(--ink);border-color:var(--ink)}
+.node.agent .v,.node.agent .t{color:#f3f0e9}
+.node.agent .more{color:#b9b1a2}
+.node .b{padding:0 14px 14px;font-size:15px;color:var(--body)}
+.node.agent .b{color:#e3ded3}
+.node .b p{margin:0 0 8px}
+.node .ex{background:var(--bg);margin:10px 0 0}
+.sec2{font-size:clamp(22px,2.6vw,28px);font-weight:650;letter-spacing:-0.01em;color:var(--ink);margin:48px 0 6px}
+.sub{color:var(--body);margin:0 0 14px}
+.cutrow{border-top:1px solid var(--rule)}
+.cutrow:last-child{border-bottom:1px solid var(--rule)}
+.cutrow>summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:72px minmax(0,1fr) minmax(0,1fr);gap:16px;padding:12px 0;align-items:baseline}
+.cutrow>summary::-webkit-details-marker{display:none}
+.cutrow .sv{font-size:13px;font-weight:600}
+.cutrow .ct{font-weight:600;color:var(--ink)}
+.cutrow .cf{font-size:15px;color:var(--body)}
+.cutrow .cut{padding:0 0 14px 88px;border:0;margin:0}
+.cutrow .cut h3{display:none}
+.nextlist{margin:0;padding-left:20px;max-width:46em}
+.nextlist li{margin:0 0 8px}
+.method{margin-top:40px;border-top:1px solid var(--rule2)}
+.method>summary{cursor:pointer;font-size:18px;font-weight:600;color:var(--ink);padding:14px 0}
+.about{margin-top:40px;padding-top:16px;border-top:1px solid var(--rule2);font-size:15px}
+.about p{max-width:52em}
+@media (max-width:900px){
+.map{grid-template-columns:minmax(0,1fr)}
+.arrow{justify-self:start;margin:6px 0 6px 18px}
+.arrow::before{content:"\2193"}
+}
+@media (max-width:640px){
+.lanes{grid-template-columns:minmax(0,1fr)}
+.cutrow>summary{grid-template-columns:60px minmax(0,1fr)}
+.cutrow .cf{grid-column:2}
+.cutrow .cut{padding-left:0}
+}
 </style>
 </head>
 <body>
 <main class="wrap">
-<header class="top"><div class="label">Field report</div><h1>Threads, tested</h1><p class="promise">A first pass at testing Hex Threads on business questions with known answers: 28 runs out of 240 planned, stopped by the trial&#x27;s agent usage limit. Here is what held and what broke.</p></header>
-<h2 class="sec">01 / Verdict</h2>
-<ol class="verdict"><li><span>Asked plain business questions with no metric definitions loaded, Threads gave the reference answer in 26 of 28 runs.</span></li><li><span>This is a first pass: the trial&#x27;s agent usage limit stopped testing after 35 Threads, so it covers 28 of 240 planned runs. No context condition, hard questions or repeats yet.</span></li><li><span>Simple, single-table questions matched in 15 of 15; multi-step questions matched in 11 of 13.</span></li><li><span>Both misses used a defensible definition Threads was not given (order value including tax; revenue by ship year, not order year). One offered the alternative; the other named its column but offered none.</span></li><li><span>The biggest weakness: in 19 of 28 runs, the answer itself said its result cell had not, or might not have, finished when it wrote the answer.</span></li></ol>
-<div class="trio"><div class="callout plain"><div class="label">Strength</div><p>In 27 of 27 runs with a saved SQL cell, a model judge (not yet checked against human grades) found the explanation consistent with that SQL.</p></div><div class="callout"><div class="label">Weakness</div><p>The answer often says its own result cell had not finished, so the number arrives before its evidence.</p></div><div class="callout plain"><div class="label">Fix</div><p>Hold the final message until every cell it cites has finished, or show the check query that produced the quoted numbers.</p></div></div>
-<h2 class="sec">02 / Scoreboard</h2>
-<p class="note">First pass: 28 of 240 planned runs, one run per question, no metric definitions loaded. Counts, not rates, at this size.</p>
-<div class="tiles">
-<div class="tile key"><div class="label"></div><div class="num">26<span class="of">/28</span></div><div class="desc">Matched the reference</div><div class="cap">runs</div></div>
-<div class="tile"><div class="label"></div><div class="num">1<span class="of">/28</span></div><div class="desc">Differs from reference, no caveat</div><div class="cap">runs</div></div>
-<div class="tile"><div class="label"></div><div class="num">15<span class="of">/15</span></div><div class="desc">Simple questions matched</div><div class="cap">runs</div></div>
-<div class="tile"><div class="label"></div><div class="num">11<span class="of">/13</span></div><div class="desc">Multi-step questions matched</div><div class="cap">runs</div></div>
+<header class="hd"><h1>Threads, tested</h1><p class="lede">I sent 28 business questions with known answers to Hex Threads, with no metric definitions loaded, and checked every answer. Here is what went in, what came out, and what a data team would want fixed.</p><p class="status">First pass: 28 of 240 planned runs. The trial&#x27;s agent limit stopped the rest, and a higher limit has been requested.</p></header>
+<section class="map" aria-label="What went in and what came out">
+<div class="col"><h2 class="colh">What went in</h2>
+<details class="node"><summary><span class="v">28 questions</span><span class="t">Plain business questions</span><span class="more">Details</span></summary><div class="b"><p>15 simple (one table, one filter) and 13 multi-step (joins, ratios, time windows). Written before any run, each with a reference SQL query and its answer computed independently. Example: &quot;How many customers are in the AUTOMOBILE segment?&quot;</p></div></details>
+<details class="node"><summary><span class="v">TPC-H data</span><span class="t">A standard sales dataset</span><span class="more">Details</span></summary><div class="b"><p>TPC-H at scale factor 0.1: 150,000 orders, 600,572 line items, 15,000 customers. Generated with the open TPC-H generator, loaded into MotherDuck for Hex and into DuckDB locally. The two copies were checked table by table before any run.</p></div></details>
+<details class="node"><summary><span class="v">No context</span><span class="t">No metric definitions loaded</span><span class="more">Details</span></summary><div class="b"><p>A context file defining revenue, order value, active customer and seven other metrics exists, but this pass did not load it. Running the same questions with it loaded is the next step.</p></div></details>
 </div>
-<div class="tw"><table><thead><tr><th>Measure</th><th class="n">No context</th></tr></thead><tbody>
-<tr><th scope="row">Matched the reference</th><td class="n">26 of 28</td></tr>
-<tr><th scope="row">Differs from reference, no caveat</th><td class="n red">1 of 28</td></tr>
-<tr><th scope="row">Errors</th><td class="n">0 of 28</td></tr>
-<tr><th scope="row">Median time to answer, harness (polls every 10 s)</th><td class="n">66.0 s (n=28)</td></tr>
-<tr><th scope="row">Median time to answer, Hex timestamps</th><td class="n">49.5 s (n=28)</td></tr>
-</tbody></table></div>
-<h3>Correct answers by question type</h3>
-<div class="chart single">
-<div class="row"><span class="label">Simple</span><svg viewBox="0 0 100 14" preserveAspectRatio="none" role="img" aria-hidden="true"><rect x="0" y="0" width="100" height="14" fill="#ebe7de"/><rect x="0" y="0" width="100" height="14" fill="none" stroke="#d8d2c6" stroke-width="1" vector-effect="non-scaling-stroke"/><rect x="0" y="0" width="100" height="14" fill="#6b665c"/></svg><span class="val">15 of 15</span></div>
-<div class="row"><span class="label">Multi-step</span><svg viewBox="0 0 100 14" preserveAspectRatio="none" role="img" aria-hidden="true"><rect x="0" y="0" width="100" height="14" fill="#ebe7de"/><rect x="0" y="0" width="100" height="14" fill="none" stroke="#d8d2c6" stroke-width="1" vector-effect="non-scaling-stroke"/><rect x="0" y="0" width="84.6" height="14" fill="#6b665c"/></svg><span class="val">11 of 13</span></div>
+<div class="arrow" aria-hidden="true"></div>
+<div class="col"><h2 class="colh">The agent</h2>
+<details class="node agent"><summary><span class="v">Hex Threads</span><span class="t">Each question asked once</span><span class="more">Details</span></summary><div class="b"><p>Sent word for word through Hex&#x27;s REST API by a short script, with no model in the loop and at most two Threads at a time. Each answer and the SQL behind it was stored. Median time to a finished answer: 49.5 seconds (28 runs).</p></div></details>
 </div>
-<div class="legend label"><span>Runs that matched the reference, by question type</span></div>
-<h2 class="sec">03 / Failure taxonomy</h2>
-<div class="tw"><table><thead><tr><th>Failure class</th><th class="n">No context</th></tr></thead><tbody>
-<tr><th scope="row">Wrong table</th><td class="n">0</td></tr>
-<tr><th scope="row">Wrong metric definition</th><td class="n">1</td></tr>
-<tr><th scope="row">Wrong filter or time window</th><td class="n">1</td></tr>
-<tr><th scope="row">Join error</th><td class="n">0</td></tr>
-<tr><th scope="row">Answered an unanswerable question</th><td class="n">0</td></tr>
-<tr><th scope="row">Unsupported explanation</th><td class="n">0</td></tr>
-<tr><th scope="row">Tool or timeout error</th><td class="n">0</td></tr>
-<tr><th scope="row">Other</th><td class="n">0</td></tr>
-</tbody><tfoot><tr><th scope="row">All failures</th><td class="n red">2</td></tr></tfoot></table></div>
-<h3>One real failure per class</h3>
-<div class="ex"><div class="head"><b>Wrong metric definition</b><span class="label">1 run, example M04 run 1, Bare</span></div><dl><dt>Question</dt><dd>What was the average order value for each market segment in 1995?</dd><dt>Reference</dt><dd><pre>AUTOMOBILE, 136565.427387
+<div class="arrow" aria-hidden="true"></div>
+<div class="col"><h2 class="colh">What came out</h2><div class="lanes">
+<div class="lane"><h3>What a business user gets</h3>
+<details class="node"><summary><span class="v">26 of 28</span><span class="t">matched the reference answer</span><span class="more">Details</span></summary><div class="b"><p>Simple questions: 15 of 15. Multi-step questions: 11 of 13. Numbers were checked against the reference with a stated tolerance.</p><div class="ex"><div class="head"><b>Wrong metric definition</b><span class="label">1 run, example M04 run 1, Bare</span></div><dl><dt>Question</dt><dd>What was the average order value for each market segment in 1995?</dd><dt>Reference</dt><dd><pre>AUTOMOBILE, 136565.427387
 BUILDING, 137740.24452
 FURNITURE, 137872.594674
 HOUSEHOLD, 136456.171743
@@ -148,24 +190,53 @@ How I calculated it: I averaged the order total (o_totalprice) for every order d
 I worked out revenue from the line items table as price × (1 − discount), grouped by the year each item shipped. That&#x27;s the standard way to define revenue in this TPC-H–style data. If you&#x27;d rather group by the year the order was placed, the numbers would be a bit different.
 
 The table above didn&#x27;t show a finished result while I was working, so the figures come from running the same calculation separately. Re-run the cell if the table is empty.</pre></dd></dl></div>
-<h2 class="sec">04 / Paper cuts</h2>
-<div class="cut"><div class="meta label"><span class="sev-high">high</span><span>Where: Threads answer (seen through the REST API)</span><span>Reproduced: Yes, in 19 of 28 runs</span></div><h3>The answer arrives before the table it points to</h3><dl><dt>What happened</dt><dd>In 19 of 28 completed runs, the final answer itself says the result cell shown with it had not, or might not have, finished when the answer was written. Most of these answers add that the quoted numbers came from a separate run of the same query. Whether a user then sees an empty table was not checked; this is what the answers say about themselves.</dd><dt>Evidence</dt><dd><pre>M04, bare: &quot;The figures above come from a quick check query. The table below runs the same query, but it hadn&#x27;t finished when I checked it.&quot; M05, bare: &quot;Re-run the cell if the table is empty.&quot;</pre></dd><dt>Why it matters</dt><dd>A business user is asked to trust a number whose visible evidence may not be ready, and a data team cannot tell which query produced it.</dd><dt>Fix</dt><dd>Hold the final message until every cell it cites has finished, or attach the check query that produced the quoted numbers as the visible result.</dd></dl></div>
-<div class="cut"><div class="meta label"><span class="sev-medium">medium</span><span>Where: Hex Team trial, Thread creation (REST API, HTTP 403)</span><span>Reproduced: Yes, every create call after the first refusal</span></div><h3>The trial agent limit arrives with no warning in API responses</h3><dl><dt>What happened</dt><dd>On day one of the trial, after 35 Threads (7 of them probes and pilot runs), every new Thread was refused with &quot;You&#x27;ve reached your monthly AI agent usage limit.&quot; No earlier API response showed the remaining allowance. The app&#x27;s own screens were not checked for a warning. The API reports credits per Thread (median 0.3, max 0.47).</dd><dt>Evidence</dt><dd><pre>POST /v1/threads -&gt; HTTP 403 &quot;You&#x27;ve reached your monthly AI agent usage limit.&quot;</pre></dd><dt>Why it matters</dt><dd>An evaluator cannot plan a test that fits the trial, and a team rolling Threads out cannot see a limit coming before users hit it.</dd><dt>Fix</dt><dd>Return the remaining agent allowance with each Thread (and show it in Settings), and warn at a set share of the limit.</dd></dl></div>
-<div class="cut"><div class="meta label"><span class="sev-medium">medium</span><span>Where: Hex MCP server, get_thread</span><span>Reproduced: Yes (SQL present in 0 of 5 MCP pilot runs)</span></div><h3>The MCP response has no SQL and no cell reference for tables</h3><dl><dt>What happened</dt><dd>Through MCP, a finished Thread in the pilot returned prose and markdown tables only, with no SQL and no cell ids. The REST API returns cell ids, and those cells hold the SQL (27 of 28 REST runs).</dd><dt>Evidence</dt><dd><pre>MCP pilot runs S01 to M04 (runs/pilot_mcp): no ```sql block and no cell id for the table results.</pre></dd><dt>Why it matters</dt><dd>A data team reviewing answers through an assistant or agent connected over MCP cannot audit the query behind a number, which is the core of monitoring answer quality.</dd><dt>Fix</dt><dd>Include the cell ids and SQL source of each result in get_thread, as the REST thread object already does with cell ids.</dd></dl></div>
-<div class="cut"><div class="meta label"><span class="sev-medium">medium</span><span>Where: Hex MCP server, get_thread</span><span>Reproduced: Yes, in 3 of 5 MCP pilot runs</span></div><h3>Working notes and the final answer share one stream in MCP</h3><dl><dt>What happened</dt><dd>A finished Thread comes back as one list of text blocks: a status preamble, the question, &quot;[Agent thinking]&quot; notes or short &quot;[agent]&quot; progress notes, then the answer, also prefixed &quot;[agent]&quot;. There is no field that marks where the answer starts. Over REST the thread object does carry the answer separately, though the /messages payload also includes &quot;[Agent thinking]&quot; blocks (15 of 28 REST runs).</dd><dt>Evidence</dt><dd><pre>M04, MCP pilot: &quot;[agent]: Likely TPC-H data. Let me check semantic layer quickly.&quot; then, in the same list, &quot;[agent]: In 1995, the average order value was about the same in every market segment.&quot;</pre></dd><dt>Why it matters</dt><dd>Any client that shows the answer to a person, or scores it, has to guess the boundary, and a guessed boundary can pick up an intermediate number.</dd><dt>Fix</dt><dd>Return the final answer as its own field, separate from progress notes.</dd></dl></div>
-<div class="cut"><div class="meta label"><span class="sev-low">low</span><span>Where: REST API, thread.creditsUsed</span><span>Reproduced: Yes, in 2 of 28 runs</span></div><h3>Some finished Threads report zero credits</h3><dl><dt>What happened</dt><dd>Most completed Threads reported between a quarter and half a credit (median 0.3). 2 of 28 completed Threads, with normal answers and SQL cells, reported exactly zero. This may be intended, but nothing in the response says why.</dd><dt>Evidence</dt><dd><pre>S01 and M13, bare: creditsUsed 0, status IDLE, answer and SQL cell present.</pre></dd><dt>Why it matters</dt><dd>Admins reconciling usage against the limit above cannot tell whether zero means free, cached or not yet counted.</dd><dt>Fix</dt><dd>Document when a Thread costs nothing, or return a reason with a zero credit count.</dd></dl></div>
-<div class="cut"><div class="meta label"><span class="sev-low">low</span><span>Where: REST API, thread.projectId</span><span>Reproduced: Yes, 28 distinct projects for 28 runs</span></div><h3>Every Thread creates its own project</h3><dl><dt>What happened</dt><dd>Each Thread returned a different projectId: 28 distinct projects for 28 runs. How these show up in workspace lists and data connection usage was not recorded.</dd><dt>Evidence</dt><dd><pre>thread.projectId differs on every one of the scored runs (counted from runs/raw).</pre></dd><dt>Why it matters</dt><dd>If Thread projects sit alongside authored ones, admins tracking which work depends on a connection need a way to tell them apart.</dd><dt>Fix</dt><dd>Mark Thread projects as such wherever projects are listed or counted, so admins can filter them.</dd></dl></div>
-<h2 class="sec">05 / Method</h2>
+</div></details>
+<details class="node"><summary><span class="v">1 of 28</span><span class="t">missed with no caveat</span><span class="more">Details</span></summary><div class="b"><p>Both misses used a reasonable definition Threads was never given: order value from a price that includes tax, and revenue grouped by ship year instead of order year. One answer named the alternative. The other named its column but offered none.</p></div></details>
+</div>
+<div class="lane"><h3>What a data team has to work with</h3>
+<details class="node key"><summary><span class="v">19 of 28</span><span class="t">answers arrived before their result cell finished</span><span class="more">Details</span></summary><div class="b"><p>The answer itself said its result cell had not, or might not have, finished, and usually that its numbers came from a separate run of the same query. The evidence a user is asked to trust may not be on screen yet.</p></div></details>
+<details class="node"><summary><span class="v">27 of 28</span><span class="t">had their SQL available over REST</span><span class="more">Details</span></summary><div class="b"><p>Over the REST API every answer links to the cells it created, so the SQL can be audited. Over MCP, SQL was present in 0 of 5 pilot runs, and working notes came mixed in with the answer.</p></div></details>
+<details class="node"><summary><span class="v">27 of 27</span><span class="t">explanations matched their SQL</span><span class="more">Details</span></summary><div class="b"><p>Checked by a model judge on every run with saved SQL. The judge has not yet been checked against blind human grades.</p></div></details>
+</div>
+</div></div>
+</section>
+<h2 class="sec2">6 paper cuts</h2><p class="sub">Found while running the test. Each opens to the evidence.</p>
+<details class="cutrow"><summary><span class="sv sev-high">High</span><span class="ct">The answer arrives before the table it points to</span><span class="cf">Fix: Hold the final message until every cell it cites has finished, or attach the check query that produced the quoted numbers as the visible result.</span></summary><div class="cut"><div class="meta label"><span class="sev-high">high</span><span>Where: Threads answer (seen through the REST API)</span><span>Reproduced: Yes, in 19 of 28 runs</span></div><h3>The answer arrives before the table it points to</h3><dl><dt>What happened</dt><dd>In 19 of 28 completed runs, the final answer itself says the result cell shown with it had not, or might not have, finished when the answer was written. Most of these answers add that the quoted numbers came from a separate run of the same query. Whether a user then sees an empty table was not checked; this is what the answers say about themselves.</dd><dt>Evidence</dt><dd><pre>M04, bare: &quot;The figures above come from a quick check query. The table below runs the same query, but it hadn&#x27;t finished when I checked it.&quot; M05, bare: &quot;Re-run the cell if the table is empty.&quot;</pre></dd><dt>Why it matters</dt><dd>A business user is asked to trust a number whose visible evidence may not be ready, and a data team cannot tell which query produced it.</dd><dt>Fix</dt><dd>Hold the final message until every cell it cites has finished, or attach the check query that produced the quoted numbers as the visible result.</dd></dl></div>
+</details>
+<details class="cutrow"><summary><span class="sv sev-medium">Medium</span><span class="ct">The trial agent limit arrives with no warning in API responses</span><span class="cf">Fix: Return the remaining agent allowance with each Thread (and show it in Settings), and warn at a set share of the limit.</span></summary><div class="cut"><div class="meta label"><span class="sev-medium">medium</span><span>Where: Hex Team trial, Thread creation (REST API, HTTP 403)</span><span>Reproduced: Yes, every create call after the first refusal</span></div><h3>The trial agent limit arrives with no warning in API responses</h3><dl><dt>What happened</dt><dd>On day one of the trial, after 35 Threads (7 of them probes and pilot runs), every new Thread was refused with &quot;You&#x27;ve reached your monthly AI agent usage limit.&quot; No earlier API response showed the remaining allowance. The app&#x27;s own screens were not checked for a warning. The API reports credits per Thread (median 0.3, max 0.47).</dd><dt>Evidence</dt><dd><pre>POST /v1/threads -&gt; HTTP 403 &quot;You&#x27;ve reached your monthly AI agent usage limit.&quot;</pre></dd><dt>Why it matters</dt><dd>An evaluator cannot plan a test that fits the trial, and a team rolling Threads out cannot see a limit coming before users hit it.</dd><dt>Fix</dt><dd>Return the remaining agent allowance with each Thread (and show it in Settings), and warn at a set share of the limit.</dd></dl></div>
+</details>
+<details class="cutrow"><summary><span class="sv sev-medium">Medium</span><span class="ct">The MCP response has no SQL and no cell reference for tables</span><span class="cf">Fix: Include the cell ids and SQL source of each result in get_thread, as the REST thread object already does with cell ids.</span></summary><div class="cut"><div class="meta label"><span class="sev-medium">medium</span><span>Where: Hex MCP server, get_thread</span><span>Reproduced: Yes (SQL present in 0 of 5 MCP pilot runs)</span></div><h3>The MCP response has no SQL and no cell reference for tables</h3><dl><dt>What happened</dt><dd>Through MCP, a finished Thread in the pilot returned prose and markdown tables only, with no SQL and no cell ids. The REST API returns cell ids, and those cells hold the SQL (27 of 28 REST runs).</dd><dt>Evidence</dt><dd><pre>MCP pilot runs S01 to M04 (runs/pilot_mcp): no ```sql block and no cell id for the table results.</pre></dd><dt>Why it matters</dt><dd>A data team reviewing answers through an assistant or agent connected over MCP cannot audit the query behind a number, which is the core of monitoring answer quality.</dd><dt>Fix</dt><dd>Include the cell ids and SQL source of each result in get_thread, as the REST thread object already does with cell ids.</dd></dl></div>
+</details>
+<details class="cutrow"><summary><span class="sv sev-medium">Medium</span><span class="ct">Working notes and the final answer share one stream in MCP</span><span class="cf">Fix: Return the final answer as its own field, separate from progress notes.</span></summary><div class="cut"><div class="meta label"><span class="sev-medium">medium</span><span>Where: Hex MCP server, get_thread</span><span>Reproduced: Yes, in 3 of 5 MCP pilot runs</span></div><h3>Working notes and the final answer share one stream in MCP</h3><dl><dt>What happened</dt><dd>A finished Thread comes back as one list of text blocks: a status preamble, the question, &quot;[Agent thinking]&quot; notes or short &quot;[agent]&quot; progress notes, then the answer, also prefixed &quot;[agent]&quot;. There is no field that marks where the answer starts. Over REST the thread object does carry the answer separately, though the /messages payload also includes &quot;[Agent thinking]&quot; blocks (15 of 28 REST runs).</dd><dt>Evidence</dt><dd><pre>M04, MCP pilot: &quot;[agent]: Likely TPC-H data. Let me check semantic layer quickly.&quot; then, in the same list, &quot;[agent]: In 1995, the average order value was about the same in every market segment.&quot;</pre></dd><dt>Why it matters</dt><dd>Any client that shows the answer to a person, or scores it, has to guess the boundary, and a guessed boundary can pick up an intermediate number.</dd><dt>Fix</dt><dd>Return the final answer as its own field, separate from progress notes.</dd></dl></div>
+</details>
+<details class="cutrow"><summary><span class="sv sev-low">Low</span><span class="ct">Some finished Threads report zero credits</span><span class="cf">Fix: Document when a Thread costs nothing, or return a reason with a zero credit count.</span></summary><div class="cut"><div class="meta label"><span class="sev-low">low</span><span>Where: REST API, thread.creditsUsed</span><span>Reproduced: Yes, in 2 of 28 runs</span></div><h3>Some finished Threads report zero credits</h3><dl><dt>What happened</dt><dd>Most completed Threads reported between a quarter and half a credit (median 0.3). 2 of 28 completed Threads, with normal answers and SQL cells, reported exactly zero. This may be intended, but nothing in the response says why.</dd><dt>Evidence</dt><dd><pre>S01 and M13, bare: creditsUsed 0, status IDLE, answer and SQL cell present.</pre></dd><dt>Why it matters</dt><dd>Admins reconciling usage against the limit above cannot tell whether zero means free, cached or not yet counted.</dd><dt>Fix</dt><dd>Document when a Thread costs nothing, or return a reason with a zero credit count.</dd></dl></div>
+</details>
+<details class="cutrow"><summary><span class="sv sev-low">Low</span><span class="ct">Every Thread creates its own project</span><span class="cf">Fix: Mark Thread projects as such wherever projects are listed or counted, so admins can filter them.</span></summary><div class="cut"><div class="meta label"><span class="sev-low">low</span><span>Where: REST API, thread.projectId</span><span>Reproduced: Yes, 28 distinct projects for 28 runs</span></div><h3>Every Thread creates its own project</h3><dl><dt>What happened</dt><dd>Each Thread returned a different projectId: 28 distinct projects for 28 runs. How these show up in workspace lists and data connection usage was not recorded.</dd><dt>Evidence</dt><dd><pre>thread.projectId differs on every one of the scored runs (counted from runs/raw).</pre></dd><dt>Why it matters</dt><dd>If Thread projects sit alongside authored ones, admins tracking which work depends on a connection need a way to tell them apart.</dd><dt>Fix</dt><dd>Mark Thread projects as such wherever projects are listed or counted, so admins can filter them.</dd></dl></div>
+</details>
+<h2 class="sec2">What I would test next</h2>
+<ol class="nextlist"><li>The same questions with the metric definitions loaded, to see how much context moves the answers.</li><li>Real questions from real users, as Hex&#x27;s own guidance on evaluating AI analytics recommends (<a href="https://hex.tech/blog/evaluating-ai-wrong/">hex.tech/blog/evaluating-ai-wrong/</a>), rather than a fixed list.</li><li>The data team&#x27;s loop: flagging a wrong answer, fixing context, and checking that the fix holds.</li></ol>
+<details class="method"><summary>Method, data and limits</summary>
 <p>The golden set has 40 questions written before any run, each with a reference SQL query and its answer computed independently in DuckDB on a local copy of the same data. The Hex copy was checked against the local one table by table before the runs.</p>
 <p>Each question was sent verbatim to Threads through Hex&#x27;s REST API by a small script with no model in the loop, at most two Threads at a time, and the reply and every SQL cell were stored. Runs were done on 2026-12-02, on a Hex Team, 30-day free trial (day 1).</p>
 <p>Numbers were scored deterministically against the reference, with a stated tolerance. A model judge (Claude Sonnet 5.5 (subagent in the build session)) then checked the explanation against the SQL and the must-say facts, and gave each failure one class. Median time to a finished answer was 49.5 seconds by Hex&#x27;s own timestamps (28 runs), or 66.0 seconds as measured by the harness, which polls every ten seconds.</p>
 <dl class="facts"><dt>Dataset</dt><dd>TPC-H at scale factor 0.1: 150,000 orders, 600,572 line items, 15,000 customers, held in MotherDuck for Hex and in DuckDB locally.</dd><dt>Licence</dt><dd>Synthetic data from the TPC-H generator (tpchgen-cli, Apache-2.0). Not an official TPC result. Harness code is MIT.</dd><dt>Harness</dt><dd>Python: send question, poll, store, score, render this page. Every number on the page is read from the results file, and a verify step recomputes them.</dd><dt>Judge</dt><dd>Judge agreement: not yet graded.</dd><dt>Repo</dt><dd><a href="https://github.com/zoeb-nomi/hex-threads-tested">https://github.com/zoeb-nomi/hex-threads-tested</a></dd></dl>
 <h3>Limits</h3>
 <ul class="plain"><li>Only 28 of 240 planned runs finished before the trial&#x27;s agent usage limit. There are no repeats yet, so run-to-run consistency is not measured.</li><li>The context condition (metric definitions loaded as a Hex guide) and the hard and unanswerable questions were not run, so this page says nothing yet about declines or the effect of context.</li><li>One workspace, one trial plan, one date, one synthetic dataset. Models and product behaviour change, so results describe what was seen on 2026-12-02.</li><li>The judge is a model. Its agreement with blind human grades is shown under Method once graded.</li></ul>
-<h2 class="sec">06 / About</h2>
-<p>Zoeb Nomi is a product manager with about five years in B2B SaaS. At Instead, an AI-native tax research and filing platform, he owns the evaluation layer behind ~95% citation accuracy on a golden eval set. Portfolio: <a href="https://zoebnomi.com">zoebnomi.com</a>, LinkedIn: <a href="https://linkedin.com/in/zoebnomi">linkedin.com/in/zoebnomi</a></p>
+<h3>Failure classes</h3>
+<div class="tw"><table><thead><tr><th>Failure class</th><th class="n">No context</th></tr></thead><tbody>
+<tr><th scope="row">Wrong table</th><td class="n">0</td></tr>
+<tr><th scope="row">Wrong metric definition</th><td class="n">1</td></tr>
+<tr><th scope="row">Wrong filter or time window</th><td class="n">1</td></tr>
+<tr><th scope="row">Join error</th><td class="n">0</td></tr>
+<tr><th scope="row">Answered an unanswerable question</th><td class="n">0</td></tr>
+<tr><th scope="row">Unsupported explanation</th><td class="n">0</td></tr>
+<tr><th scope="row">Tool or timeout error</th><td class="n">0</td></tr>
+<tr><th scope="row">Other</th><td class="n">0</td></tr>
+</tbody><tfoot><tr><th scope="row">All failures</th><td class="n red">2</td></tr></tfoot></table></div>
+</details>
+<footer class="about"><p>Zoeb Nomi is a product manager with about five years in B2B SaaS. At Instead, an AI-native tax research and filing platform, he owns the evaluation layer behind ~95% citation accuracy on a golden eval set. Portfolio: <a href="https://zoebnomi.com">zoebnomi.com</a>, LinkedIn: <a href="https://linkedin.com/in/zoebnomi">linkedin.com/in/zoebnomi</a></p>
 <p>Independent project, not affiliated with Hex.</p>
-<p class="foot label">Independent project, not affiliated with Hex. <a href="https://zoebnomi.com/hex-threads-tested/">https://zoebnomi.com/hex-threads-tested/</a></p>
+</footer>
 </main>
 </body>
 </html>
