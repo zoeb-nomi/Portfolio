@@ -16,3 +16,5 @@
   Cache-Control: public, max-age=2592000
 /img/*
   Cache-Control: public, max-age=604800
+/hex-threads-tested/*
+  X-Robots-Tag: noindex, nofollow, noarchive
