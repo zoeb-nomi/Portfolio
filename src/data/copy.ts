@@ -118,7 +118,7 @@ export const meta = {
   home: {
     title: 'Zoeb Nomi · AI Product Manager for agents and LLM workflows',
     description:
-      'AI product manager at Instead, in Bengaluru. I ship multi-step AI workflows with the checks built in: evals, traces and guardrails. Public builds: TradeFrame and five eval harnesses.',
+      'AI product manager at Instead, in Bengaluru. I ship multi-step AI workflows with the checks built in: evals, traces and guardrails. Public builds: TradeFrame and six eval harnesses.',
   },
   builds: {
     title: 'Builds · Zoeb Nomi',
@@ -522,7 +522,7 @@ export const home = {
     ref: 'Fig. 0, four of the six bands.',
     why: 'Four of the six bands on the sheet came out of two builds below, CrossSource and screener-eval; the other two came out of mirror-eval, on the full ledger. A number means little without the system it checked. Every build is drawn the same way, so you can compare them.',
     closeLine:
-      'One system where the AI proposes and code decides, and three of my five eval harnesses. Every new build is added with the date I planned to ship it and the date I did.',
+      'One system where the AI proposes and code decides, and three of my six eval harnesses. Every new build is added with the date I planned to ship it and the date I did.',
     allLink: { label: 'All builds →', href: '/builds/' },
     hint: 'Select a row to open it.',
     next: { label: 'Next: the method, one step at a time', href: '#sec-how-i-work' },
@@ -534,7 +534,7 @@ export const home = {
     h2: 'Three harnesses, one method.',
     methodLine: 'Build the judge. Validate it blind against a human. Count what you can. Report the rest as bands.',
     standfirst:
-      'Five harnesses are listed above; three of them share one method and are compared here side by side: legal RAG citations, what AI search says about a person, and LLM résumé screeners. Each row is one harness: the question it answers, the number it stands on, and how it was run.',
+      'Six harnesses are listed above; three of them share one method and are compared here side by side: legal RAG citations, what AI search says about a person, and LLM résumé screeners. Each row is one harness: the question it answers, the number it stands on, and how it was run.',
     legend:
       '[judged] scored by an LLM judge that was checked against people · [counted] counted, no judge · [null] the judge failed its check, so the result is reported as bands.',
     ledgerLabel: 'Harnesses',
@@ -861,8 +861,8 @@ export const builds = {
   columns: { n: '#', build: 'Build', guarded: 'Guarded', measured: 'Measured', shipped: 'Shipped' },
   sections: {
     systems: { mark: '§1', label: 'Systems', note: 'agents, workflows, guarded automation', anchorId: 'systems' },
-    evals: { mark: '§2', label: 'Eval harnesses', note: 'five harnesses', anchorId: 'evals' },
-    method: { mark: '§3', label: 'Method', note: 'three of the five, compared', anchorId: 'method' },
+    evals: { mark: '§2', label: 'Eval harnesses', note: 'six harnesses', anchorId: 'evals' },
+    method: { mark: '§3', label: 'Method', note: 'three of the six, compared', anchorId: 'method' },
     contributions: { mark: '§4', label: 'Contributions', note: "pull requests to other people's tooling", anchorId: 'contributions' },
     shipping: { mark: '§5', label: 'Shipping numbers', note: 'since 10 Nov 2026', anchorId: 'shipping' },
   },
@@ -1205,7 +1205,7 @@ export const pipelineBuilds = {
   untracked: 'before ship-date tracking',
   noPlan: 'live · no planned date recorded',
   stats: [
-    { v: '7', u: 'builds', s: '1 system · 1 MCP server · 5 eval harnesses' },
+    { v: '8', u: 'builds', s: '1 system · 1 MCP server · 6 eval harnesses' },
     { v: '2', u: 'open pull requests', s: 'TaxCalcBench · eyecite' },
     { v: '12', u: 'items shipped by my agents', s: 'since 10 Nov 2026' },
   ],
@@ -4450,7 +4450,7 @@ export const work = {
   // the copy pack, these rows are cross-links, not third-party artefacts).
   openWork: {
     kicker: 'Public builds',
-    note: 'One guarded automation system and five eval harnesses, all with code.',
+    note: 'One guarded automation system and six eval harnesses, all with code.',
     ledgerLink: { label: 'All builds →', href: '/builds/' },
     items: [
       {
@@ -4993,7 +4993,7 @@ export const pipelineAbout = {
   },
   builds: {
     kicker: 'Public builds',
-    h2: 'One guarded system, five harnesses.',
+    h2: 'One guarded system, six harnesses.',
     rows: [
       { name: 'TradeFrame', kind: 'Guarded automation', value: 'AI proposes · code decides', href: '/builds/' },
       { name: 'CrossSource', kind: 'Eval harness · legal RAG', value: '0.981 → 0.994', href: '/crosssource/' },
@@ -5001,6 +5001,7 @@ export const pipelineAbout = {
       { name: 'mirror-eval', kind: 'Eval harness · AI search', value: 'v1.0', href: '/mirror-eval/' },
       { name: 'cheap-tier-legal-tax-hr', kind: 'Eval harness · 10-cent models', value: '1,414 items', href: '/notes/cheap-tier-workflows/' },
       { name: 'decisions-api-legal-quiz', kind: 'Eval harness · confidence', value: 'essay', href: '/writing/decisions-api-legal-quiz/' },
+      { name: 'Nothing Errored', kind: 'Eval harness · agent logs', value: '15 of 15 runs', href: '/nothing-errored/' },
     ],
     contributions: [
       { name: 'TaxCalcBench', kind: '101 cases audited', value: 'PR #157 · open', href: 'https://github.com/column-tax/tax-calc-bench/pull/157' },
