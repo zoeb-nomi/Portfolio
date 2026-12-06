@@ -5,12 +5,14 @@ interface Props {
   columns: string[];
   rows: { cells: string[]; win?: boolean[] }[];
   textCols?: number;
+  /** Narration anchor id (scripts/audio); a table needs a spoken version in pages.json. */
+  narr?: string;
 }
 
-const { caption, columns, rows, textCols = 1 } = Astro.props;
+const { caption, columns, rows, textCols = 1, narr } = Astro.props;
 ---
 
-<div class="tbl-wrap">
+<div class="tbl-wrap" data-narr={narr}>
   <table class="tbl">
     <caption>{caption}</caption>
     <thead><tr>{columns.map((c, i) => <th class={i >= textCols ? 'n' : undefined}>{c}</th>)}</tr></thead>

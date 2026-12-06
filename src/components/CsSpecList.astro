@@ -6,12 +6,16 @@ import type { Part } from '../lib/caseStudy';
 interface Props {
   items: { dt: string; parts: Part[] }[];
   label: string;
+  /** Two columns instead of three (four items read as a 2 x 2). */
+  two?: boolean;
+  /** Narration anchor id (scripts/audio); a list needs a spoken version in pages.json. */
+  narr?: string;
 }
 
-const { items, label } = Astro.props;
+const { items, label, two = false, narr } = Astro.props;
 ---
 
-<dl class="cs-spec-list full" data-stagger aria-label={label}>
+<dl class:list={['cs-spec-list', 'full', two && 'n4']} data-stagger aria-label={label} data-narr={narr}>
   {items.map((it) => (
     <div><dt>{it.dt}</dt><dd><CsParts parts={it.parts} /></dd></div>
   ))}

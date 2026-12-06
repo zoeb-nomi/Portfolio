@@ -3,12 +3,14 @@
 interface Props {
   label: string;
   long?: boolean;
+  /** Narration anchor id (scripts/audio). */
+  narr?: string;
 }
 
-const { label, long = false } = Astro.props;
+const { label, long = false, narr } = Astro.props;
 ---
 
 <div class:list={['cs-call', long && 'long']} data-reveal>
   <span class="lab red">{label}</span>
-  <p><slot /></p>
+  <p data-narr={narr}><slot /></p>
 </div>
