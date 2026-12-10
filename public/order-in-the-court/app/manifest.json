@@ -1,0 +1,26 @@
+{
+  "src/entry.jsx": {
+    "file": "oitc-COVF6qPM.js",
+    "name": "oitc",
+    "src": "src/entry.jsx",
+    "isEntry": true,
+    "css": [
+      "oitc-BsM1ORWu.css"
+    ],
+    "assets": [
+      "dbworker-9Dm1wajA.js"
+    ]
+  },
+  "_worker_dbworker-9Dm1wajA.js": {
+    "src": "src/dbworker.js",
+    "file": "dbworker-9Dm1wajA.js",
+    "assets": [
+      "sql-wasm-browser-Bu87Kycj.wasm",
+      "game-Dso_nd6Z.sqlite"
+    ],
+    "isWorkerEntry": true,
+    "name": "dbworker",
+    "isDynamicEntry": false,
+    "isWorker": true
+  }
+}

@@ -1,0 +1,156 @@
+---
+// /order-in-the-court/ : TEST PAGE (header proof, 10 Dec 2026). Not a real page; not for merge.
+// noindex, left out of the sitemap in astro.config.mjs, linked from nowhere.
+// A page head with one line and a Play button, then a full-width band. On click the page links the bundle's
+// stylesheet, imports its entry module and calls mount() on the band. Before the click it loads none of it.
+// The bundle is built elsewhere and copied to public/order-in-the-court/app/; its file names carry a hash, so the
+// page reads them from the bundle's own manifest at build time instead of typing them here.
+// Copy: `orderInTheCourtTest` in src/data/copy.ts. noindex. Motion: the kit's heading fade only.
+import { readFileSync } from 'node:fs';
+import path from 'node:path';
+import Base from '../../layouts/Base.astro';
+import { meta, orderInTheCourtTest as T } from '../../data/copy';
+
+const APP = '/order-in-the-court/app/';
+type ManifestEntry = { file: string; isEntry?: boolean; css?: string[] };
+const manifest: Record<string, ManifestEntry> = JSON.parse(
+  readFileSync(path.join(process.cwd(), 'public', APP, 'manifest.json'), 'utf8'),
+);
+const entry = Object.values(manifest).find((m) => m.isEntry);
+if (!entry) throw new Error('order-in-the-court: the bundle manifest has no entry');
+const entryUrl = APP + entry.file;
+const cssUrls = (entry.css ?? []).map((f) => APP + f).join(' ');
+---
+
+<Base
+  title={meta.orderInTheCourtTest.title}
+  description={meta.orderInTheCourtTest.description}
+  path="/order-in-the-court/"
+  ogImage="/og/home.png"
+  noindex
+>
+  <section class="page-head gut">
+    <div class="in">
+      <p class="kick">{T.kick}</p>
+      <h1 class="display split">{T.h1}</h1>
+      <p class="dek">{T.line}</p>
+      <div class="ctas oitc-ctas">
+        <button class="btn" type="button" data-oitc-play>
+          <span class="mi">{T.play}</span><span class="ar" aria-hidden="true">{T.arrow}</span>
+        </button>
+        <p
+          class="id"
+          role="status"
+          data-oitc-status
+          data-loading={T.status.loading}
+          data-mounted={T.status.mounted}
+          data-closed={T.status.closed}
+          data-failed={T.status.failed}
+        >
+          {T.status.idle}
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec gut oitc-sec">
+    <div class="in">
+      <div
+        class="oitc-stage"
+        role="region"
+        aria-label={T.stageLabel}
+        tabindex="-1"
+        data-oitc-stage
+        data-entry={entryUrl}
+        data-css={cssUrls}
+      >
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  /* The row keeps the button's height while the button is hidden, so mounting moves nothing above the band. */
+  .oitc-ctas {
+    margin-top: var(--s-6);
+    min-block-size: calc(var(--s-6) * 2);
+  }
+
+  /* .btn sets display, which would beat the hidden attribute. */
+  .oitc-ctas .btn[hidden] {
+    display: none;
+  }
+
+  .oitc-sec {
+    padding-top: var(--s-8);
+  }
+
+  /* The band breaks out of the shell to the full width of the page (body clips the x overflow). It is in the
+     flow, not fixed: the page scrolls past it. Its height is reserved so mounting does not shift the footer up. */
+  .oitc-stage {
+    inline-size: 100vw;
+    margin-inline: calc(50% - 50vw);
+    min-block-size: calc(var(--s-12) * 5);
+    background: var(--color-surface-sunk);
+    border-block: var(--line-hair);
+  }
+
+  .oitc-stage:focus {
+    outline: none;
+  }
+</style>
+
+<script>
+  // The one script of the page. Without it the button does nothing and the band stays empty.
+  type Handle = { unmount: () => void };
+  const stage = document.querySelector<HTMLElement>('[data-oitc-stage]');
+  const play = document.querySelector<HTMLButtonElement>('[data-oitc-play]');
+  const status = document.querySelector<HTMLElement>('[data-oitc-status]');
+
+  if (stage && play && status) {
+    let busy = false;
+    let handle: Handle | null = null;
+    const say = (key: string) => {
+      status.textContent = status.dataset[key] ?? '';
+    };
+    const link = (href: string) =>
+      new Promise<void>((resolve, reject) => {
+        if (document.querySelector(`link[rel="stylesheet"][href="${href}"]`)) return resolve();
+        const el = document.createElement('link');
+        el.rel = 'stylesheet';
+        el.href = href;
+        el.onload = () => resolve();
+        el.onerror = () => reject(new Error(`stylesheet ${href}`));
+        document.head.append(el);
+      });
+    const close = () => {
+      handle?.unmount();
+      handle = null;
+      stage.replaceChildren();
+      play.hidden = false;
+      say('closed');
+      play.focus();
+    };
+
+    play.addEventListener('click', async () => {
+      if (busy || handle) return;
+      busy = true;
+      say('loading');
+      try {
+        const css = (stage.dataset.css ?? '').split(' ').filter(Boolean);
+        const [mod] = await Promise.all([import(/* @vite-ignore */ stage.dataset.entry ?? ''), ...css.map(link)]);
+        handle = mod.mount(stage, { onClose: close }) as Handle;
+        say('mounted');
+        // Focus goes into the band (the bundle focuses its own heading); only then is the button taken away,
+        // so focus is never left on a control that is no longer there.
+        stage.focus();
+        play.hidden = true;
+      } catch (err) {
+        console.error(err);
+        say('failed');
+      } finally {
+        busy = false;
+      }
+    });
+  }
+</script>

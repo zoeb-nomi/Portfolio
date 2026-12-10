@@ -185,6 +185,11 @@ export const meta = {
     description:
       "An MCP server with three read-only tools. On CrossSource v0.3's held-out split it caught 10 of 10 wrong-document citations with no model call. Endpoint, examples, eval.",
   },
+  /** TEST PAGE (header proof, 10 Dec 2026): noindex, not in the sitemap, not linked. Not for merge. */
+  orderInTheCourtTest: {
+    title: 'Test page: a bundle loaded on click',
+    description: 'A test page. It loads a small, separately built bundle when you press Play. It is not a real page of this site.',
+  },
   /** Old-URL stubs (redirect fallbacks). noindex; never in the sitemap. */
   moved: {
     title: 'Moved · Zoeb Nomi',
@@ -4773,6 +4778,28 @@ export const notFound = {
     { label: 'Builds', href: '/builds/' },
     { label: 'Writing', href: '/writing/' },
   ],
+};
+
+// ---------------------------------------------------------------------------
+// TEST PAGE: /order-in-the-court/ (header proof, 10 Dec 2026). It exists to show that one path can be served its own
+// security header and that a separately built bundle can be loaded on click inside a site page. Every string says it
+// is a test. Not for merge.
+// ---------------------------------------------------------------------------
+
+export const orderInTheCourtTest = {
+  kick: 'Test page · not a real page',
+  h1: 'Test page: a bundle loaded on click',
+  line: 'This is a test page, not a real page of this site. Play loads a small, separately built bundle into the band below. Nothing of it is loaded before that.',
+  play: 'Play',
+  arrow: '→',
+  stageLabel: 'Test bundle',
+  status: {
+    idle: 'Test page · nothing loaded yet',
+    loading: 'Test page · loading the bundle',
+    mounted: 'Test page · bundle mounted',
+    closed: 'Test page · bundle closed',
+    failed: 'Test page · the bundle did not load',
+  },
 };
 
 // ---------------------------------------------------------------------------
