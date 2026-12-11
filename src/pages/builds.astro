@@ -1,11 +1,12 @@
 ---
 // /builds/ (The Pipeline): systems (TradeFrame first), eval harnesses, method (the old /evals/),
-// contributions, shipping numbers. Rows come from `buildsLedger` in copy.ts, never typed here.
-// Anchors that redirects and links target: #systems, #evals, #method, #contributions, #shipping.
+// contributions, shipping numbers, the feedback form (#feedback). Rows come from `buildsLedger` in copy.ts, never typed here.
+// Anchors that redirects and links target: #systems, #evals, #method, #contributions, #shipping, #feedback.
 import { existsSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import Base from '../layouts/Base.astro';
 import BuildsLedger from '../components/BuildsLedger.astro';
+import FeedbackForm from '../components/FeedbackForm.astro';
 import { meta, home, cta, builds as B, buildsLedger, evalsLedger, shipping, pipelineBuilds as PB, pipelineAbout } from '../data/copy';
 import { isExternal } from '../lib/isExternal';
 
@@ -243,6 +244,8 @@ if (existsSync(velocityPath)) {
       <p class="bd-pilot"><b>{PB.shipping.pilotLead}</b>{PB.shipping.pilot}</p>
     </div>
   </section>
+
+  <FeedbackForm source="builds" id="feedback" />
 
   <section class="sec gut">
     <div class="in">

@@ -2,7 +2,8 @@
 // /order-in-the-court/ : a five-minute courtroom game, played in place (11 Dec 2026).
 // Order: the head (title, one line, Play, Take the guided tour, the meta line) → the stage (a poster until a click, then the
 // game, mounted by src/components/GameStage.astro; nothing heavy loads before the click) → the story as plain text (for no
-// script, search engines and phones, which are not offered the game) → the line about visit counting → links.
+// script, search engines and phones, which are not offered the game) → the line about visit counting → links → the feedback
+// form (src/components/FeedbackForm.astro, #feedback).
 // Copy: `orderInTheCourtPage` in src/data/copy.ts. The game's own words live in its bundle. Motion: the kit's heading fade only.
 import Base from '../../layouts/Base.astro';
 import '../../styles/case-study.css';
@@ -10,6 +11,7 @@ import '../../styles/order-in-the-court.css';
 import GameStage from '../../components/GameStage.astro';
 import CsSection from '../../components/CsSection.astro';
 import CsLinks from '../../components/CsLinks.astro';
+import FeedbackForm from '../../components/FeedbackForm.astro';
 import { meta, orderInTheCourtPage as T } from '../../data/copy';
 ---
 
@@ -46,4 +48,6 @@ import { meta, orderInTheCourtPage as T } from '../../data/copy';
     <div class="oitc-links"><CsLinks links={T.links} /></div>
     <p class="cs-note">{T.counts}</p>
   </CsSection>
+
+  <FeedbackForm source="game-end" id="feedback" />
 </Base>

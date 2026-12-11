@@ -13,7 +13,7 @@
     "postbuild": "node scripts/csp.mjs",
     "preview": "astro preview",
     "astro": "astro",
-    "test": "node scripts/test-parse-contributions.mjs",
+    "test": "node scripts/test-parse-contributions.mjs && node scripts/test-feedback.mjs",
     "check": "astro check && node scripts/design-check.mjs",
     "lint": "node scripts/lint-source.mjs",
     "gate": "node scripts/geo-gate.mjs",
