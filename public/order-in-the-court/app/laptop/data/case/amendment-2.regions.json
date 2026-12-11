@@ -1,0 +1,97 @@
+{
+  "note": "Where each paragraph of the terms page sits. bbox is where the document maker placed it on the page; bbox_on_scan is the same box after the scan's tilt, computed from the tilt the maker applied. Points, origin top-left.",
+  "file": "amendment-2.pdf",
+  "pages": [
+    {
+      "page": 1,
+      "name": "cover"
+    },
+    {
+      "page": 2,
+      "name": "terms"
+    },
+    {
+      "page": 3,
+      "name": "signatures"
+    }
+  ],
+  "scan": {
+    "scale": 3,
+    "rotation_degrees": 0.6,
+    "jpeg_quality": 60,
+    "page_pixels": {
+      "width": 1812,
+      "height": 2545,
+      "source_width": 1786,
+      "source_height": 2526
+    }
+  },
+  "regions": [
+    {
+      "paragraph": 1,
+      "text": "1. Term. Clause 3.1 of the Agreement is amended so that the Initial Term ends on 31 December 2027.",
+      "page": 2,
+      "bbox": {
+        "x": 72,
+        "y": 150,
+        "width": 451.28,
+        "height": 36.06
+      },
+      "unit": "pt, origin top-left",
+      "pageSize": {
+        "width": 595.28,
+        "height": 841.89
+      },
+      "bbox_on_scan": {
+        "x": 77.67,
+        "y": 149.67,
+        "width": 445.11,
+        "height": 40.47
+      }
+    },
+    {
+      "paragraph": 2,
+      "text": "2. Limitation of liability. Clause 14.2 of the Agreement is replaced as follows: the total liability of either party under the Agreement in any Contract Year shall not exceed the Fees paid or payable in the twelve months preceding the event giving rise to the claim.",
+      "page": 2,
+      "bbox": {
+        "x": 72,
+        "y": 212.05599999999998,
+        "width": 451.28,
+        "height": 72.11
+      },
+      "unit": "pt, origin top-left",
+      "pageSize": {
+        "width": 595.28,
+        "height": 841.89
+      },
+      "bbox_on_scan": {
+        "x": 76.66,
+        "y": 211.25,
+        "width": 445.48,
+        "height": 76.25
+      }
+    },
+    {
+      "paragraph": 3,
+      "text": "3. Exception. The limit in paragraph 2 shall not apply to any loss arising from a breach of Clause 22 (Data Protection), for which liability shall be unlimited.",
+      "page": 2,
+      "bbox": {
+        "x": 72,
+        "y": 310.168,
+        "width": 451.28,
+        "height": 36.06
+      },
+      "unit": "pt, origin top-left",
+      "pageSize": {
+        "width": 595.28,
+        "height": 841.89
+      },
+      "bbox_on_scan": {
+        "x": 76.02,
+        "y": 308.62,
+        "width": 445.11,
+        "height": 40.47
+      }
+    }
+  ]
+}

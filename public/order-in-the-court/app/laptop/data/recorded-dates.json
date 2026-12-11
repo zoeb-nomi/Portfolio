@@ -1,0 +1,1 @@
+{"note":"The day each stage of the pipeline ran, from data/manifest.json.","stages":{"01-documents":"2026-12-10","02-index":"2026-12-10","03-runs":"2026-12-11","05-connectors":"2026-12-11","04-suite":"2026-12-11","06-write":"2026-12-11"}}

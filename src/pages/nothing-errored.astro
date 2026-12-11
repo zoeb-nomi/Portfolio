@@ -1,0 +1,143 @@
+---
+// /nothing-errored/ (The Pipeline case study, 6 Dec 2026): a SQL mystery played in the browser and two recorded
+// measurements of how three Claude models did on its logs.
+// Order, following the project README: the contradiction (the one red line), what it is, Play, the readings and
+// the spec strip → the real first screen → what it is (the four cases) → the film (only when the data has one)
+// → then the models (the twist) → the predictions → limits → method → play and code.
+// Copy and every number: `nothingErroredPage` in src/data/copy.ts, read from the nothing-errored repository.
+// Shared case-study classes come from case-study.css; this page's own from nothing-errored.css.
+// Motion: the kit's reveals only. Narration anchors (data-narr) are in place; the audio is not recorded yet.
+import Base from '../layouts/Base.astro';
+import '../styles/case-study.css';
+import '../styles/nothing-errored.css';
+import CsHead from '../components/CsHead.astro';
+import CsSection from '../components/CsSection.astro';
+import CsStrip from '../components/CsStrip.astro';
+import CsSpecList from '../components/CsSpecList.astro';
+import CsLegend from '../components/CsLegend.astro';
+import CsTable from '../components/CsTable.astro';
+import CsCall from '../components/CsCall.astro';
+import CsList from '../components/CsList.astro';
+import CsLinks from '../components/CsLinks.astro';
+import CsContact from '../components/CsContact.astro';
+import CsParts from '../components/CsParts.astro';
+import { meta, nothingErroredPage as N, nothingErroredJsonLd, pipelineCaseStudies as P } from '../data/copy';
+import { jsonLdString } from '../lib/jsonLdString';
+import { rich } from '../lib/caseStudy';
+
+const ext = { target: '_blank', rel: 'noopener noreferrer' };
+const film = N.film;
+const sizes = '(max-width: 599px) 100vw, (max-width: 1099px) 92vw, 1240px';
+const shot = (src: string, type: string) => `${src}-640.${type} 640w, ${src}-1240.${type} 1240w`;
+---
+
+<Base title={meta.nothingErrored.title} description={meta.nothingErrored.description} path="/nothing-errored/" ogImage="/og/nothing-errored.png" page="builds">
+  <script type="application/ld+json" set:html={jsonLdString(nothingErroredJsonLd)} is:inline />
+
+  <CsHead kick={N.kick} h1={N.h1} find={rich(N.find, N.findMarks)} stats={N.stats} hud={N.hud} narr>
+    <div slot="lead" class="ne-lead">
+      <CsCall label={N.reading.label} long narr="s0-reading">{N.reading.t}</CsCall>
+    </div>
+    <div slot="cta" class="ctas ne-ctas">
+      <a class="btn" href={N.ctaPlay.href} {...ext}><span class="mi">{N.ctaPlay.label}</span><span class="ar" aria-hidden="true">{P.shared.ext}</span></a>
+      <a class="tl" href={N.ctaRepo.href} {...ext}>{N.ctaRepo.label} <span aria-hidden="true">{P.shared.ext}</span></a>
+    </div>
+  </CsHead>
+
+  <section class="sec gut cs-sec-tight" id="first-screen">
+    <div class="in">
+      <figure class="cs-fig ne-fig" id="ne-fig-first">
+        <div class="cs-fig-top">
+          <p class="cs-fig-t"><span class="fno">{N.first.no}</span>{N.first.title}</p>
+        </div>
+        <div class="cs-fig-body">
+          <picture>
+            <source type="image/avif" srcset={shot(N.first.src, 'avif')} sizes={sizes} />
+            <source type="image/webp" srcset={shot(N.first.src, 'webp')} sizes={sizes} />
+            <img class="ne-shot" src={`${N.first.src}-1240.jpg`} srcset={shot(N.first.src, 'jpg')} sizes={sizes} width="1240" height="990" alt={N.first.alt} loading="lazy" decoding="async" />
+          </picture>
+        </div>
+        <figcaption class="cs-fig-foot">{N.first.foot.map((t) => <span>{t}</span>)}</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <CsSection id="what" kick={N.what.kick} h2={N.what.h2} wide narr="s1">
+    <Fragment slot="dek">{N.what.dek}</Fragment>
+    <CsSpecList label={N.what.cases.label} two narr="s1-table" items={N.what.cases.items.map((c) => ({ dt: c.dt, parts: [{ text: c.t }] }))} />
+  </CsSection>
+
+  {film && (
+    <CsSection id="film" kick={film.kick} h2={film.h2} wide>
+      <Fragment slot="dek">{film.dek}</Fragment>
+      <figure class="ne-film">
+        <video controls preload="none" playsinline poster={film.poster} width={film.width} height={film.height} aria-label={film.label}>
+          <source src={film.src} type="video/mp4" />
+          <track kind="captions" src={film.captions} srclang="en" label="English" default />
+        </video>
+        <figcaption class="cs-note">{film.caption}</figcaption>
+      </figure>
+    </CsSection>
+  )}
+
+  <CsSection id="models" kick={N.measure.kick} h2={N.measure.h2} wide narr="s2">
+    <Fragment slot="dek">{N.measure.dek}</Fragment>
+
+    <p class="cs-body" data-narr="s2-p1">{N.measure.first}</p>
+    <p class="cs-body" data-narr="s2-p2">{N.measure.second}</p>
+
+    <CsTable caption={N.measure.table.caption} columns={N.measure.table.columns} rows={N.measure.table.rows} narr="s2-table" />
+    <p class="cs-note">{N.measure.table.note}</p>
+
+    <p class="cs-body ne-finding" data-narr="s2-p3"><CsParts parts={rich(N.measure.finding, N.measure.findingMarks)} /></p>
+    <p class="cs-body" data-narr="s2-p4">{N.measure.reading}</p>
+  </CsSection>
+
+  <CsSection id="predictions" kick={N.predictions.kick} h2={N.predictions.h2} wide narr="s3">
+    <Fragment slot="dek">{N.predictions.dek}</Fragment>
+
+    <figure class="cs-fig" id="ne-fig-pred">
+      <div class="cs-fig-top">
+        <p class="cs-fig-t"><span class="fno">{N.predictions.fig.no}</span>{N.predictions.fig.title}</p>
+        <CsLegend items={N.predictions.fig.legend} />
+      </div>
+      <div class="cs-fig-body">
+        <ol class="ne-pred" aria-label={N.predictions.fig.aria}>
+          {N.predictions.items.map((i) => (
+            <li><span class:list={['cs-t', i.held ? 'f' : 'r']} aria-hidden="true"></span><span class="ne-id">{i.id}<span class="sr">: {i.held ? N.predictions.verdict.held : N.predictions.verdict.not}</span></span></li>
+          ))}
+        </ol>
+      </div>
+      <figcaption class="cs-fig-foot">{N.predictions.fig.foot.map((t) => <span>{t}</span>)}</figcaption>
+    </figure>
+
+    <CsTable
+      caption={N.predictions.table.caption}
+      columns={N.predictions.table.columns}
+      textCols={2}
+      rows={N.predictions.items.map((i) => ({ cells: [i.id, i.p, i.r, i.held ? N.predictions.verdict.held : N.predictions.verdict.not] }))}
+      narr="s3-table"
+    />
+    <p class="cs-body" data-narr="s3-p1">{N.predictions.order}</p>
+  </CsSection>
+
+  <CsSection id="limits" kick={N.limits.kick} h2={N.limits.h2} narr="s4">
+    <CsList kind="lim" items={N.limits.items.map((i) => [{ b: i.b }, { text: ` ${i.t}` }])} narr="s4-list" />
+  </CsSection>
+
+  <CsSection id="method" kick={N.method.kick} h2={N.method.h2} narr="s5">
+    <Fragment slot="dek"><CsParts parts={rich(N.method.dek, N.method.dekMarks)} /></Fragment>
+    <CsStrip steps={N.method.steps} />
+  </CsSection>
+
+  <CsSection id="code" kick={N.code.kick} h2={N.code.h2} narr="s6">
+    <p class="cs-note ne-status" data-narr="s6-p1">{N.code.status}</p>
+    <CsLinks links={N.code.links} />
+    <div class="cs-related">
+      <p class="lab">{P.shared.related}</p>
+      <CsLinks sub links={N.code.related} />
+    </div>
+  </CsSection>
+
+  <CsContact />
+</Base>

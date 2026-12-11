@@ -214,6 +214,7 @@ plus 2 or 3 readouts.
 | Case study | `.page-head` + `.hud` spec strip → headline `.panel` → `.prose` sections with `.tbl` and `.fig` → method verbs → repo CTA |
 | About | `.page-head` with headshot → vertical career track → record (`#record`) → video → CTA |
 | Design | these rules rendered, previous versions; `/design/components/` renders the kit |
+| Game | `.page-head` (title, one line, Play, Take the guided tour, a mono meta line) → the stage (a poster until a click) → the story as plain text with the ending behind a `details` → link rows and the visit-counting line. Its second page: idea → frames → the system (diagram and words) → live, recorded, authored → the pipeline → open source (generated) → tools and models → credits (section 14) |
 
 **Essay** (`src/pages/writing/<slug>.astro`): copy as `writing<Name>` + `meta.writing<Name>`
 in `copy.ts`; Masthead with byline, optional AudioPlayer, intro paragraphs
@@ -257,3 +258,73 @@ case study, /writing/; perf ≥ 90, a11y ≥ 95, SEO ≥ 95, CLS < 0.1, desktop 
 In a cloud container whose Chromium differs from the pinned Playwright, pass
 `CHROME=/opt/pw-browsers/chromium` to a11y, links, og and budget, and for lhci
 `CHROME_PATH=/opt/pw-browsers/chromium npx lhci autorun --config=<file> --collect.settings.chromeFlags="--no-sandbox --headless=new"`.
+
+## 14. Game (Order in the Court, 11 Dec 2026)
+
+A five-minute courtroom game, played in place at `/order-in-the-court/`, plus `/order-in-the-court/how-i-made-it/`. The game
+is a separate bundle (React, 3D, a state machine) built in its own folder, copied to `public/order-in-the-court/app/` and loaded
+on a click; the site only owns the two pages around it, the tokens below and the header rule in `scripts/csp.mjs`. The game
+keeps its own scoped stylesheet (every rule under `.oitc`, no global reset) so nothing in it can reach the rest of the site.
+
+**Scope of the new tokens.** Every token the game adds is named so it can only be read on purpose: `--game-*`,
+`--color-game-*`, `--bezel-*`, `--color-bezel-*`, `--stage-*`, `--scene-*` (the six new triplets), `--t-dense*`, `--t-num-sm`,
+`--lh-dense`, `--row-touch`, `--press-shift`, `--line-focus-ink`, `--z-stage`, `--z-stage-ui`, `--z-panel`, `--z-popover`, plus
+`--ok` and `--red-text`. No existing role changes meaning (`--color-state-pass` is still ink), so no page outside the game
+changed. They are declared once, in `design/tokens.css`, dark first, light and print under the light blocks.
+
+**Status colours.** The game's central idea is a dashboard that looks green and is not, so it needs a green. It exists only
+inside the game and its tokens: `--color-game-pass` (and `-tint`), `--color-game-fail-text` (red text on a dense surface, darker in the
+light theme to keep AA), `--color-game-unknown`. Red stays the one red: the failure, the one correct flag, the first red row. State is
+never colour alone: a word always goes with it, and each state has a shape (pass a filled square, fail a square with a cross,
+unknown a hollow square). Amber and a blue "flagged" colour were proposed in the design review and are not added: neither the shell nor
+the laptop uses them.
+
+**Stage.** A full-width band in the page flow (`100vw`, broken out of `.in`), never fixed, never pinned. 16:9, at least
+`--stage-min-h`, at most the window under the header (`100dvh` less `--header-h`), reserved before the click so nothing shifts
+when the game mounts. It holds a poster until a click. Wheel and scroll are never captured by the band; a scrolling panel inside
+the game carries `data-lenis-prevent`.
+
+**Loading.** Nothing heavy before the click. Before it the page carries only the poster (up to 130 KB) and the page's own files, under
+300 KB. Pointing at or focusing Play prefetches the entry. From the click to the doors 5.0 MB, 2.5 MB for each later piece, the scan
+reader 7.5 MB. The loading line states a state in words and never counts up.
+
+**Phones.** Below 600px the game is not offered: the page shows the story as plain text, prominently, with one line saying the game is for a
+laptop. (The brief said 640px; the site's breakpoints are 599 and 899 only, enforced by lint, so the cut is at 599.)
+
+**Sound and motion.** Nothing makes a sound before a click; mute is always on screen and on `M`; every voiced line has a caption; synthetic
+voices are named in the credits. The clock changes through a whole-number tick and never rolls. A wrong flag costs a heart and plays a
+sound; nothing shakes and nothing flashes. Reduced motion turns every camera move into a cut and keeps the complete state.
+
+**Focus and pressed.** Inside the game focus is a 2px ink ring (`--line-focus-ink`) at `--game-focus-offset`, never red, because red is
+kept for the one correct flag. Pressed moves 1px (`--press-shift`) and darkens (`--color-game-accent-pressed`,
+`--color-game-ink-pressed`); there is no scale and no spring.
+
+**Layers.** Below the header so the page stays navigable: `--z-stage` 10, `--z-stage-ui` 20, `--z-panel` 30, `--z-popover` 40; the header
+(`--z-nav` 50), modal sheets (`--z-sheet` 60) and the skip link (`--z-top` 70) stay above.
+
+**Dense tables.** The floor stays 11px: `--t-dense` (12px) for cells, `--t-dense-sm` (11px) for column heads and metadata, `--lh-dense`
+1.4, rows `--game-row` (40px) and `--game-row-dense` (32px), 44px (`--row-touch`) on a coarse pointer. Numbers are tabular.
+
+**Analytics.** The two site scripts stay on the game's pages. The game sends only whole-number events (started, won, lost, seconds, hearts) through
+`umami.track`; a name the player types never leaves the browser. The page says that the site counts visits, and makes no "no tracking" claim.
+
+**Where the site's tokens and the game's own token files disagree, and which won.** The shell (`game/src/tokens.css`) and the laptop
+(`laptop/src/styles/tokens.css`) copied the site's values and added their own; the site's file wins for everything it declares.
+
+| value | site (`design/tokens.css`) | game files | decision |
+|---|---|---|---|
+| focus offset | 3px (global rule) | 2px | the game keeps 2px, as `--game-focus-offset`: its dense rows were built and tested with it; the global rule is unchanged |
+| table row height | review proposed 28px | laptop 40px, dense 32px | the built values: `--game-row`, `--game-row-dense` |
+| glass fill (a panel over a table) | 88 to 90% | 94% on the laptop | the laptop keeps 94% inside its bundle, because its panels overlap tables; not a site token |
+| theme | dark first, light on request | the laptop is light only; the shell and bezel are dark | the bezel is fixed dark in both themes (`--bezel-*`, hardware); the laptop screen follows the light palette inside its bundle |
+| green for pass | none (pass is ink) | `--ok` on the laptop | added, scoped as above |
+| red text | `--red` | a darker red for text on dense surfaces | added as `--red-text`; used only through `--color-game-fail-text` |
+| button hover | `--color-accent-hover` | ink hover and ink pressed on the laptop | added as `--color-game-ink-hover` and `-ink-pressed` |
+| courtroom colours | graphite room (design review 3.10) | a warm room, decided by the owner (build plan decision 3) | the warm room is authored inside the court's own package and is not a site token; the `--scene-*` triplets cover what is drawn in the site's own look (the start screen, any canvas) |
+| breakpoint for phones | 599px | 640px in the brief | 599px |
+
+**Checks.** `npm run check` and `npm run tokens` cover the tokens; `npm run lint` the stylesheet; `npm run game:check` fails when the list of open source
+projects on the "How I made this" page or `public/order-in-the-court/THIRD_PARTY_NOTICES.txt` no longer matches the game's real package files, or
+when a licence falls outside the allowed list (MIT, ISC, BSD, Apache-2.0, Zlib, CC0, OFL, Python-2.0, BlueOak; MPL-2.0 for tools only). Recorded exceptions
+live in `scripts/game/licence-policy.mjs`. Components: `GameStage`, `SystemDiagram`, `OpenSourceList`, and the four that live inside the game bundle
+(`StatusMark`, `DenseTable`, `GameHud`, `Bezel`), all under `design/components/`.

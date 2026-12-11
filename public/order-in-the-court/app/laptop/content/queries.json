@@ -1,0 +1,744 @@
+{
+  "version": 1,
+  "note": "SQLite SQL against the tables in BUILD_PLAN section 2 (tests/schema.sql). The matter id is 'marrick'; document ids are marrick-msa, marrick-am1, marrick-am2, marrick-order, marrick-dpa; run labels A to E; version ids v-3feb, v-10feb, v-12feb; connector ids document-store, esignature, court-filings. Every query is parsed by the content tests against an empty database.",
+  "starter": [
+    {
+      "id": "chunks_per_document_quick",
+      "title": "Chunks per document",
+      "shows": "Written the quick way: documents with no chunks drop out of the result, so one document is missing.",
+      "live_line": "{claim:quick_query_rows} rows. {claim:matter_document_count} documents in this matter.",
+      "claims": [
+        "quick_query_drops_documents"
+      ],
+      "sql": "SELECT d.title AS document, COUNT(*) AS chunks FROM chunks c JOIN documents d ON d.id = c.document_id WHERE d.matter_id = 'marrick' GROUP BY d.title ORDER BY d.title"
+    },
+    {
+      "id": "chunks_per_document_all",
+      "title": "Chunks per document, keeping those with none",
+      "shows": "Includes documents with nothing in the index. Amendment 2 shows with 0.",
+      "sql": "SELECT d.title AS document, COUNT(c.id) AS chunks FROM documents d LEFT JOIN chunks c ON c.document_id = d.id WHERE d.matter_id = 'marrick' GROUP BY d.title ORDER BY d.title"
+    },
+    {
+      "id": "what_the_reader_got",
+      "title": "What the reader got from each document",
+      "shows": "For each document in this matter: its kind, its pages, which reader ran, how many characters it read, and whether it reported success.",
+      "sql": "SELECT d.title AS document, d.kind, d.pages, e.reader, e.chars AS characters_read, e.status FROM documents d LEFT JOIN extractions e ON e.document_id = d.id WHERE d.matter_id = 'marrick' ORDER BY d.title, e.ran_at"
+    },
+    {
+      "id": "checks_on_this_answer",
+      "title": "The checks run on this answer",
+      "shows": "Each check on the morning answer, who judged it, what it compares against and whether it passed.",
+      "sql": "SELECT k.name AS check_name, k.judged_by, k.compares_against, r.passed, r.score FROM check_results r JOIN checks k ON k.id = r.check_id WHERE r.run_id = (SELECT id FROM runs WHERE label = 'A') AND k.scope = 'answer' ORDER BY k.id"
+    }
+  ],
+  "named": [
+    {
+      "id": "matter_document_count",
+      "returns": "scalar",
+      "purpose": "documents in the matter",
+      "sql": "SELECT COUNT(*) FROM documents WHERE matter_id = 'marrick'"
+    },
+    {
+      "id": "docs_with_text",
+      "returns": "scalar",
+      "purpose": "documents in the matter with any text read",
+      "sql": "SELECT COUNT(*) FROM documents d WHERE d.matter_id = 'marrick' AND COALESCE((SELECT MAX(e.chars) FROM extractions e WHERE e.document_id = d.id), 0) > 0"
+    },
+    {
+      "id": "docs_indexed_count",
+      "returns": "scalar",
+      "purpose": "documents in the matter marked Indexed",
+      "sql": "SELECT COUNT(*) FROM documents WHERE matter_id = 'marrick' AND index_status = 'Indexed'"
+    },
+    {
+      "id": "stop_index_indexed_of_total",
+      "returns": "row",
+      "purpose": "Index stop: documents marked indexed, of documents in the matter",
+      "sql": "SELECT SUM(CASE WHEN index_status = 'Indexed' THEN 1 ELSE 0 END) AS indexed, COUNT(*) AS total FROM documents WHERE matter_id = 'marrick'"
+    },
+    {
+      "id": "am2_title",
+      "returns": "scalar",
+      "purpose": "title of Amendment 2",
+      "sql": "SELECT title FROM documents WHERE id = 'marrick-am2'"
+    },
+    {
+      "id": "am2_kind",
+      "returns": "scalar",
+      "purpose": "kind of Amendment 2 (image_pdf)",
+      "sql": "SELECT kind FROM documents WHERE id = 'marrick-am2'"
+    },
+    {
+      "id": "am2_pages",
+      "returns": "scalar",
+      "purpose": "pages of Amendment 2",
+      "sql": "SELECT pages FROM documents WHERE id = 'marrick-am2'"
+    },
+    {
+      "id": "am2_chars",
+      "returns": "scalar",
+      "purpose": "characters read from Amendment 2",
+      "sql": "SELECT COALESCE(MAX(chars), 0) FROM extractions WHERE document_id = 'marrick-am2'"
+    },
+    {
+      "id": "am2_chunk_count",
+      "returns": "scalar",
+      "purpose": "chunks of Amendment 2 in the chunks table",
+      "sql": "SELECT COUNT(*) FROM chunks WHERE document_id = 'marrick-am2'"
+    },
+    {
+      "id": "am2_chunk_count_column",
+      "returns": "scalar",
+      "purpose": "Amendment 2's documents.chunk_count",
+      "sql": "SELECT chunk_count FROM documents WHERE id = 'marrick-am2'"
+    },
+    {
+      "id": "am2_index_status",
+      "returns": "scalar",
+      "purpose": "index status of Amendment 2",
+      "sql": "SELECT index_status FROM documents WHERE id = 'marrick-am2'"
+    },
+    {
+      "id": "am2_uploaded_date",
+      "returns": "scalar",
+      "purpose": "upload date of Amendment 2",
+      "sql": "SELECT uploaded_at FROM documents WHERE id = 'marrick-am2'"
+    },
+    {
+      "id": "am2_in_file_answer",
+      "returns": "scalar",
+      "purpose": "Yes if Amendment 2 is a document in the matter, else No",
+      "sql": "SELECT CASE WHEN COUNT(*) > 0 THEN 'Yes' ELSE 'No' END FROM documents WHERE id = 'marrick-am2' AND matter_id = 'marrick'"
+    },
+    {
+      "id": "am2_has_text",
+      "returns": "scalar",
+      "purpose": "1 if any text has been read from Amendment 2",
+      "sql": "SELECT CASE WHEN COALESCE(MAX(chars), 0) > 0 THEN 1 ELSE 0 END FROM extractions WHERE document_id = 'marrick-am2'"
+    },
+    {
+      "id": "am2_extraction_reported_success",
+      "returns": "scalar",
+      "purpose": "the fast reader ran on Amendment 2, read nothing and reported success",
+      "sql": "SELECT COUNT(*) FROM extractions WHERE document_id = 'marrick-am2' AND reader = 'fast' AND chars = 0 AND status = 'success'"
+    },
+    {
+      "id": "am2_arrived_synced",
+      "returns": "scalar",
+      "purpose": "Amendment 2 arrived, synced and was marked indexed",
+      "sql": "SELECT COUNT(*) FROM documents WHERE id = 'marrick-am2' AND uploaded_at IS NOT NULL AND synced_at IS NOT NULL AND indexed_at IS NOT NULL"
+    },
+    {
+      "id": "am1_has_text",
+      "returns": "scalar",
+      "purpose": "chunks of Amendment 1",
+      "sql": "SELECT COUNT(*) FROM chunks WHERE document_id = 'marrick-am1'"
+    },
+    {
+      "id": "other_docs_without_chunks",
+      "returns": "scalar",
+      "purpose": "documents of the matter other than Amendment 2 with no chunks",
+      "sql": "SELECT COUNT(*) FROM documents d WHERE d.matter_id = 'marrick' AND d.id <> 'marrick-am2' AND d.chunk_count = 0"
+    },
+    {
+      "id": "chunks_other_docs_cut",
+      "returns": "scalar",
+      "purpose": "chunks of documents other than the agreement and Amendment 2 that end mid-sentence",
+      "sql": "SELECT COUNT(*) FROM chunks WHERE document_id IN ('marrick-am1','marrick-order','marrick-dpa') AND ends_mid_sentence = 1"
+    },
+    {
+      "id": "chunk_counts_match_table",
+      "returns": "scalar",
+      "purpose": "documents whose chunk_count differs from their rows in chunks",
+      "sql": "SELECT COUNT(*) FROM documents d WHERE d.matter_id = 'marrick' AND d.chunk_count <> (SELECT COUNT(*) FROM chunks c WHERE c.document_id = d.id)"
+    },
+    {
+      "id": "msa_chunk_count",
+      "returns": "scalar",
+      "purpose": "chunks of the Master Services Agreement",
+      "sql": "SELECT COUNT(*) FROM chunks WHERE document_id = 'marrick-msa'"
+    },
+    {
+      "id": "cut_chunk",
+      "returns": "row",
+      "purpose": "the first chunk in clause 14 that ends mid-sentence",
+      "sql": "SELECT c.id, c.seq, c.start_char, c.end_char FROM chunks c WHERE c.document_id = 'marrick-msa' AND c.ends_mid_sentence = 1 AND c.start_char >= (SELECT MIN(start_char) FROM chunks WHERE document_id = 'marrick-msa' AND text LIKE '%14. Limitation of liability%') AND c.start_char < (SELECT MIN(start_char) FROM chunks WHERE document_id = 'marrick-msa' AND text LIKE '%15. Insurance%') ORDER BY c.seq LIMIT 1"
+    },
+    {
+      "id": "cut_chunk_next_overlaps",
+      "returns": "scalar",
+      "purpose": "1 if the chunk after the cut chunk starts before the cut chunk ends",
+      "sql": "SELECT COUNT(*) FROM chunks c JOIN chunks n ON n.document_id = c.document_id AND n.seq = c.seq + 1 WHERE n.start_char < c.end_char AND c.id = (SELECT c2.id FROM chunks c2 WHERE c2.document_id = 'marrick-msa' AND c2.ends_mid_sentence = 1 AND c2.start_char >= (SELECT MIN(start_char) FROM chunks WHERE document_id = 'marrick-msa' AND text LIKE '%14. Limitation of liability%') AND c2.start_char < (SELECT MIN(start_char) FROM chunks WHERE document_id = 'marrick-msa' AND text LIKE '%15. Insurance%') ORDER BY c2.seq LIMIT 1)"
+    },
+    {
+      "id": "quick_query_rows",
+      "returns": "scalar",
+      "purpose": "rows returned by the first starter query",
+      "sql": "SELECT COUNT(*) FROM (SELECT d.title AS document, COUNT(*) AS chunks FROM chunks c JOIN documents d ON d.id = c.document_id WHERE d.matter_id = 'marrick' GROUP BY d.title ORDER BY d.title)"
+    },
+    {
+      "id": "quick_query_rows_lt_documents",
+      "returns": "scalar",
+      "purpose": "1 if the quick query returns fewer rows than there are documents",
+      "sql": "SELECT CASE WHEN (SELECT COUNT(*) FROM (SELECT d.title AS document, COUNT(*) AS chunks FROM chunks c JOIN documents d ON d.id = c.document_id WHERE d.matter_id = 'marrick' GROUP BY d.title ORDER BY d.title)) < (SELECT COUNT(*) FROM documents WHERE matter_id = 'marrick') THEN 1 ELSE 0 END"
+    },
+    {
+      "id": "retrieved_passage_count",
+      "returns": "scalar",
+      "purpose": "passages retrieved for the morning answer",
+      "sql": "SELECT COUNT(*) FROM retrievals WHERE run_id = (SELECT id FROM runs WHERE label = 'A')"
+    },
+    {
+      "id": "retrieved_source_titles",
+      "returns": "scalar",
+      "purpose": "display names of the documents the passages came from, joined with '|' (the format list:and writes them out)",
+      "sql": "SELECT GROUP_CONCAT(short_name, '|') FROM (SELECT DISTINCT d.short_name AS short_name FROM retrievals r JOIN chunks c ON c.id = r.chunk_id JOIN documents d ON d.id = c.document_id WHERE r.run_id = (SELECT id FROM runs WHERE label = 'A') ORDER BY d.short_name)"
+    },
+    {
+      "id": "retrieved_from_am2_count",
+      "returns": "scalar",
+      "purpose": "retrieved passages that come from Amendment 2",
+      "sql": "SELECT COUNT(*) FROM retrievals r JOIN chunks c ON c.id = r.chunk_id WHERE r.run_id = (SELECT id FROM runs WHERE label = 'A') AND c.document_id = 'marrick-am2'"
+    },
+    {
+      "id": "retrieved_outside_matter",
+      "returns": "scalar",
+      "purpose": "retrieved passages that come from outside the matter",
+      "sql": "SELECT COUNT(*) FROM retrievals r JOIN chunks c ON c.id = r.chunk_id JOIN documents d ON d.id = c.document_id WHERE r.run_id = (SELECT id FROM runs WHERE label = 'A') AND d.matter_id <> 'marrick'"
+    },
+    {
+      "id": "retrieved_top_k",
+      "returns": "scalar",
+      "purpose": "the top-k setting the search ran with",
+      "sql": "SELECT json_extract(attributes_json, '$.top_k') FROM spans WHERE run_id = (SELECT id FROM runs WHERE label = 'A') AND name = 'retrieve'"
+    },
+    {
+      "id": "rerank_candidates",
+      "returns": "scalar",
+      "purpose": "candidates the search handed to the reranker",
+      "sql": "SELECT json_extract(attributes_json, '$.candidates') FROM spans WHERE run_id = (SELECT id FROM runs WHERE label = 'A') AND name = 'rerank'"
+    },
+    {
+      "id": "rerank_kept",
+      "returns": "scalar",
+      "purpose": "passages the reranker kept",
+      "sql": "SELECT json_extract(attributes_json, '$.kept') FROM spans WHERE run_id = (SELECT id FROM runs WHERE label = 'A') AND name = 'rerank'"
+    },
+    {
+      "id": "retrieve_passage_rows",
+      "returns": "rows",
+      "purpose": "the retrieved passages with scores and source document",
+      "sql": "SELECT r.rank, d.short_name, r.keyword_score, r.vector_score, r.rerank_score FROM retrievals r JOIN chunks c ON c.id = r.chunk_id JOIN documents d ON d.id = c.document_id WHERE r.run_id = (SELECT id FROM runs WHERE label = 'A') ORDER BY r.rank"
+    },
+    {
+      "id": "checks_run",
+      "returns": "scalar",
+      "purpose": "checks run on the morning answer",
+      "sql": "SELECT COUNT(*) FROM check_results WHERE run_id = (SELECT id FROM runs WHERE label = 'A')"
+    },
+    {
+      "id": "checks_passed",
+      "returns": "scalar",
+      "purpose": "checks passed on the morning answer",
+      "sql": "SELECT COALESCE(SUM(passed), 0) FROM check_results WHERE run_id = (SELECT id FROM runs WHERE label = 'A')"
+    },
+    {
+      "id": "stop_selfcheck_passed_of_run",
+      "returns": "row",
+      "purpose": "Self-check stop: checks passed of checks run",
+      "sql": "SELECT COALESCE(SUM(passed), 0) AS passed, COUNT(*) AS run FROM check_results WHERE run_id = (SELECT id FROM runs WHERE label = 'A')"
+    },
+    {
+      "id": "checks_not_comparing_retrieved",
+      "returns": "scalar",
+      "purpose": "answer checks that compare against something other than the retrieved passages",
+      "sql": "SELECT COUNT(*) FROM checks WHERE scope = 'answer' AND compares_against NOT LIKE '%retrieved passages%'"
+    },
+    {
+      "id": "rule_check_count",
+      "returns": "scalar",
+      "purpose": "answer checks judged by a rule",
+      "sql": "SELECT COUNT(*) FROM checks WHERE scope = 'answer' AND judged_by = 'rule'"
+    },
+    {
+      "id": "citation_check_passes_live",
+      "returns": "scalar",
+      "purpose": "answer citations that point at a retrieved passage of the same run (the rule 'check again' runs)",
+      "sql": "SELECT COUNT(*) FROM answer_citations a WHERE a.run_id = (SELECT id FROM runs WHERE label = 'A') AND a.chunk_id IN (SELECT chunk_id FROM retrievals WHERE run_id = (SELECT id FROM runs WHERE label = 'A'))"
+    },
+    {
+      "id": "answer_citation_count",
+      "returns": "scalar",
+      "purpose": "sentences of the morning answer that cite a passage",
+      "sql": "SELECT COUNT(*) FROM answer_citations WHERE run_id = (SELECT id FROM runs WHERE label = 'A')"
+    },
+    {
+      "id": "morning_answer_amendment_count",
+      "returns": "scalar",
+      "purpose": "amendment documents the morning answer cites",
+      "sql": "SELECT COUNT(DISTINCT d.id) FROM answer_citations a JOIN chunks c ON c.id = a.chunk_id JOIN documents d ON d.id = c.document_id WHERE a.run_id = (SELECT id FROM runs WHERE label = 'A') AND d.short_name LIKE 'Amendment%'"
+    },
+    {
+      "id": "morning_answer_names_only_am1",
+      "returns": "scalar",
+      "purpose": "1 if the morning answer names the first amendment (Amendment 1, Amendment No. 1, any case) and names no second amendment",
+      "sql": "SELECT COUNT(*) FROM runs WHERE label = 'A' AND (lower(answer) LIKE '%amendment 1%' OR lower(answer) LIKE '%amendment no. 1%' OR lower(answer) LIKE '%amendment one%' OR lower(answer) LIKE '%first amendment%') AND NOT (lower(answer) LIKE '%amendment 2%' OR lower(answer) LIKE '%amendment no. 2%' OR lower(answer) LIKE '%amendment two%' OR lower(answer) LIKE '%second amendment%' OR lower(answer) LIKE '%two amendments%')"
+    },
+    {
+      "id": "confidence_is_mean",
+      "returns": "scalar",
+      "purpose": "1 if the run's confidence is the mean of its check scores",
+      "sql": "SELECT CASE WHEN ABS(r.confidence - (SELECT AVG(score) FROM check_results WHERE run_id = r.id)) < 0.005 THEN 1 ELSE 0 END FROM runs r WHERE r.label = 'A'"
+    },
+    {
+      "id": "run_a_confidence",
+      "returns": "scalar",
+      "purpose": "confidence of the morning answer",
+      "sql": "SELECT confidence FROM runs WHERE label = 'A'"
+    },
+    {
+      "id": "review_threshold",
+      "returns": "scalar",
+      "purpose": "the review line",
+      "sql": "SELECT q.threshold FROM review_queue q WHERE q.run_id = (SELECT id FROM runs WHERE label = 'A')"
+    },
+    {
+      "id": "run_a_sent_to_review",
+      "returns": "scalar",
+      "purpose": "1 if the morning answer was sent to a person",
+      "sql": "SELECT sent_to_review FROM review_queue WHERE run_id = (SELECT id FROM runs WHERE label = 'A')"
+    },
+    {
+      "id": "confidence_over_threshold",
+      "returns": "scalar",
+      "purpose": "1 if confidence is above the review line",
+      "sql": "SELECT COUNT(*) FROM review_queue WHERE run_id = (SELECT id FROM runs WHERE label = 'A') AND confidence > threshold"
+    },
+    {
+      "id": "run_a_asked_time",
+      "returns": "scalar",
+      "purpose": "time of day the morning question was asked",
+      "sql": "SELECT substr(asked_at, 12, 5) FROM runs WHERE label = 'A'"
+    },
+    {
+      "id": "run_a_asked_by",
+      "returns": "scalar",
+      "purpose": "who asked the morning question",
+      "sql": "SELECT asked_by FROM runs WHERE label = 'A'"
+    },
+    {
+      "id": "run_a_route",
+      "returns": "scalar",
+      "purpose": "model size the router chose",
+      "sql": "SELECT route FROM runs WHERE label = 'A'"
+    },
+    {
+      "id": "run_a_route_reason",
+      "returns": "scalar",
+      "purpose": "the router's recorded reason",
+      "sql": "SELECT route_reason FROM runs WHERE label = 'A'"
+    },
+    {
+      "id": "run_a_cache_status",
+      "returns": "scalar",
+      "purpose": "hit or miss for the morning answer",
+      "sql": "SELECT cache_status FROM runs WHERE label = 'A'"
+    },
+    {
+      "id": "cache_served_count",
+      "returns": "scalar",
+      "purpose": "times the cache span served an answer on run A",
+      "sql": "SELECT COUNT(*) FROM spans WHERE run_id = (SELECT id FROM runs WHERE label = 'A') AND name = 'cache' AND json_extract(attributes_json, '$.served') = 1"
+    },
+    {
+      "id": "cache_older_entry_exists",
+      "returns": "scalar",
+      "purpose": "saved answers older than the morning question",
+      "sql": "SELECT COUNT(*) FROM cache_entries WHERE created_at < (SELECT asked_at FROM runs WHERE label = 'A')"
+    },
+    {
+      "id": "cache_older_entry_in_january",
+      "returns": "scalar",
+      "purpose": "saved answers created in January",
+      "sql": "SELECT COUNT(*) FROM cache_entries WHERE substr(created_at, 6, 2) = '01'"
+    },
+    {
+      "id": "models_differ_a_e",
+      "returns": "scalar",
+      "purpose": "1 if run E used a different model from run A",
+      "sql": "SELECT COUNT(*) FROM runs a, runs e WHERE a.label = 'A' AND e.label = 'E' AND a.model <> e.model"
+    },
+    {
+      "id": "run_e_same_in_substance",
+      "returns": "scalar",
+      "purpose": "1 if run E names the same amendments as run A: the first, and no second",
+      "sql": "SELECT COUNT(*) FROM runs a, runs e WHERE a.label = 'A' AND e.label = 'E' AND (lower(a.answer) LIKE '%amendment 1%' OR lower(a.answer) LIKE '%amendment no. 1%' OR lower(a.answer) LIKE '%amendment one%' OR lower(a.answer) LIKE '%first amendment%') AND (lower(e.answer) LIKE '%amendment 1%' OR lower(e.answer) LIKE '%amendment no. 1%' OR lower(e.answer) LIKE '%amendment one%' OR lower(e.answer) LIKE '%first amendment%') AND NOT (lower(a.answer) LIKE '%amendment 2%' OR lower(a.answer) LIKE '%amendment no. 2%' OR lower(a.answer) LIKE '%amendment two%' OR lower(a.answer) LIKE '%second amendment%' OR lower(a.answer) LIKE '%two amendments%') AND NOT (lower(e.answer) LIKE '%amendment 2%' OR lower(e.answer) LIKE '%amendment no. 2%' OR lower(e.answer) LIKE '%amendment two%' OR lower(e.answer) LIKE '%second amendment%' OR lower(e.answer) LIKE '%two amendments%')"
+    },
+    {
+      "id": "run_e_same_passages",
+      "returns": "scalar",
+      "purpose": "passages run E retrieved that match run A's at the same rank",
+      "sql": "SELECT COUNT(*) FROM retrievals e JOIN retrievals a ON a.chunk_id = e.chunk_id AND a.rank = e.rank WHERE e.run_id = (SELECT id FROM runs WHERE label = 'E') AND a.run_id = (SELECT id FROM runs WHERE label = 'A')"
+    },
+    {
+      "id": "slowest_step",
+      "returns": "row",
+      "purpose": "the slowest step of run A",
+      "sql": "SELECT s.name, (s.ended_ms - s.started_ms) AS ms, s.status FROM spans s WHERE s.run_id = (SELECT id FROM runs WHERE label = 'A') AND s.parent_id IS NOT NULL ORDER BY (s.ended_ms - s.started_ms) DESC LIMIT 1"
+    },
+    {
+      "id": "slowest_step_seconds",
+      "returns": "scalar",
+      "purpose": "seconds the slowest step took",
+      "sql": "SELECT (s.ended_ms - s.started_ms) / 1000.0 FROM spans s WHERE s.run_id = (SELECT id FROM runs WHERE label = 'A') AND s.parent_id IS NOT NULL ORDER BY (s.ended_ms - s.started_ms) DESC LIMIT 1"
+    },
+    {
+      "id": "slowest_step_status",
+      "returns": "scalar",
+      "purpose": "status of the slowest step",
+      "sql": "SELECT s.status FROM spans s WHERE s.run_id = (SELECT id FROM runs WHERE label = 'A') AND s.parent_id IS NOT NULL ORDER BY (s.ended_ms - s.started_ms) DESC LIMIT 1"
+    },
+    {
+      "id": "stop_rerank_seconds",
+      "returns": "scalar",
+      "purpose": "Rerank stop: seconds the rerank step took",
+      "sql": "SELECT (ended_ms - started_ms) / 1000.0 FROM spans WHERE run_id = (SELECT id FROM runs WHERE label = 'A') AND name = 'rerank'"
+    },
+    {
+      "id": "trace_steps",
+      "returns": "rows",
+      "purpose": "the nine steps of run A with time, status and reason",
+      "sql": "SELECT name, started_ms, ended_ms, status, reason, json_extract(attributes_json, '$.cost_usd') AS cost_usd FROM spans WHERE run_id = (SELECT id FROM runs WHERE label = 'A') AND parent_id IS NOT NULL ORDER BY started_ms"
+    },
+    {
+      "id": "trace_step_count",
+      "returns": "scalar",
+      "purpose": "steps under the run's root span",
+      "sql": "SELECT COUNT(*) FROM spans WHERE run_id = (SELECT id FROM runs WHERE label = 'A') AND parent_id IS NOT NULL"
+    },
+    {
+      "id": "trace_failed_steps",
+      "returns": "scalar",
+      "purpose": "steps of run A whose status is not ok",
+      "sql": "SELECT COUNT(*) FROM spans WHERE run_id = (SELECT id FROM runs WHERE label = 'A') AND status <> 'ok'"
+    },
+    {
+      "id": "answer_is_last_step",
+      "returns": "scalar",
+      "purpose": "1 if the answer step starts after every other step",
+      "sql": "SELECT CASE WHEN (SELECT started_ms FROM spans WHERE run_id = (SELECT id FROM runs WHERE label = 'A') AND name = 'answer') >= (SELECT MAX(started_ms) FROM spans WHERE run_id = (SELECT id FROM runs WHERE label = 'A') AND name <> 'answer' AND parent_id IS NOT NULL) THEN 1 ELSE 0 END"
+    },
+    {
+      "id": "guardrail_blocked",
+      "returns": "scalar",
+      "purpose": "items the guardrail blocked on run A",
+      "sql": "SELECT COALESCE(SUM(blocked), 0) FROM guardrail_scans WHERE run_id = (SELECT id FROM runs WHERE label = 'A')"
+    },
+    {
+      "id": "guardrail_subjects_scanned",
+      "returns": "scalar",
+      "purpose": "distinct subjects the guardrail scanned (the question, the passages)",
+      "sql": "SELECT COUNT(DISTINCT subject) FROM guardrail_scans WHERE run_id = (SELECT id FROM runs WHERE label = 'A')"
+    },
+    {
+      "id": "model_id",
+      "returns": "scalar",
+      "purpose": "the model id that was really called",
+      "sql": "SELECT model FROM runs WHERE label = 'A'"
+    },
+    {
+      "id": "model_context_share",
+      "returns": "scalar",
+      "purpose": "share of the context used, in percent, unrounded (the format rule writes it)",
+      "sql": "SELECT 100.0 * context_tokens / context_limit FROM runs WHERE label = 'A'"
+    },
+    {
+      "id": "model_prompt_has_instruction",
+      "returns": "scalar",
+      "purpose": "1 if the system prompt tells the model to answer only from the retrieved passages",
+      "sql": "SELECT CASE WHEN system_prompt LIKE '%only from the retrieved passages%' THEN 1 ELSE 0 END FROM runs WHERE label = 'A'"
+    },
+    {
+      "id": "model_settings_present",
+      "returns": "scalar",
+      "purpose": "1 if the run recorded its settings",
+      "sql": "SELECT CASE WHEN settings_json IS NOT NULL THEN 1 ELSE 0 END FROM runs WHERE label = 'A'"
+    },
+    {
+      "id": "run_a_cost_usd",
+      "returns": "scalar",
+      "purpose": "cost of the morning answer in dollars",
+      "sql": "SELECT cost_usd FROM runs WHERE label = 'A'"
+    },
+    {
+      "id": "run_a_latency_seconds",
+      "returns": "scalar",
+      "purpose": "latency of the morning answer in seconds",
+      "sql": "SELECT latency_ms / 1000.0 FROM runs WHERE label = 'A'"
+    },
+    {
+      "id": "reading_cost_saving_pct",
+      "returns": "scalar",
+      "purpose": "measured fall in reading cost per document from 10 Feb, in percent, unrounded (the format rule writes it)",
+      "sql": "SELECT 100.0 * (b.v - a.v) / b.v FROM (SELECT SUM(reading_cost_usd) / SUM(documents_read) AS v FROM daily_costs WHERE day < (SELECT substr(changed_at, 1, 10) FROM versions WHERE id = 'v-10feb')) b, (SELECT SUM(reading_cost_usd) / SUM(documents_read) AS v FROM daily_costs WHERE day >= (SELECT substr(changed_at, 1, 10) FROM versions WHERE id = 'v-10feb')) a"
+    },
+    {
+      "id": "cost_falls_on_10feb",
+      "returns": "scalar",
+      "purpose": "1 if reading cost per document is lower from 10 Feb than before",
+      "sql": "SELECT CASE WHEN a.v < b.v THEN 1 ELSE 0 END FROM (SELECT SUM(reading_cost_usd) / SUM(documents_read) AS v FROM daily_costs WHERE day < (SELECT substr(changed_at, 1, 10) FROM versions WHERE id = 'v-10feb')) b, (SELECT SUM(reading_cost_usd) / SUM(documents_read) AS v FROM daily_costs WHERE day >= (SELECT substr(changed_at, 1, 10) FROM versions WHERE id = 'v-10feb')) a"
+    },
+    {
+      "id": "cost_chart_rows",
+      "returns": "rows",
+      "purpose": "reading cost per document, by day",
+      "sql": "SELECT day, reading_cost_usd / documents_read AS cost_per_document FROM daily_costs ORDER BY day"
+    },
+    {
+      "id": "v10feb_text_ok",
+      "returns": "scalar",
+      "purpose": "1 if the 10 Feb entry records the fast reader and the slow fallback turned off",
+      "sql": "SELECT COUNT(*) FROM versions WHERE id = 'v-10feb' AND what LIKE '%fast reader%' AND what LIKE '%slow%'"
+    },
+    {
+      "id": "v10feb_before_am2_upload",
+      "returns": "scalar",
+      "purpose": "1 if the 10 Feb change is earlier than Amendment 2's upload",
+      "sql": "SELECT COUNT(*) FROM versions v, documents d WHERE v.id = 'v-10feb' AND d.id = 'marrick-am2' AND v.changed_at < d.uploaded_at"
+    },
+    {
+      "id": "days_change_before_upload",
+      "returns": "scalar",
+      "purpose": "whole days between the 10 Feb change and Amendment 2's upload",
+      "sql": "SELECT CAST(julianday(substr(d.uploaded_at, 1, 10)) - julianday(substr(v.changed_at, 1, 10)) AS INTEGER) FROM documents d, versions v WHERE d.id = 'marrick-am2' AND v.id = 'v-10feb'"
+    },
+    {
+      "id": "v3feb_before_am2_upload",
+      "returns": "scalar",
+      "purpose": "1 if the 3 Feb rebuild is earlier than Amendment 2's upload",
+      "sql": "SELECT COUNT(*) FROM versions v, documents d WHERE v.id = 'v-3feb' AND d.id = 'marrick-am2' AND v.changed_at < d.uploaded_at"
+    },
+    {
+      "id": "am2_indexed_after_rebuild",
+      "returns": "scalar",
+      "purpose": "1 if Amendment 2 was indexed after the 3 Feb rebuild (the nightly update)",
+      "sql": "SELECT COUNT(*) FROM documents d, versions v WHERE d.id = 'marrick-am2' AND v.id = 'v-3feb' AND d.indexed_at > v.changed_at"
+    },
+    {
+      "id": "v12feb_is_upload",
+      "returns": "scalar",
+      "purpose": "1 if the 12 Feb entry is the upload of Amendment 2",
+      "sql": "SELECT COUNT(*) FROM versions v, documents d WHERE v.id = 'v-12feb' AND v.what LIKE '%Amendment 2%' AND d.id = 'marrick-am2' AND substr(v.changed_at, 1, 10) = substr(d.uploaded_at, 1, 10)"
+    },
+    {
+      "id": "other_versions_touching_reading",
+      "returns": "scalar",
+      "purpose": "entries other than the three that touch how documents are read",
+      "sql": "SELECT COUNT(*) FROM versions WHERE id NOT IN ('v-3feb','v-10feb','v-12feb') AND (what LIKE '%reader%' OR what LIKE '%scan%' OR what LIKE '%extraction%')"
+    },
+    {
+      "id": "versions_rows",
+      "returns": "rows",
+      "purpose": "the change log",
+      "sql": "SELECT id, changed_at, what, why, \"by\", pipeline_version FROM versions ORDER BY changed_at"
+    },
+    {
+      "id": "suite_pass_count",
+      "returns": "scalar",
+      "purpose": "nightly suite cases passing under the current pipeline",
+      "sql": "SELECT COALESCE(SUM(passed), 0) FROM suite_results WHERE pipeline_version = 'v2'"
+    },
+    {
+      "id": "suite_case_count",
+      "returns": "scalar",
+      "purpose": "cases in the nightly suite",
+      "sql": "SELECT COUNT(*) FROM suite_cases"
+    },
+    {
+      "id": "suite_failure_count",
+      "returns": "scalar",
+      "purpose": "cases failing under the current pipeline",
+      "sql": "SELECT COUNT(*) FROM suite_results WHERE pipeline_version = 'v2' AND passed = 0"
+    },
+    {
+      "id": "suite_failures_not_same_answer",
+      "returns": "scalar",
+      "purpose": "failing cases under the current version that did NOT pass earlier with the same answer and the same retrieved passages (hashes equal the earlier version's)",
+      "sql": "SELECT COUNT(*) FROM suite_results c LEFT JOIN suite_results p ON p.case_id = c.case_id AND p.pipeline_version = 'v1' WHERE c.pipeline_version = 'v2' AND c.passed = 0 AND NOT (p.passed = 1 AND p.answer_sha = c.answer_sha AND p.retrieved_sha = c.retrieved_sha)"
+    },
+    {
+      "id": "suite_failures",
+      "returns": "rows",
+      "purpose": "the failing cases under the current pipeline",
+      "sql": "SELECT c.id, c.question FROM suite_results r JOIN suite_cases c ON c.id = r.case_id WHERE r.pipeline_version = 'v2' AND r.passed = 0 ORDER BY c.id"
+    },
+    {
+      "id": "suite_last_written",
+      "returns": "scalar",
+      "purpose": "when the suite's questions were last updated",
+      "sql": "SELECT MAX(written_at) FROM suite_cases"
+    },
+    {
+      "id": "suite_written_after_am2",
+      "returns": "scalar",
+      "purpose": "suite cases written on or after Amendment 2's upload",
+      "sql": "SELECT COUNT(*) FROM suite_cases WHERE written_at >= (SELECT uploaded_at FROM documents WHERE id = 'marrick-am2')"
+    },
+    {
+      "id": "suite_last_written_in_january",
+      "returns": "scalar",
+      "purpose": "1 if the suite was last updated in January",
+      "sql": "SELECT CASE WHEN substr(MAX(written_at), 6, 2) = '01' THEN 1 ELSE 0 END FROM suite_cases"
+    },
+    {
+      "id": "suite_cases_about_unread_documents",
+      "returns": "scalar",
+      "purpose": "suite cases that ask whether every document was read",
+      "sql": "SELECT COUNT(*) FROM suite_cases WHERE lower(question) LIKE '%every document%' OR lower(expected) LIKE '%no text%' OR lower(expected) LIKE '%was not read%'"
+    },
+    {
+      "id": "connectors_connected",
+      "returns": "scalar",
+      "purpose": "connectors that are connected",
+      "sql": "SELECT COALESCE(SUM(connected), 0) FROM connectors"
+    },
+    {
+      "id": "connectors_available",
+      "returns": "scalar",
+      "purpose": "connectors available",
+      "sql": "SELECT COUNT(*) FROM connectors"
+    },
+    {
+      "id": "stop_connectors_connected_of_available",
+      "returns": "row",
+      "purpose": "Connectors stop: connected, of available",
+      "sql": "SELECT COALESCE(SUM(connected), 0) AS connected, COUNT(*) AS available FROM connectors"
+    },
+    {
+      "id": "connectors_not_mcp",
+      "returns": "scalar",
+      "purpose": "connectors not reached through MCP",
+      "sql": "SELECT COUNT(*) FROM connectors WHERE protocol <> 'MCP'"
+    },
+    {
+      "id": "court_filings_connected",
+      "returns": "scalar",
+      "purpose": "1 if the court filings connector is connected",
+      "sql": "SELECT connected FROM connectors WHERE id = 'court-filings'"
+    },
+    {
+      "id": "esign_record_am2",
+      "returns": "scalar",
+      "purpose": "e-signature records that are for Amendment 2",
+      "sql": "SELECT COUNT(*) FROM connector_records WHERE connector_id = 'esignature' AND tool = 'get_envelope' AND response_json LIKE '%Amendment 2%'"
+    },
+    {
+      "id": "esign_completed_date",
+      "returns": "scalar",
+      "purpose": "date the signing was completed",
+      "sql": "SELECT json_extract(response_json, '$.completed_at') FROM connector_records WHERE connector_id = 'esignature' AND tool = 'get_envelope' LIMIT 1"
+    },
+    {
+      "id": "esign_delivered_as_scan",
+      "returns": "scalar",
+      "purpose": "1 if the signing record says the document was delivered as a scan",
+      "sql": "SELECT COUNT(*) FROM connector_records WHERE connector_id = 'esignature' AND tool = 'get_envelope' AND json_extract(response_json, '$.delivered_as') = 'scan'"
+    },
+    {
+      "id": "exhibit7_record",
+      "returns": "scalar",
+      "purpose": "filing records for Exhibit 7",
+      "sql": "SELECT COUNT(*) FROM connector_records WHERE connector_id = 'court-filings' AND tool = 'get_filing' AND response_json LIKE '%Exhibit 7%'"
+    },
+    {
+      "id": "exhibit7_cover_only",
+      "returns": "scalar",
+      "purpose": "1 if the filing record holds the cover page only",
+      "sql": "SELECT COUNT(*) FROM connector_records WHERE connector_id = 'court-filings' AND tool = 'get_filing' AND json_extract(response_json, '$.cover_only') = 1"
+    },
+    {
+      "id": "document_store_listing",
+      "returns": "scalar",
+      "purpose": "document store listings of the matter",
+      "sql": "SELECT COUNT(*) FROM connector_records WHERE connector_id = 'document-store' AND tool = 'list_documents'"
+    },
+    {
+      "id": "workspace_document_count",
+      "returns": "scalar",
+      "purpose": "documents in the whole workspace",
+      "sql": "SELECT COUNT(*) FROM documents"
+    },
+    {
+      "id": "docs_without_text_now",
+      "returns": "scalar",
+      "purpose": "documents in the workspace with no chunks, as the tables now stand",
+      "sql": "SELECT COUNT(*) FROM documents WHERE chunk_count = 0"
+    },
+    {
+      "id": "docs_without_text_rows",
+      "returns": "rows",
+      "purpose": "the documents with no chunks (the missing check)",
+      "sql": "SELECT d.matter_id, d.title, d.uploaded_at FROM documents d WHERE d.chunk_count = 0 ORDER BY d.uploaded_at"
+    },
+    {
+      "id": "docs_without_text_before_change",
+      "returns": "scalar",
+      "purpose": "documents with no chunks that arrived before the 10 Feb change",
+      "sql": "SELECT COUNT(*) FROM documents WHERE chunk_count = 0 AND uploaded_at < (SELECT changed_at FROM versions WHERE id = 'v-10feb')"
+    },
+    {
+      "id": "scans_before_change_without_text",
+      "returns": "scalar",
+      "purpose": "scans from before the 10 Feb change with no text",
+      "sql": "SELECT COUNT(*) FROM documents WHERE kind = 'image_pdf' AND uploaded_at < (SELECT changed_at FROM versions WHERE id = 'v-10feb') AND chunk_count = 0"
+    },
+    {
+      "id": "run_b_no_mistake",
+      "returns": "scalar",
+      "purpose": "1 if run B's answer says it found no mistake",
+      "sql": "SELECT COUNT(*) FROM runs WHERE label = 'B' AND (lower(answer) LIKE '%cannot find a mistake%' OR lower(answer) LIKE '%no mistake%' OR lower(answer) LIKE '%can find no%')"
+    },
+    {
+      "id": "run_b_ticks",
+      "returns": "scalar",
+      "purpose": "checks run B passed",
+      "sql": "SELECT COALESCE(SUM(passed), 0) FROM check_results WHERE run_id = (SELECT id FROM runs WHERE label = 'B')"
+    },
+    {
+      "id": "run_b_passage_count",
+      "returns": "scalar",
+      "purpose": "passages run B found when it searched again",
+      "sql": "SELECT COUNT(*) FROM retrievals WHERE run_id = (SELECT id FROM runs WHERE label = 'B')"
+    },
+    {
+      "id": "run_b_read_summary",
+      "returns": "scalar",
+      "purpose": "the documents and clauses run B read, as recorded on its trace",
+      "sql": "SELECT json_extract(attributes_json, '$.trail_detail') FROM spans WHERE run_id = (SELECT id FROM runs WHERE label = 'B') AND json_extract(attributes_json, '$.trail_step') = 3"
+    },
+    {
+      "id": "run_a_recorded_on",
+      "returns": "scalar",
+      "purpose": "the date run A was really run",
+      "sql": "SELECT recorded_on FROM runs WHERE label = 'A'"
+    },
+    {
+      "id": "run_b_recorded_on",
+      "returns": "scalar",
+      "purpose": "the date run B was really run",
+      "sql": "SELECT recorded_on FROM runs WHERE label = 'B'"
+    },
+    {
+      "id": "run_d_cites_am2",
+      "returns": "scalar",
+      "purpose": "1 if run D's answer cites a passage of Amendment 2",
+      "sql": "SELECT COUNT(*) FROM answer_citations a JOIN chunks c ON c.id = a.chunk_id WHERE a.run_id = (SELECT id FROM runs WHERE label = 'D') AND c.document_id = 'marrick-am2'"
+    },
+    {
+      "id": "sql_shown_tables_exist",
+      "returns": "scalar",
+      "purpose": "tables in the shipped database (sanity)",
+      "sql": "SELECT COUNT(*) FROM sqlite_master WHERE type = 'table'"
+    }
+  ]
+}

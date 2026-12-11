@@ -1,0 +1,588 @@
+{
+  "note": "A real session of the Model Context Protocol, recorded on this Mac: three small servers made with the official SDK, each in its own process, one client from the same SDK. Every message is a line that crossed a pipe; t_ms is milliseconds since the session began. The records the servers serve are the rows of connector_records in game.sqlite. The page shows this file and makes no MCP call.",
+  "recorded_at": "2026-12-11T11:06:06+0530",
+  "recorded_on": "2026-12-11",
+  "duration_ms": 711,
+  "sdk": {
+    "name": "@modelcontextprotocol/sdk",
+    "version": "1.32.2"
+  },
+  "wire": "JSON-RPC 2.0",
+  "servers": [
+    {
+      "id": "document-store",
+      "name": "document-store",
+      "transport": "stdio, a separate Node process",
+      "protocol_version": "2025-11-25",
+      "server_info": {
+        "name": "document-store",
+        "version": "1.0.0"
+      },
+      "tools": [
+        {
+          "name": "list_documents",
+          "description": "List the documents in a matter",
+          "input_schema": {
+            "type": "object",
+            "properties": {
+              "matter_id": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "matter_id"
+            ],
+            "$schema": "http://json-schema.org/draft-07/schema#"
+          }
+        }
+      ],
+      "call": {
+        "tool": "list_documents",
+        "arguments": {
+          "matter_id": "marrick"
+        },
+        "is_error": false,
+        "result_text": "{\"matter_id\":\"marrick\",\"documents\":[{\"id\":\"marrick-msa\",\"title\":\"Master Services Agreement.pdf\",\"kind\":\"text_pdf\",\"pages\":23,\"uploaded_at\":\"2023-01-18\",\"synced_at\":\"2023-01-18T10:05:00\"},{\"id\":\"marrick-order\",\"title\":\"Order Form No. 1.pdf\",\"kind\":\"text_pdf\",\"pages\":2,\"uploaded_at\":\"2023-01-18\",\"synced_at\":\"2023-01-18T10:06:00\"},{\"id\":\"marrick-dpa\",\"title\":\"Data Processing Addendum.pdf\",\"kind\":\"text_pdf\",\"pages\":3,\"uploaded_at\":\"2023-01-18\",\"synced_at\":\"2023-01-18T10:07:00\"},{\"id\":\"marrick-am1\",\"title\":\"Amendment 1.pdf\",\"kind\":\"text_pdf\",\"pages\":4,\"uploaded_at\":\"2024-03-12\",\"synced_at\":\"2024-03-12T09:40:00\"},{\"id\":\"marrick-am2\",\"title\":\"Amendment 2 (signed).pdf\",\"kind\":\"image_pdf\",\"pages\":3,\"uploaded_at\":\"2025-02-12\",\"synced_at\":\"2025-02-12T16:41:00\"}]}",
+        "result": {
+          "matter_id": "marrick",
+          "documents": [
+            {
+              "id": "marrick-msa",
+              "title": "Master Services Agreement.pdf",
+              "kind": "text_pdf",
+              "pages": 23,
+              "uploaded_at": "2023-01-18",
+              "synced_at": "2023-01-18T10:05:00"
+            },
+            {
+              "id": "marrick-order",
+              "title": "Order Form No. 1.pdf",
+              "kind": "text_pdf",
+              "pages": 2,
+              "uploaded_at": "2023-01-18",
+              "synced_at": "2023-01-18T10:06:00"
+            },
+            {
+              "id": "marrick-dpa",
+              "title": "Data Processing Addendum.pdf",
+              "kind": "text_pdf",
+              "pages": 3,
+              "uploaded_at": "2023-01-18",
+              "synced_at": "2023-01-18T10:07:00"
+            },
+            {
+              "id": "marrick-am1",
+              "title": "Amendment 1.pdf",
+              "kind": "text_pdf",
+              "pages": 4,
+              "uploaded_at": "2024-03-12",
+              "synced_at": "2024-03-12T09:40:00"
+            },
+            {
+              "id": "marrick-am2",
+              "title": "Amendment 2 (signed).pdf",
+              "kind": "image_pdf",
+              "pages": 3,
+              "uploaded_at": "2025-02-12",
+              "synced_at": "2025-02-12T16:41:00"
+            }
+          ]
+        },
+        "served_record_matches_database": true
+      },
+      "exchange": [
+        {
+          "n": 1,
+          "t_ms": 4.549,
+          "direction": "client->server",
+          "message": {
+            "method": "initialize",
+            "params": {
+              "protocolVersion": "2025-11-25",
+              "capabilities": {},
+              "clientInfo": {
+                "name": "oitc-recorder",
+                "version": "1.0.0"
+              }
+            },
+            "jsonrpc": "2.0",
+            "id": 0
+          }
+        },
+        {
+          "n": 2,
+          "t_ms": 208.796,
+          "direction": "server->client",
+          "message": {
+            "jsonrpc": "2.0",
+            "id": 0,
+            "result": {
+              "protocolVersion": "2025-11-25",
+              "capabilities": {
+                "tools": {
+                  "listChanged": true
+                }
+              },
+              "serverInfo": {
+                "name": "document-store",
+                "version": "1.0.0"
+              }
+            }
+          }
+        },
+        {
+          "n": 3,
+          "t_ms": 209.947,
+          "direction": "client->server",
+          "message": {
+            "method": "notifications/initialized",
+            "jsonrpc": "2.0"
+          }
+        },
+        {
+          "n": 4,
+          "t_ms": 210.006,
+          "direction": "client->server",
+          "message": {
+            "method": "tools/list",
+            "jsonrpc": "2.0",
+            "id": 1
+          }
+        },
+        {
+          "n": 5,
+          "t_ms": 211.955,
+          "direction": "server->client",
+          "message": {
+            "jsonrpc": "2.0",
+            "id": 1,
+            "result": {
+              "tools": [
+                {
+                  "name": "list_documents",
+                  "description": "List the documents in a matter",
+                  "inputSchema": {
+                    "$schema": "http://json-schema.org/draft-07/schema#",
+                    "type": "object",
+                    "properties": {
+                      "matter_id": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "matter_id"
+                    ]
+                  },
+                  "execution": {
+                    "taskSupport": "forbidden"
+                  }
+                }
+              ]
+            }
+          }
+        },
+        {
+          "n": 6,
+          "t_ms": 213.027,
+          "direction": "client->server",
+          "message": {
+            "method": "tools/call",
+            "params": {
+              "name": "list_documents",
+              "arguments": {
+                "matter_id": "marrick"
+              }
+            },
+            "jsonrpc": "2.0",
+            "id": 2
+          }
+        },
+        {
+          "n": 7,
+          "t_ms": 214.372,
+          "direction": "server->client",
+          "message": {
+            "jsonrpc": "2.0",
+            "id": 2,
+            "result": {
+              "content": [
+                {
+                  "type": "text",
+                  "text": "{\"matter_id\":\"marrick\",\"documents\":[{\"id\":\"marrick-msa\",\"title\":\"Master Services Agreement.pdf\",\"kind\":\"text_pdf\",\"pages\":23,\"uploaded_at\":\"2023-01-18\",\"synced_at\":\"2023-01-18T10:05:00\"},{\"id\":\"marrick-order\",\"title\":\"Order Form No. 1.pdf\",\"kind\":\"text_pdf\",\"pages\":2,\"uploaded_at\":\"2023-01-18\",\"synced_at\":\"2023-01-18T10:06:00\"},{\"id\":\"marrick-dpa\",\"title\":\"Data Processing Addendum.pdf\",\"kind\":\"text_pdf\",\"pages\":3,\"uploaded_at\":\"2023-01-18\",\"synced_at\":\"2023-01-18T10:07:00\"},{\"id\":\"marrick-am1\",\"title\":\"Amendment 1.pdf\",\"kind\":\"text_pdf\",\"pages\":4,\"uploaded_at\":\"2024-03-12\",\"synced_at\":\"2024-03-12T09:40:00\"},{\"id\":\"marrick-am2\",\"title\":\"Amendment 2 (signed).pdf\",\"kind\":\"image_pdf\",\"pages\":3,\"uploaded_at\":\"2025-02-12\",\"synced_at\":\"2025-02-12T16:41:00\"}]}"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "esignature",
+      "name": "e-signature",
+      "transport": "stdio, a separate Node process",
+      "protocol_version": "2025-11-25",
+      "server_info": {
+        "name": "e-signature",
+        "version": "1.0.0"
+      },
+      "tools": [
+        {
+          "name": "get_envelope",
+          "description": "Look up the e-signature envelope for a document",
+          "input_schema": {
+            "type": "object",
+            "properties": {
+              "document": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "document"
+            ],
+            "$schema": "http://json-schema.org/draft-07/schema#"
+          }
+        }
+      ],
+      "call": {
+        "tool": "get_envelope",
+        "arguments": {
+          "document": "Amendment 2 (signed).pdf"
+        },
+        "is_error": false,
+        "result_text": "{\"envelope_id\":\"env-marrick-amendment-2\",\"subject\":\"Amendment No. 2 to the Master Services Agreement dated 16 January 2023\",\"document\":\"Amendment 2 (signed).pdf\",\"status\":\"completed\",\"completed_at\":\"2025-02-12\",\"signers\":[{\"for\":\"SALTMARSH LOGISTICS LTD\",\"name\":\"Helen Orrin\",\"title\":\"Chief Financial Officer\",\"signed_on\":\"2025-02-12\"},{\"for\":\"MARRICK FREIGHT SYSTEMS INC\",\"name\":\"Dale Whitcomb\",\"title\":\"Chief Executive Officer\",\"signed_on\":\"2025-02-12\"}],\"delivered_as\":\"scan\",\"pages\":3}",
+        "result": {
+          "envelope_id": "env-marrick-amendment-2",
+          "subject": "Amendment No. 2 to the Master Services Agreement dated 16 January 2023",
+          "document": "Amendment 2 (signed).pdf",
+          "status": "completed",
+          "completed_at": "2025-02-12",
+          "signers": [
+            {
+              "for": "SALTMARSH LOGISTICS LTD",
+              "name": "Helen Orrin",
+              "title": "Chief Financial Officer",
+              "signed_on": "2025-02-12"
+            },
+            {
+              "for": "MARRICK FREIGHT SYSTEMS INC",
+              "name": "Dale Whitcomb",
+              "title": "Chief Executive Officer",
+              "signed_on": "2025-02-12"
+            }
+          ],
+          "delivered_as": "scan",
+          "pages": 3
+        },
+        "served_record_matches_database": true
+      },
+      "exchange": [
+        {
+          "n": 1,
+          "t_ms": 0.997,
+          "direction": "client->server",
+          "message": {
+            "method": "initialize",
+            "params": {
+              "protocolVersion": "2025-11-25",
+              "capabilities": {},
+              "clientInfo": {
+                "name": "oitc-recorder",
+                "version": "1.0.0"
+              }
+            },
+            "jsonrpc": "2.0",
+            "id": 0
+          }
+        },
+        {
+          "n": 2,
+          "t_ms": 202.583,
+          "direction": "server->client",
+          "message": {
+            "jsonrpc": "2.0",
+            "id": 0,
+            "result": {
+              "protocolVersion": "2025-11-25",
+              "capabilities": {
+                "tools": {
+                  "listChanged": true
+                }
+              },
+              "serverInfo": {
+                "name": "e-signature",
+                "version": "1.0.0"
+              }
+            }
+          }
+        },
+        {
+          "n": 3,
+          "t_ms": 202.683,
+          "direction": "client->server",
+          "message": {
+            "method": "notifications/initialized",
+            "jsonrpc": "2.0"
+          }
+        },
+        {
+          "n": 4,
+          "t_ms": 202.723,
+          "direction": "client->server",
+          "message": {
+            "method": "tools/list",
+            "jsonrpc": "2.0",
+            "id": 1
+          }
+        },
+        {
+          "n": 5,
+          "t_ms": 204.489,
+          "direction": "server->client",
+          "message": {
+            "jsonrpc": "2.0",
+            "id": 1,
+            "result": {
+              "tools": [
+                {
+                  "name": "get_envelope",
+                  "description": "Look up the e-signature envelope for a document",
+                  "inputSchema": {
+                    "$schema": "http://json-schema.org/draft-07/schema#",
+                    "type": "object",
+                    "properties": {
+                      "document": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "document"
+                    ]
+                  },
+                  "execution": {
+                    "taskSupport": "forbidden"
+                  }
+                }
+              ]
+            }
+          }
+        },
+        {
+          "n": 6,
+          "t_ms": 204.619,
+          "direction": "client->server",
+          "message": {
+            "method": "tools/call",
+            "params": {
+              "name": "get_envelope",
+              "arguments": {
+                "document": "Amendment 2 (signed).pdf"
+              }
+            },
+            "jsonrpc": "2.0",
+            "id": 2
+          }
+        },
+        {
+          "n": 7,
+          "t_ms": 205.851,
+          "direction": "server->client",
+          "message": {
+            "jsonrpc": "2.0",
+            "id": 2,
+            "result": {
+              "content": [
+                {
+                  "type": "text",
+                  "text": "{\"envelope_id\":\"env-marrick-amendment-2\",\"subject\":\"Amendment No. 2 to the Master Services Agreement dated 16 January 2023\",\"document\":\"Amendment 2 (signed).pdf\",\"status\":\"completed\",\"completed_at\":\"2025-02-12\",\"signers\":[{\"for\":\"SALTMARSH LOGISTICS LTD\",\"name\":\"Helen Orrin\",\"title\":\"Chief Financial Officer\",\"signed_on\":\"2025-02-12\"},{\"for\":\"MARRICK FREIGHT SYSTEMS INC\",\"name\":\"Dale Whitcomb\",\"title\":\"Chief Executive Officer\",\"signed_on\":\"2025-02-12\"}],\"delivered_as\":\"scan\",\"pages\":3}"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "court-filings",
+      "name": "court-filings",
+      "transport": "stdio, a separate Node process",
+      "protocol_version": "2025-11-25",
+      "server_info": {
+        "name": "court-filings",
+        "version": "1.0.0"
+      },
+      "tools": [
+        {
+          "name": "get_filing",
+          "description": "Look up an exhibit filed with the court",
+          "input_schema": {
+            "type": "object",
+            "properties": {
+              "exhibit": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "exhibit"
+            ],
+            "$schema": "http://json-schema.org/draft-07/schema#"
+          }
+        }
+      ],
+      "call": {
+        "tool": "get_filing",
+        "arguments": {
+          "exhibit": "Exhibit 7"
+        },
+        "is_error": false,
+        "result_text": "{\"exhibit\":\"Exhibit 7\",\"title\":\"Amendment No. 2 to the Master Services Agreement dated 16 January 2023\",\"dated\":\"2025-02-12\",\"pages\":3,\"cover_only\":1,\"cover_page\":{\"page\":1,\"lines\":[\"AMENDMENT NO. 2\",\"to the Master Services Agreement dated 16 January 2023\",\"Dated 12 February 2025\",\"between\",\"SALTMARSH LOGISTICS LTD (the Customer)\",\"and\",\"MARRICK FREIGHT SYSTEMS INC (the Supplier)\",\"Executed electronically. Delivered as a scanned copy of the signed original.\"]},\"terms_shown\":0}",
+        "result": {
+          "exhibit": "Exhibit 7",
+          "title": "Amendment No. 2 to the Master Services Agreement dated 16 January 2023",
+          "dated": "2025-02-12",
+          "pages": 3,
+          "cover_only": 1,
+          "cover_page": {
+            "page": 1,
+            "lines": [
+              "AMENDMENT NO. 2",
+              "to the Master Services Agreement dated 16 January 2023",
+              "Dated 12 February 2025",
+              "between",
+              "SALTMARSH LOGISTICS LTD (the Customer)",
+              "and",
+              "MARRICK FREIGHT SYSTEMS INC (the Supplier)",
+              "Executed electronically. Delivered as a scanned copy of the signed original."
+            ]
+          },
+          "terms_shown": 0
+        },
+        "served_record_matches_database": true
+      },
+      "exchange": [
+        {
+          "n": 1,
+          "t_ms": 0.843,
+          "direction": "client->server",
+          "message": {
+            "method": "initialize",
+            "params": {
+              "protocolVersion": "2025-11-25",
+              "capabilities": {},
+              "clientInfo": {
+                "name": "oitc-recorder",
+                "version": "1.0.0"
+              }
+            },
+            "jsonrpc": "2.0",
+            "id": 0
+          }
+        },
+        {
+          "n": 2,
+          "t_ms": 200.974,
+          "direction": "server->client",
+          "message": {
+            "jsonrpc": "2.0",
+            "id": 0,
+            "result": {
+              "protocolVersion": "2025-11-25",
+              "capabilities": {
+                "tools": {
+                  "listChanged": true
+                }
+              },
+              "serverInfo": {
+                "name": "court-filings",
+                "version": "1.0.0"
+              }
+            }
+          }
+        },
+        {
+          "n": 3,
+          "t_ms": 201.068,
+          "direction": "client->server",
+          "message": {
+            "method": "notifications/initialized",
+            "jsonrpc": "2.0"
+          }
+        },
+        {
+          "n": 4,
+          "t_ms": 201.133,
+          "direction": "client->server",
+          "message": {
+            "method": "tools/list",
+            "jsonrpc": "2.0",
+            "id": 1
+          }
+        },
+        {
+          "n": 5,
+          "t_ms": 202.964,
+          "direction": "server->client",
+          "message": {
+            "jsonrpc": "2.0",
+            "id": 1,
+            "result": {
+              "tools": [
+                {
+                  "name": "get_filing",
+                  "description": "Look up an exhibit filed with the court",
+                  "inputSchema": {
+                    "$schema": "http://json-schema.org/draft-07/schema#",
+                    "type": "object",
+                    "properties": {
+                      "exhibit": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "exhibit"
+                    ]
+                  },
+                  "execution": {
+                    "taskSupport": "forbidden"
+                  }
+                }
+              ]
+            }
+          }
+        },
+        {
+          "n": 6,
+          "t_ms": 203.075,
+          "direction": "client->server",
+          "message": {
+            "method": "tools/call",
+            "params": {
+              "name": "get_filing",
+              "arguments": {
+                "exhibit": "Exhibit 7"
+              }
+            },
+            "jsonrpc": "2.0",
+            "id": 2
+          }
+        },
+        {
+          "n": 7,
+          "t_ms": 204.5,
+          "direction": "server->client",
+          "message": {
+            "jsonrpc": "2.0",
+            "id": 2,
+            "result": {
+              "content": [
+                {
+                  "type": "text",
+                  "text": "{\"exhibit\":\"Exhibit 7\",\"title\":\"Amendment No. 2 to the Master Services Agreement dated 16 January 2023\",\"dated\":\"2025-02-12\",\"pages\":3,\"cover_only\":1,\"cover_page\":{\"page\":1,\"lines\":[\"AMENDMENT NO. 2\",\"to the Master Services Agreement dated 16 January 2023\",\"Dated 12 February 2025\",\"between\",\"SALTMARSH LOGISTICS LTD (the Customer)\",\"and\",\"MARRICK FREIGHT SYSTEMS INC (the Supplier)\",\"Executed electronically. Delivered as a scanned copy of the signed original.\"]},\"terms_shown\":0}"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

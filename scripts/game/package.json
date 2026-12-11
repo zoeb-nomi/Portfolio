@@ -1,0 +1,9 @@
+{
+  "name": "zoebnomi-game-notices",
+  "private": true,
+  "type": "module",
+  "description": "Local tooling for the game pages' list of open source projects and THIRD_PARTY_NOTICES.txt. Deliberately NOT part of the site's dependency tree: nothing here ships to the browser and CI does not install it. Install with: npm run game:install (from the repo root).",
+  "dependencies": {
+    "license-checker-rseidelsohn": "4.4.2"
+  }
+}

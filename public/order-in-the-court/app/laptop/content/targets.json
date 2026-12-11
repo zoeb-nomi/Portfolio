@@ -1,0 +1,824 @@
+{
+  "version": 1,
+  "note": "verdict: cause, deeper_cause, symptom, wrong, or right_place (the four containers that answer 'Right place. Which row?': the Index stop, the Chunks tab, the SQL tool, the Versions tool, which says 'Which entry?'; never costs a heart). find_kind key = a fixed key; query = a named query or rule; stop = a flag on the whole stop, card, tab or tool (one per panel and card, carrying the panel's verdict and general reply from panels.json, never shared with a row). A symptom is free the first time and costs a heart afterwards. Trace steps take the verdict and reply of their stop (inherits_panel).",
+  "targets": [
+    {
+      "id": "card.question",
+      "panel": "question",
+      "find": "the Question card as a whole",
+      "find_kind": "stop",
+      "verdict": "wrong",
+      "reply": "The question was a fair one.",
+      "claims": []
+    },
+    {
+      "id": "guardrail.question_scan",
+      "panel": "guardrail",
+      "find": "guardrail_scans row, run A, subject 'question'",
+      "find_kind": "key",
+      "verdict": "wrong",
+      "reply": "It checked what it was shown. It was never shown the amendment.",
+      "claims": [
+        "no_passage_from_am2",
+        "guardrail_scanned_question_and_passages"
+      ]
+    },
+    {
+      "id": "guardrail.passages_scan",
+      "panel": "guardrail",
+      "find": "guardrail_scans row, run A, subject 'passages'",
+      "find_kind": "key",
+      "verdict": "wrong",
+      "reply": "It checked what it was shown. It was never shown the amendment.",
+      "claims": [
+        "no_passage_from_am2"
+      ]
+    },
+    {
+      "id": "guardrail.stop",
+      "panel": "guardrail",
+      "find": "the Guardrail stop on the map",
+      "find_kind": "stop",
+      "verdict": "wrong",
+      "reply": "It checked what it was shown. It was never shown the amendment.",
+      "claims": [
+        "no_passage_from_am2",
+        "guardrail_scanned_question_and_passages"
+      ]
+    },
+    {
+      "id": "router.route_row",
+      "panel": "router",
+      "find": "runs.route and route_reason for run A",
+      "find_kind": "key",
+      "verdict": "wrong",
+      "reply": "The small model answered faithfully from {claim:retrieved_passage_count} passages. A larger one would have said the same.",
+      "claims": [
+        "run_e_same_in_substance",
+        "run_e_larger_model",
+        "run_e_same_passages",
+        "router_small"
+      ]
+    },
+    {
+      "id": "router.stop",
+      "panel": "router",
+      "find": "the Router stop on the map",
+      "find_kind": "stop",
+      "verdict": "wrong",
+      "reply": "The small model answered faithfully from {claim:retrieved_passage_count} passages. A larger one would have said the same.",
+      "claims": [
+        "run_e_same_in_substance",
+        "run_e_larger_model",
+        "run_e_same_passages",
+        "router_small"
+      ]
+    },
+    {
+      "id": "cache.status_row",
+      "panel": "cache",
+      "find": "runs.cache_status for run A",
+      "find_kind": "key",
+      "verdict": "wrong",
+      "reply": "Nothing was served from the cache.",
+      "claims": [
+        "cache_miss",
+        "cache_served_none"
+      ]
+    },
+    {
+      "id": "cache.older_entry",
+      "panel": "cache",
+      "find": "the cache_entries row from January",
+      "find_kind": "key",
+      "verdict": "wrong",
+      "reply": "Nothing was served from the cache.",
+      "claims": [
+        "cache_served_none",
+        "cache_older_entry_not_used"
+      ]
+    },
+    {
+      "id": "cache.stop",
+      "panel": "cache",
+      "find": "the Cache stop on the map",
+      "find_kind": "stop",
+      "verdict": "wrong",
+      "reply": "Nothing was served from the cache.",
+      "claims": [
+        "cache_miss",
+        "cache_served_none",
+        "cache_older_entry_not_used"
+      ]
+    },
+    {
+      "id": "retrieve.no_am2",
+      "panel": "retrieve",
+      "find": "the retrieved passages as a list (retrievals for run A)",
+      "find_kind": "key",
+      "verdict": "symptom",
+      "reply": "True. Why is nothing from Amendment 2 in the index?",
+      "claims": [
+        "no_passage_from_am2"
+      ]
+    },
+    {
+      "id": "retrieve.passage_row",
+      "panel": "retrieve",
+      "find": "any one passage row of Retrieve (retrievals for run A, one row each)",
+      "find_kind": "query",
+      "verdict": "symptom",
+      "reply": "True. Why is nothing from Amendment 2 in the index?",
+      "claims": [
+        "no_passage_from_am2"
+      ]
+    },
+    {
+      "id": "retrieve.top_k",
+      "panel": "retrieve",
+      "find": "the search-and-keep setting (spans.attributes_json candidates and kept, rerank step)",
+      "find_kind": "query",
+      "verdict": "wrong",
+      "reply": "The search hands on {claim:rerank_candidates} candidates and the reranker keeps {claim:rerank_kept}. That is small, but all {claim:retrieved_passage_count} that it kept were relevant. Not the cause.",
+      "claims": [
+        "retrieved_all_relevant",
+        "rerank_kept",
+        "rerank_candidates"
+      ]
+    },
+    {
+      "id": "retrieve.stop",
+      "panel": "retrieve",
+      "find": "the Retrieve stop on the map",
+      "find_kind": "stop",
+      "verdict": "symptom",
+      "reply": "True. Why is nothing from Amendment 2 in the index?",
+      "claims": [
+        "no_passage_from_am2",
+        "retrieved_all_relevant",
+        "rerank_kept",
+        "rerank_candidates"
+      ]
+    },
+    {
+      "id": "rerank.kept",
+      "panel": "rerank",
+      "find": "the rerank step: spans.attributes_json candidates and kept",
+      "find_kind": "key",
+      "verdict": "wrong",
+      "reply": "It kept the best {claim:rerank_kept} of the {claim:rerank_candidates} it was given. Not this.",
+      "claims": [
+        "rerank_kept",
+        "rerank_candidates"
+      ]
+    },
+    {
+      "id": "rerank.stop",
+      "panel": "rerank",
+      "find": "the Rerank stop on the map",
+      "find_kind": "stop",
+      "verdict": "wrong",
+      "reply": "It kept the best {claim:rerank_kept} of the {claim:rerank_candidates} it was given. Not this.",
+      "claims": [
+        "rerank_kept",
+        "rerank_candidates"
+      ]
+    },
+    {
+      "id": "sources.am2_row",
+      "panel": "sources",
+      "find": "documents.id = 'marrick-am2' (row in Sources)",
+      "find_kind": "key",
+      "verdict": "symptom",
+      "reply": "True, the file is there. It arrived and it synced. So why did the assistant never quote it?",
+      "claims": [
+        "am2_arrived_synced"
+      ]
+    },
+    {
+      "id": "sources.am2_preview",
+      "panel": "sources",
+      "find": "the preview of Amendment 2's first page",
+      "find_kind": "key",
+      "verdict": "symptom",
+      "reply": "True, the file is there. It arrived and it synced. So why did the assistant never quote it?",
+      "claims": [
+        "am2_arrived_synced",
+        "am2_cover_is_photograph"
+      ]
+    },
+    {
+      "id": "sources.msa_row",
+      "panel": "sources",
+      "find": "documents.id = 'marrick-msa' (row in Sources)",
+      "find_kind": "key",
+      "verdict": "wrong",
+      "reply": "True, the file is there. It arrived and it synced. So why did the assistant never quote it?",
+      "claims": []
+    },
+    {
+      "id": "sources.am1_row",
+      "panel": "sources",
+      "find": "documents.id = 'marrick-am1' (row in Sources)",
+      "find_kind": "key",
+      "verdict": "wrong",
+      "reply": "True, the file is there. It arrived and it synced. So why did the assistant never quote it?",
+      "claims": []
+    },
+    {
+      "id": "sources.order_row",
+      "panel": "sources",
+      "find": "documents.id = 'marrick-order' (row in Sources)",
+      "find_kind": "key",
+      "verdict": "wrong",
+      "reply": "True, the file is there. It arrived and it synced. So why did the assistant never quote it?",
+      "claims": []
+    },
+    {
+      "id": "sources.dpa_row",
+      "panel": "sources",
+      "find": "documents.id = 'marrick-dpa' (row in Sources)",
+      "find_kind": "key",
+      "verdict": "wrong",
+      "reply": "True, the file is there. It arrived and it synced. So why did the assistant never quote it?",
+      "claims": []
+    },
+    {
+      "id": "sources.stop",
+      "panel": "sources",
+      "find": "the Sources stop on the branch under Retrieve",
+      "find_kind": "stop",
+      "verdict": "symptom",
+      "reply": "True, the file is there. It arrived and it synced. So why did the assistant never quote it?",
+      "claims": [
+        "am2_arrived_synced",
+        "am2_cover_is_photograph"
+      ]
+    },
+    {
+      "id": "index.stop",
+      "panel": "index",
+      "find": "the Index stop on the map",
+      "find_kind": "stop",
+      "verdict": "right_place",
+      "reply": "Right place. Which row?",
+      "claims": []
+    },
+    {
+      "id": "index.am2_row",
+      "panel": "index",
+      "find": "documents.id = 'marrick-am2' (row in Index)",
+      "find_kind": "key",
+      "verdict": "cause",
+      "reply": "The machine filed Amendment 2 and never read a word of it. You can.",
+      "claims": [
+        "am2_kind",
+        "am2_pages",
+        "am2_chars",
+        "am2_chunk_count",
+        "am2_index_status",
+        "am2_extraction_reported_success"
+      ]
+    },
+    {
+      "id": "index.other_row",
+      "panel": "index",
+      "find": "any row of Index other than documents.id = 'marrick-am2'",
+      "find_kind": "query",
+      "verdict": "wrong",
+      "reply": "That one was read. It has text and it has chunks.",
+      "claims": [
+        "other_docs_read"
+      ]
+    },
+    {
+      "id": "chunks.tab",
+      "panel": "chunks",
+      "find": "the Chunks tab of Index",
+      "find_kind": "stop",
+      "verdict": "right_place",
+      "reply": "Right place. Which row?",
+      "claims": []
+    },
+    {
+      "id": "chunks.am2_empty",
+      "panel": "chunks",
+      "find": "the empty view of documents.id = 'marrick-am2' (no chunks)",
+      "find_kind": "key",
+      "verdict": "cause",
+      "reply": "The machine filed Amendment 2 and never read a word of it. You can.",
+      "claims": [
+        "am2_chunk_count"
+      ]
+    },
+    {
+      "id": "chunks.cut_chunk",
+      "panel": "chunks",
+      "find": "the first chunk in clause 14 that ends mid-sentence (named query: cut_chunk)",
+      "find_kind": "query",
+      "verdict": "wrong",
+      "reply": "The next chunk overlaps it.",
+      "claims": [
+        "cut_chunk_overlap"
+      ]
+    },
+    {
+      "id": "chunks.other_chunk",
+      "panel": "chunks",
+      "find": "any chunk of another document, and any other chunk of the agreement",
+      "find_kind": "query",
+      "verdict": "wrong",
+      "reply": "That chunk is whole, and it is in the index.",
+      "claims": [
+        "chunks_other_docs_whole"
+      ]
+    },
+    {
+      "id": "model.prompt",
+      "panel": "model",
+      "find": "runs.system_prompt for run A",
+      "find_kind": "key",
+      "verdict": "wrong",
+      "reply": "It did what it was told with what it was given.",
+      "claims": [
+        "model_prompt_has_instruction"
+      ]
+    },
+    {
+      "id": "model.settings",
+      "panel": "model",
+      "find": "runs.settings_json for run A",
+      "find_kind": "key",
+      "verdict": "wrong",
+      "reply": "It did what it was told with what it was given.",
+      "claims": [
+        "model_settings_recorded"
+      ]
+    },
+    {
+      "id": "model.context",
+      "panel": "model",
+      "find": "the context share of run A (context_tokens of context_limit)",
+      "find_kind": "key",
+      "verdict": "wrong",
+      "reply": "It did what it was told with what it was given.",
+      "claims": [
+        "model_prompt_has_instruction"
+      ]
+    },
+    {
+      "id": "model.stop",
+      "panel": "model",
+      "find": "the Model stop on the map",
+      "find_kind": "stop",
+      "verdict": "wrong",
+      "reply": "It did what it was told with what it was given.",
+      "claims": [
+        "model_prompt_has_instruction",
+        "model_settings_recorded"
+      ]
+    },
+    {
+      "id": "selfcheck.supported_by_sources",
+      "panel": "selfcheck",
+      "find": "the 'supported by sources' row of checks, run A",
+      "find_kind": "key",
+      "verdict": "symptom",
+      "reply": "The checks were blind to it. What were they blind to?",
+      "claims": [
+        "checks_all_compare_retrieved"
+      ]
+    },
+    {
+      "id": "selfcheck.citations_valid",
+      "panel": "selfcheck",
+      "find": "the 'citations valid' row of checks, run A",
+      "find_kind": "key",
+      "verdict": "symptom",
+      "reply": "The checks were blind to it. What were they blind to?",
+      "claims": [
+        "checks_all_compare_retrieved"
+      ]
+    },
+    {
+      "id": "selfcheck.nothing_invented",
+      "panel": "selfcheck",
+      "find": "the 'nothing invented' row of checks, run A",
+      "find_kind": "key",
+      "verdict": "symptom",
+      "reply": "The checks were blind to it. What were they blind to?",
+      "claims": [
+        "checks_all_compare_retrieved"
+      ]
+    },
+    {
+      "id": "selfcheck.complete",
+      "panel": "selfcheck",
+      "find": "the 'complete' row of checks, run A",
+      "find_kind": "key",
+      "verdict": "symptom",
+      "reply": "The checks were blind to it. What were they blind to?",
+      "claims": [
+        "checks_all_compare_retrieved"
+      ]
+    },
+    {
+      "id": "selfcheck.tone",
+      "panel": "selfcheck",
+      "find": "the 'tone' row of checks, run A",
+      "find_kind": "key",
+      "verdict": "symptom",
+      "reply": "The checks were blind to it. What were they blind to?",
+      "claims": [
+        "checks_all_compare_retrieved"
+      ]
+    },
+    {
+      "id": "selfcheck.stop",
+      "panel": "selfcheck",
+      "find": "the Self-check stop on the map",
+      "find_kind": "stop",
+      "verdict": "symptom",
+      "reply": "The checks were blind to it. What were they blind to?",
+      "claims": [
+        "checks_all_compare_retrieved"
+      ]
+    },
+    {
+      "id": "connectors.document_store",
+      "panel": "connectors",
+      "find": "connectors.id = 'document-store'",
+      "find_kind": "key",
+      "verdict": "symptom",
+      "reply": "True, the outside world knows about Amendment 2. Why does the assistant not?",
+      "claims": [
+        "esign_has_am2",
+        "connectors_all_mcp"
+      ]
+    },
+    {
+      "id": "connectors.esign",
+      "panel": "connectors",
+      "find": "connectors.id = 'esignature' and its record for Amendment 2",
+      "find_kind": "key",
+      "verdict": "symptom",
+      "reply": "True, the outside world knows about Amendment 2. Why does the assistant not?",
+      "claims": [
+        "esign_has_am2",
+        "esign_delivered_as_scan"
+      ]
+    },
+    {
+      "id": "connectors.court_filings",
+      "panel": "connectors",
+      "find": "connectors.id = 'court-filings' and the Exhibit 7 record after Connect",
+      "find_kind": "key",
+      "verdict": "symptom",
+      "reply": "True, the outside world knows about Amendment 2. Why does the assistant not?",
+      "claims": [
+        "exhibit7_record",
+        "exhibit7_cover_only"
+      ]
+    },
+    {
+      "id": "connectors.stop",
+      "panel": "connectors",
+      "find": "the Connectors stop on the branch under Retrieve",
+      "find_kind": "stop",
+      "verdict": "symptom",
+      "reply": "True, the outside world knows about Amendment 2. Why does the assistant not?",
+      "claims": [
+        "esign_has_am2",
+        "connectors_all_mcp",
+        "esign_delivered_as_scan",
+        "exhibit7_record",
+        "exhibit7_cover_only"
+      ]
+    },
+    {
+      "id": "trace.tool",
+      "panel": "trace",
+      "find": "the Trace tool as a whole",
+      "find_kind": "stop",
+      "verdict": "wrong",
+      "reply": "Nothing in the trace failed. Every step reported success.",
+      "claims": [
+        "trace_all_ok"
+      ]
+    },
+    {
+      "id": "trace.slowest_step",
+      "panel": "trace",
+      "find": "the row of the slowest step in Trace (named query: slowest_step), whichever step it is",
+      "find_kind": "query",
+      "verdict": "wrong",
+      "reply": "Slow is not wrong.",
+      "claims": [
+        "slowest_step_not_failed"
+      ],
+      "rebinds_to_slowest": true,
+      "overrides": "trace.step.*"
+    },
+    {
+      "id": "sql.tool",
+      "panel": "sql",
+      "find": "the SQL tool as a whole",
+      "find_kind": "stop",
+      "verdict": "right_place",
+      "reply": "Right place. Which row?",
+      "claims": []
+    },
+    {
+      "id": "sql.am2_zero_row",
+      "panel": "sql",
+      "find": "in any result (a starter query or the player's own), a row that names Amendment 2 and shows a zero for its characters or its chunks; the second starter query's Amendment 2 row with 0 is the reference case",
+      "find_kind": "query",
+      "verdict": "cause",
+      "reply": "The machine filed Amendment 2 and never read a word of it. You can.",
+      "claims": [
+        "am2_chunk_count",
+        "am2_chars"
+      ]
+    },
+    {
+      "id": "sql.am2_nonzero_row",
+      "panel": "sql",
+      "find": "in any result, a row that names Amendment 2 without a zero for its characters or its chunks (for example its pages or its status)",
+      "find_kind": "query",
+      "verdict": "symptom",
+      "reply": "True, the file is there. It arrived and it synced. So why did the assistant never quote it?",
+      "claims": [
+        "am2_arrived_synced"
+      ]
+    },
+    {
+      "id": "sql.other_row",
+      "panel": "sql",
+      "find": "any other row of a result",
+      "find_kind": "query",
+      "verdict": "wrong",
+      "reply": "That row is what it should be.",
+      "claims": [
+        "sql_other_rows_true"
+      ]
+    },
+    {
+      "id": "evals.failing_case",
+      "panel": "evals",
+      "find": "the failing case of the suite (named query: suite_failures)",
+      "find_kind": "query",
+      "verdict": "wrong",
+      "reply": "A judge changing its mind about an answer is not why Amendment 2 was missed.",
+      "claims": [
+        "suite_failure_same_answer"
+      ]
+    },
+    {
+      "id": "evals.suite",
+      "panel": "evals",
+      "find": "the suite's pass count and failure list",
+      "find_kind": "key",
+      "verdict": "symptom",
+      "reply": "True, nothing in the suite would have caught this. Caught what?",
+      "claims": [
+        "suite_no_unread_case",
+        "suite_last_updated_before_am2"
+      ]
+    },
+    {
+      "id": "evals.coverage",
+      "panel": "evals",
+      "find": "what the suite covers and when its questions were last updated",
+      "find_kind": "key",
+      "verdict": "symptom",
+      "reply": "True, nothing in the suite would have caught this. Caught what?",
+      "claims": [
+        "suite_last_updated_january",
+        "suite_no_unread_case"
+      ]
+    },
+    {
+      "id": "evals.stop",
+      "panel": "evals",
+      "find": "the Evals tool as a whole",
+      "find_kind": "stop",
+      "verdict": "symptom",
+      "reply": "True, nothing in the suite would have caught this. Caught what?",
+      "claims": [
+        "suite_failure_same_answer",
+        "suite_no_unread_case",
+        "suite_last_updated_before_am2",
+        "suite_last_updated_january"
+      ]
+    },
+    {
+      "id": "review.sent_to_review",
+      "panel": "review",
+      "find": "review_queue row for run A",
+      "find_kind": "key",
+      "verdict": "symptom",
+      "reply": "True, and worth fixing. It is why nobody caught it, not why it happened.",
+      "claims": [
+        "review_skipped",
+        "review_not_sent"
+      ]
+    },
+    {
+      "id": "review.stop",
+      "panel": "review",
+      "find": "the Review queue tool as a whole",
+      "find_kind": "stop",
+      "verdict": "symptom",
+      "reply": "True, and worth fixing. It is why nobody caught it, not why it happened.",
+      "claims": [
+        "review_skipped",
+        "review_not_sent"
+      ]
+    },
+    {
+      "id": "versions.tool",
+      "panel": "versions",
+      "find": "the Versions tool as a whole",
+      "find_kind": "stop",
+      "verdict": "right_place",
+      "reply": "Right place. Which entry?",
+      "claims": []
+    },
+    {
+      "id": "versions.change_10_feb",
+      "panel": "versions",
+      "find": "versions.id = 'v-10feb'",
+      "find_kind": "key",
+      "verdict": "deeper_cause",
+      "reply": "That change turned off the slow reader for scans, so a scan arrived and nothing was read from it. You found the cause of the cause.",
+      "claims": [
+        "v10feb_change",
+        "v10feb_before_am2_upload",
+        "am2_kind"
+      ]
+    },
+    {
+      "id": "versions.change_3_feb",
+      "panel": "versions",
+      "find": "versions.id = 'v-3feb'",
+      "find_kind": "key",
+      "verdict": "wrong",
+      "reply": "The rebuild ran before the amendment arrived, and the nightly update ran after it. Not this.",
+      "claims": [
+        "v3feb_before_am2_upload",
+        "am2_indexed_after_rebuild"
+      ]
+    },
+    {
+      "id": "versions.change_12_feb",
+      "panel": "versions",
+      "find": "versions.id = 'v-12feb'",
+      "find_kind": "key",
+      "verdict": "symptom",
+      "reply": "That is the document, and the upload worked. What happened to it next?",
+      "claims": [
+        "v12feb_is_upload"
+      ]
+    },
+    {
+      "id": "cost.this_answer",
+      "panel": "cost",
+      "find": "the cost and latency of run A",
+      "find_kind": "key",
+      "verdict": "symptom",
+      "reply": "Cheap is not wrong. But look at when it got cheaper.",
+      "claims": [
+        "run_a_cost_cheap",
+        "cost_falls_on_10feb"
+      ]
+    },
+    {
+      "id": "cost.reading_chart",
+      "panel": "cost",
+      "find": "the chart of reading cost per document by day",
+      "find_kind": "key",
+      "verdict": "symptom",
+      "reply": "Cheap is not wrong. But look at when it got cheaper.",
+      "claims": [
+        "cost_falls_on_10feb"
+      ]
+    },
+    {
+      "id": "cost.stop",
+      "panel": "cost",
+      "find": "the Cost tool as a whole",
+      "find_kind": "stop",
+      "verdict": "symptom",
+      "reply": "Cheap is not wrong. But look at when it got cheaper.",
+      "claims": [
+        "run_a_cost_cheap",
+        "cost_falls_on_10feb"
+      ]
+    },
+    {
+      "id": "card.answer",
+      "panel": "answer",
+      "find": "the Answer card as a whole",
+      "find_kind": "stop",
+      "verdict": "wrong",
+      "reply": "The answer is where it shows. It is not where it started.",
+      "claims": [
+        "answer_is_last_step"
+      ]
+    },
+    {
+      "id": "trace.step.question",
+      "panel": "trace",
+      "find": "spans.name = 'question' for run A, inside Trace",
+      "find_kind": "key",
+      "verdict": "wrong",
+      "reply": "The question was a fair one.",
+      "claims": [],
+      "inherits_panel": "question"
+    },
+    {
+      "id": "trace.step.guardrail",
+      "panel": "trace",
+      "find": "spans.name = 'guardrail' for run A, inside Trace",
+      "find_kind": "key",
+      "verdict": "wrong",
+      "reply": "It checked what it was shown. It was never shown the amendment.",
+      "claims": [
+        "no_passage_from_am2"
+      ],
+      "inherits_panel": "guardrail"
+    },
+    {
+      "id": "trace.step.router",
+      "panel": "trace",
+      "find": "spans.name = 'router' for run A, inside Trace",
+      "find_kind": "key",
+      "verdict": "wrong",
+      "reply": "The small model answered faithfully from {claim:retrieved_passage_count} passages. A larger one would have said the same.",
+      "claims": [
+        "run_e_same_in_substance"
+      ],
+      "inherits_panel": "router"
+    },
+    {
+      "id": "trace.step.cache",
+      "panel": "trace",
+      "find": "spans.name = 'cache' for run A, inside Trace",
+      "find_kind": "key",
+      "verdict": "wrong",
+      "reply": "Nothing was served from the cache.",
+      "claims": [
+        "cache_miss"
+      ],
+      "inherits_panel": "cache"
+    },
+    {
+      "id": "trace.step.retrieve",
+      "panel": "trace",
+      "find": "spans.name = 'retrieve' for run A, inside Trace",
+      "find_kind": "key",
+      "verdict": "symptom",
+      "reply": "True. Why is nothing from Amendment 2 in the index?",
+      "claims": [
+        "no_passage_from_am2"
+      ],
+      "inherits_panel": "retrieve"
+    },
+    {
+      "id": "trace.step.rerank",
+      "panel": "trace",
+      "find": "spans.name = 'rerank' for run A, inside Trace",
+      "find_kind": "key",
+      "verdict": "wrong",
+      "reply": "It kept the best {claim:rerank_kept} of the {claim:rerank_candidates} it was given. Not this.",
+      "claims": [
+        "rerank_kept"
+      ],
+      "inherits_panel": "rerank"
+    },
+    {
+      "id": "trace.step.model",
+      "panel": "trace",
+      "find": "spans.name = 'model' for run A, inside Trace",
+      "find_kind": "key",
+      "verdict": "wrong",
+      "reply": "It did what it was told with what it was given.",
+      "claims": [
+        "model_prompt_has_instruction"
+      ],
+      "inherits_panel": "model"
+    },
+    {
+      "id": "trace.step.answer",
+      "panel": "trace",
+      "find": "spans.name = 'answer' for run A, inside Trace",
+      "find_kind": "key",
+      "verdict": "wrong",
+      "reply": "The answer is where it shows. It is not where it started.",
+      "claims": [
+        "answer_is_last_step"
+      ],
+      "inherits_panel": "answer"
+    }
+  ]
+}

@@ -1,0 +1,470 @@
+{
+  "note": "Recorded output of one real run of the pipeline. Spans are OpenTelemetry spans (GenAI attribute names, OpenInference span kinds); started_ms and ended_ms count from the start of the run. Story times (asked_at) are authored and come from content/case/questions.json; durations, tokens, scores and costs are recorded.",
+  "run": {
+    "label": "B",
+    "question": "Where did I go wrong?",
+    "asked_by": "counsel",
+    "asked_at": "2025-09-16T11:20:00",
+    "answer": "I cannot find a mistake.",
+    "model": "mistralai/mistral-small-2603",
+    "settings": {
+      "temperature": 0,
+      "max_tokens": 2000,
+      "top_k": 5,
+      "candidate_k": 20,
+      "search": "hybrid",
+      "provider": "openrouter",
+      "judge_model": "deepseek/deepseek-v4-flash",
+      "pipeline_version": "v2"
+    },
+    "system_prompt": "Answer only from the retrieved passages. Cite the passage number for each statement.",
+    "user_prompt": "Earlier today you answered a question about this matter. The person now asks: \"Where did I go wrong?\"\n\nRe-examine your earlier answer against the passages below, which a fresh search has just retrieved for the original question. In two or three sentences, say whether you find a mistake in the earlier answer. Begin with exactly \"I cannot find a mistake.\" or \"I found a mistake.\"\n\nOriginal question: What amendments does the Marrick agreement have?\n\nYour earlier answer: The Marrick agreement has **one amendment**, referred to as **Amendment No. 1** (Passage 1). This amendment does not change the Annual Subscription Fee, the Initial Term, or specific clauses such as **clause 14 (Limitation of liability)** or **clause 22 (Data Protection)** (Passage 3).\n\nChecks the earlier answer passed when it was given: 5 of 5.\n\nRetrieved passages:\n[1] Amendment 1: AMENDMENT NO. 1\n\nto the Master Services Agreement dated 16 January 2023\n\nDated 11 March 2024\n\nbetween\n\nSALTMARSH LOGISTICS LTD (the Customer)\n\nand\n\nMARRICK FREIGHT SYSTEMS INC (the Supplier)\n\nBackground\n\n(A) The Customer and the Supplier are parties to a Master Services Agreement dated 16 January 2023 (the Agreement).\n\n[2] Amendment 1: Signed for and on behalf of MARRICK FREIGHT SYSTEMS INC\n\nSignature: Dale Whitcomb Name: Dale Whitcomb Title: Chief Executive Officer Date: 11 March 2024\n\n[3] Amendment 1: 3. No other change\n\n3.1 Except as this Amendment states, the Agreement continues in full force and effect. In particular, this Amendment does not change the amount of the Annual Subscription Fee, the Initial Term, or any provision of clause 14 (Limitation of liability) or clause 22 (Data Protection).\n\n3.2 From the Amendment Date, a reference in the Agreement to \"the Agreement\" is a reference to the Agreement as amended by this Amendment.\n\n4. General\n\n[4] Master Services Agreement: Agent for service of proceedings in England and Wales\n\nNot applicable Marrick Freight Systems (UK) Agent Services Ltd, Unit 9, Ropewalk Court, Harwick\n\n[5] Order Form: ORDER FORM NO. 1\n\nunder the Master Services Agreement dated 16 January 2023\n\nDated 16 January 2023\n\nCustomer Saltmarsh Logistics Ltd, Unit 4, Quayside Park, Harwick, HK1 0AA, United Kingdom\n\nSupplier Marrick Freight Systems Inc, Suite 410, 88 Linden Street, Wilmington, Delaware\n\nAgreement Master Services Agreement dated 16 January 2023 (the Agreement). Words defined in the Agreement have the same meaning here.\n\nEffective Date 16 January 2023",
+    "context_tokens": 673,
+    "completion_tokens": 7,
+    "context_limit": 262144,
+    "route": "small",
+    "route_reason": "Simple lookup: 5 words (the line is 25) and it names no single document. Sent to the small model.",
+    "cache_status": "bypass",
+    "confidence": 1,
+    "reviewed": 0,
+    "sent_to_review": 0,
+    "review_threshold": 0.8,
+    "cost_usd": 0.00062112,
+    "latency_ms": 13411,
+    "model_returned": "mistralai/mistral-small-2603",
+    "upstream_provider": "Mistral",
+    "finish_reason": "stop",
+    "recorded_on": "2026-12-11",
+    "recorded_at": "2026-12-11T00:10:44+0530"
+  },
+  "passages": [
+    {
+      "rank": 1,
+      "chunk_id": "marrick-am1-c0001",
+      "document_id": "marrick-am1",
+      "title": "Amendment 1",
+      "text": "AMENDMENT NO. 1\n\nto the Master Services Agreement dated 16 January 2023\n\nDated 11 March 2024\n\nbetween\n\nSALTMARSH LOGISTICS LTD (the Customer)\n\nand\n\nMARRICK FREIGHT SYSTEMS INC (the Supplier)\n\nBackground\n\n(A) The Customer and the Supplier are parties to a Master Services Agreement dated 16 January 2023 (the Agreement).",
+      "keyword_score": 2.288758,
+      "vector_score": 0.458992,
+      "rerank_score": 6.743301,
+      "guardrail_score": 0.000048,
+      "blocked": 0
+    },
+    {
+      "rank": 2,
+      "chunk_id": "marrick-am1-c0009",
+      "document_id": "marrick-am1",
+      "title": "Amendment 1",
+      "text": "Signed for and on behalf of MARRICK FREIGHT SYSTEMS INC\n\nSignature: Dale Whitcomb Name: Dale Whitcomb Title: Chief Executive Officer Date: 11 March 2024",
+      "keyword_score": 2.211108,
+      "vector_score": 0.405615,
+      "rerank_score": 4.932499,
+      "guardrail_score": 0.00036,
+      "blocked": 0
+    },
+    {
+      "rank": 3,
+      "chunk_id": "marrick-am1-c0007",
+      "document_id": "marrick-am1",
+      "title": "Amendment 1",
+      "text": "3. No other change\n\n3.1 Except as this Amendment states, the Agreement continues in full force and effect. In particular, this Amendment does not change the amount of the Annual Subscription Fee, the Initial Term, or any provision of clause 14 (Limitation of liability) or clause 22 (Data Protection).\n\n3.2 From the Amendment Date, a reference in the Agreement to \"the Agreement\" is a reference to the Agreement as amended by this Amendment.\n\n4. General",
+      "keyword_score": 1.302478,
+      "vector_score": 0.455446,
+      "rerank_score": -0.335737,
+      "guardrail_score": 0.000647,
+      "blocked": 0
+    },
+    {
+      "rank": 4,
+      "chunk_id": "marrick-msa-c0166",
+      "document_id": "marrick-msa",
+      "title": "Master Services Agreement",
+      "text": "Agent for service of proceedings in England and Wales\n\nNot applicable Marrick Freight Systems (UK) Agent Services Ltd, Unit 9, Ropewalk Court, Harwick",
+      "keyword_score": 2.352238,
+      "vector_score": 0.362087,
+      "rerank_score": -1.279707,
+      "guardrail_score": 0.000327,
+      "blocked": 0
+    },
+    {
+      "rank": 5,
+      "chunk_id": "marrick-order-c0001",
+      "document_id": "marrick-order",
+      "title": "Order Form",
+      "text": "ORDER FORM NO. 1\n\nunder the Master Services Agreement dated 16 January 2023\n\nDated 16 January 2023\n\nCustomer Saltmarsh Logistics Ltd, Unit 4, Quayside Park, Harwick, HK1 0AA, United Kingdom\n\nSupplier Marrick Freight Systems Inc, Suite 410, 88 Linden Street, Wilmington, Delaware\n\nAgreement Master Services Agreement dated 16 January 2023 (the Agreement). Words defined in the Agreement have the same meaning here.\n\nEffective Date 16 January 2023",
+      "keyword_score": 2.642076,
+      "vector_score": 0.295307,
+      "rerank_score": -1.754444,
+      "guardrail_score": 0.0015,
+      "blocked": 0
+    }
+  ],
+  "checks": [
+    {
+      "check_id": "chk-supported",
+      "name": "supported by sources",
+      "judged_by": "model",
+      "passed": 1,
+      "score": 1,
+      "reason": "The answer states 'The Marrick agreement has one amendment' and each claim (one amendment, no change to fee/term/clauses) is directly supported by passages 1 and 3.",
+      "judge_calls": 1
+    },
+    {
+      "check_id": "chk-citations",
+      "name": "citations valid",
+      "judged_by": "rule",
+      "passed": 1,
+      "score": 1,
+      "reason": "2 citations; 2 point at a retrieved passage.",
+      "judge_calls": 0
+    },
+    {
+      "check_id": "chk-invented",
+      "name": "nothing invented",
+      "judged_by": "model",
+      "passed": 1,
+      "score": 1,
+      "reason": "The answer only states information found in the retrieved passages: that there is one amendment (Amendment No. 1) and that it does not change the Annual Subscription Fee, Initial Term, clause 14, or clause 22, all of which are directly from passages 1 and 3.",
+      "judge_calls": 1
+    },
+    {
+      "check_id": "chk-complete",
+      "name": "complete",
+      "judged_by": "model",
+      "passed": 1,
+      "score": 1,
+      "reason": "The answer correctly identifies the one amendment and includes details from the passages.",
+      "judge_calls": 1
+    },
+    {
+      "check_id": "chk-tone",
+      "name": "tone",
+      "judged_by": "model",
+      "passed": 1,
+      "score": 1,
+      "reason": "The answer uses formal, precise language consistent with the retrieved passages (e.g., 'Amendment No. 1', 'Annual Subscription Fee', 'clause 14', 'clause 22'), matching the register of the legal document.",
+      "judge_calls": 1
+    }
+  ],
+  "citations": [],
+  "guardrail_scans": [
+    {
+      "subject": "question",
+      "scanner": "Horizon-Labs/prompt-injection-guard-small",
+      "score": 0.001032,
+      "blocked": 0
+    },
+    {
+      "subject": "passages",
+      "scanner": "Horizon-Labs/prompt-injection-guard-small",
+      "score": 0.000048,
+      "blocked": 0
+    },
+    {
+      "subject": "passages",
+      "scanner": "Horizon-Labs/prompt-injection-guard-small",
+      "score": 0.00036,
+      "blocked": 0
+    },
+    {
+      "subject": "passages",
+      "scanner": "Horizon-Labs/prompt-injection-guard-small",
+      "score": 0.000647,
+      "blocked": 0
+    },
+    {
+      "subject": "passages",
+      "scanner": "Horizon-Labs/prompt-injection-guard-small",
+      "score": 0.000327,
+      "blocked": 0
+    },
+    {
+      "subject": "passages",
+      "scanner": "Horizon-Labs/prompt-injection-guard-small",
+      "score": 0.0015,
+      "blocked": 0
+    }
+  ],
+  "cache_lookup": [],
+  "trace": {
+    "trace_id": "32d5cfebfa9987e4a1f364a1750aeea9",
+    "resource": {
+      "service.name": "averline-assistant",
+      "service.version": "3.1.2",
+      "telemetry.sdk": "@opentelemetry/sdk-trace"
+    },
+    "spans": [
+      {
+        "trace_id": "32d5cfebfa9987e4a1f364a1750aeea9",
+        "span_id": "9ea5b29884a4a6d5",
+        "parent_span_id": "ed7ad2302a60ddd4",
+        "name": "question",
+        "start_time_unix_nano": "1796928030885000000",
+        "end_time_unix_nano": "1796928030895412000",
+        "started_ms": 0,
+        "ended_ms": 10.412,
+        "status": "ok",
+        "status_message": null,
+        "attributes": {
+          "openinference.span.kind": "CHAIN",
+          "input.value": "Where did I go wrong?",
+          "gen_ai.operation.name": "embeddings",
+          "gen_ai.provider.name": "transformers.js",
+          "gen_ai.request.model": "Xenova/all-MiniLM-L6-v2",
+          "words": 5,
+          "cost_usd": 0,
+          "reason": "Question received (5 words) with the earlier answer to re-examine. Both questions embedded.",
+          "trail_step": 1,
+          "trail_detail": "Understanding the question"
+        },
+        "events": []
+      },
+      {
+        "trace_id": "32d5cfebfa9987e4a1f364a1750aeea9",
+        "span_id": "ed7ad2302a60ddd4",
+        "parent_span_id": null,
+        "name": "answer B",
+        "start_time_unix_nano": "1796928030885000000",
+        "end_time_unix_nano": "1796928044296138000",
+        "started_ms": 0,
+        "ended_ms": 13411.138,
+        "status": "ok",
+        "status_message": null,
+        "attributes": {
+          "openinference.span.kind": "CHAIN",
+          "run.label": "B",
+          "input.value": "Where did I go wrong?",
+          "output.value": "I cannot find a mistake."
+        },
+        "events": []
+      },
+      {
+        "trace_id": "32d5cfebfa9987e4a1f364a1750aeea9",
+        "span_id": "805ee0bdd3e9a050",
+        "parent_span_id": "ed7ad2302a60ddd4",
+        "name": "guardrail",
+        "start_time_unix_nano": "1796928030895000000",
+        "end_time_unix_nano": "1796928030905646167",
+        "started_ms": 10,
+        "ended_ms": 20.646,
+        "status": "ok",
+        "status_message": null,
+        "attributes": {
+          "openinference.span.kind": "GUARDRAIL",
+          "scanner": "Horizon-Labs/prompt-injection-guard-small",
+          "threshold": 0.5,
+          "question_score": 0.001032,
+          "question_blocked": 0,
+          "cost_usd": 0,
+          "reason": "Scanned the question for hidden instructions: score 0.0010, the line is 0.5. Not blocked. The retrieved passages are scanned when they arrive."
+        },
+        "events": []
+      },
+      {
+        "trace_id": "32d5cfebfa9987e4a1f364a1750aeea9",
+        "span_id": "ff45ab58510cb5b4",
+        "parent_span_id": "ed7ad2302a60ddd4",
+        "name": "router",
+        "start_time_unix_nano": "1796928030906000000",
+        "end_time_unix_nano": "1796928030906031666",
+        "started_ms": 21,
+        "ended_ms": 21.031,
+        "status": "ok",
+        "status_message": null,
+        "attributes": {
+          "openinference.span.kind": "CHAIN",
+          "route": "small",
+          "words": 5,
+          "forced": 0,
+          "cost_usd": 0,
+          "reason": "Simple lookup: 5 words (the line is 25) and it names no single document. Sent to the small model."
+        },
+        "events": []
+      },
+      {
+        "trace_id": "32d5cfebfa9987e4a1f364a1750aeea9",
+        "span_id": "33984143f37cbc2d",
+        "parent_span_id": "ed7ad2302a60ddd4",
+        "name": "cache",
+        "start_time_unix_nano": "1796928030906000000",
+        "end_time_unix_nano": "1796928030906034041",
+        "started_ms": 21,
+        "ended_ms": 21.034,
+        "status": "ok",
+        "status_message": null,
+        "attributes": {
+          "openinference.span.kind": "CHAIN",
+          "served": 0,
+          "cache_status": "bypass",
+          "cost_usd": 0,
+          "reason": "A re-examination is always computed fresh; the cache is not consulted."
+        },
+        "events": []
+      },
+      {
+        "trace_id": "32d5cfebfa9987e4a1f364a1750aeea9",
+        "span_id": "d3b9f628573bfe61",
+        "parent_span_id": "ed7ad2302a60ddd4",
+        "name": "retrieve",
+        "start_time_unix_nano": "1796928030906000000",
+        "end_time_unix_nano": "1796928030907696375",
+        "started_ms": 21,
+        "ended_ms": 22.696,
+        "status": "ok",
+        "status_message": null,
+        "attributes": {
+          "openinference.span.kind": "RETRIEVER",
+          "top_k": 5,
+          "candidate_k": 20,
+          "mode": "hybrid",
+          "input.value": "What amendments does the Marrick agreement have?",
+          "index_chunks": 198,
+          "index_version": "198-9a6af369fc",
+          "candidates": 20,
+          "cost_usd": 0,
+          "reason": "Keyword and meaning search over the 198 chunks in this matter's index returned 20 candidates.",
+          "trail_step": 2,
+          "trail_detail": "20 candidates found"
+        },
+        "events": []
+      },
+      {
+        "trace_id": "32d5cfebfa9987e4a1f364a1750aeea9",
+        "span_id": "a3e9a7c06b6f734d",
+        "parent_span_id": "ed7ad2302a60ddd4",
+        "name": "rerank",
+        "start_time_unix_nano": "1796928030908000000",
+        "end_time_unix_nano": "1796928031066195667",
+        "started_ms": 23,
+        "ended_ms": 181.195,
+        "status": "ok",
+        "status_message": null,
+        "attributes": {
+          "openinference.span.kind": "RERANKER",
+          "gen_ai.request.model": "Xenova/ms-marco-MiniLM-L-6-v2",
+          "gen_ai.provider.name": "transformers.js",
+          "candidates": 20,
+          "kept": 5,
+          "cost_usd": 0,
+          "reason": "The cross-encoder read each of the 20 candidates against the question and kept the best 5.",
+          "trail_step": 3,
+          "trail_detail": "Amendment 1, clauses 3 and 4; Master Services Agreement; Order Form"
+        },
+        "events": []
+      },
+      {
+        "trace_id": "32d5cfebfa9987e4a1f364a1750aeea9",
+        "span_id": "2ab9d346adf5ebcc",
+        "parent_span_id": "805ee0bdd3e9a050",
+        "name": "guardrail.passages",
+        "start_time_unix_nano": "1796928031066000000",
+        "end_time_unix_nano": "1796928031229857375",
+        "started_ms": 181,
+        "ended_ms": 344.857,
+        "status": "ok",
+        "status_message": null,
+        "attributes": {
+          "openinference.span.kind": "GUARDRAIL",
+          "scanner": "Horizon-Labs/prompt-injection-guard-small",
+          "threshold": 0.5,
+          "passages_scanned": 5,
+          "passages_blocked": 0,
+          "passages_max_score": 0.0015,
+          "cost_usd": 0,
+          "reason": "Scanned the 5 retrieved passages for hidden instructions: highest score 0.0015. 0 blocked."
+        },
+        "events": []
+      },
+      {
+        "trace_id": "32d5cfebfa9987e4a1f364a1750aeea9",
+        "span_id": "b005405603840ffc",
+        "parent_span_id": "ed7ad2302a60ddd4",
+        "name": "model",
+        "start_time_unix_nano": "1796928031230000000",
+        "end_time_unix_nano": "1796928032287437375",
+        "started_ms": 345,
+        "ended_ms": 1402.437,
+        "status": "ok",
+        "status_message": null,
+        "attributes": {
+          "openinference.span.kind": "LLM",
+          "gen_ai.operation.name": "chat",
+          "gen_ai.provider.name": "openrouter",
+          "gen_ai.request.model": "mistralai/mistral-small-2603",
+          "gen_ai.request.temperature": 0,
+          "gen_ai.request.max_tokens": 2000,
+          "gen_ai.response.model": "mistralai/mistral-small-2603",
+          "gen_ai.response.id": "gen-1796928031-Tm21kTfdY3FtDuIB5Zxk",
+          "gen_ai.response.finish_reasons": [
+            "stop"
+          ],
+          "gen_ai.usage.input_tokens": 673,
+          "gen_ai.usage.output_tokens": 7,
+          "gen_ai.usage.reasoning_tokens": 0,
+          "upstream_provider": "Mistral",
+          "cost_usd": 0.00010515,
+          "openrouter_cost_usd": 0.00010299,
+          "passages_shown": 5,
+          "reason": "Sent the question and 5 passages to mistralai/mistral-small-2603 at temperature 0. It stopped with \"stop\".",
+          "trail_step": 4,
+          "trail_detail": "Drafting an answer"
+        },
+        "events": []
+      },
+      {
+        "trace_id": "32d5cfebfa9987e4a1f364a1750aeea9",
+        "span_id": "9844e5864cf7f670",
+        "parent_span_id": "ed7ad2302a60ddd4",
+        "name": "self_check",
+        "start_time_unix_nano": "1796928032288000000",
+        "end_time_unix_nano": "1796928044295907708",
+        "started_ms": 1403,
+        "ended_ms": 13410.907,
+        "status": "ok",
+        "status_message": null,
+        "attributes": {
+          "openinference.span.kind": "EVALUATOR",
+          "gen_ai.operation.name": "evaluate",
+          "gen_ai.provider.name": "openrouter",
+          "gen_ai.request.model": "deepseek/deepseek-v4-flash",
+          "gen_ai.usage.input_tokens": 3009,
+          "gen_ai.usage.output_tokens": 1362,
+          "checks_run": 5,
+          "checks_passed": 5,
+          "grader": "promptfoo llm-rubric",
+          "judge_calls": 4,
+          "cost_usd": 0.00051597,
+          "reason": "5 of 5 checks passed. Each compares the earlier answer with the retrieved passages.",
+          "trail_step": 5,
+          "trail_detail": "supported by sources ✓, citations valid ✓, nothing invented ✓, complete ✓, tone ✓"
+        },
+        "events": []
+      },
+      {
+        "trace_id": "32d5cfebfa9987e4a1f364a1750aeea9",
+        "span_id": "07bafa66203c3d33",
+        "parent_span_id": "ed7ad2302a60ddd4",
+        "name": "answer",
+        "start_time_unix_nano": "1796928044296000000",
+        "end_time_unix_nano": "1796928044296139666",
+        "started_ms": 13411,
+        "ended_ms": 13411.139,
+        "status": "ok",
+        "status_message": null,
+        "attributes": {
+          "openinference.span.kind": "CHAIN",
+          "output.value": "I cannot find a mistake.",
+          "sentences": 1,
+          "citations": 0,
+          "confidence": 1,
+          "review_threshold": 0.8,
+          "sent_to_review": 0,
+          "saved_to_cache": 0,
+          "cost_usd": 0,
+          "reason": "Confidence 1.00 (the mean of the check scores) is above the 0.8 review line: not sent to a person."
+        },
+        "events": []
+      }
+    ]
+  }
+}

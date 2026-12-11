@@ -1,6 +1,7 @@
 ---
 // Case-study page head: kicker, h1, the finding sentence, readouts, then the HUD spec strip.
-// Slots: "find" (a figure that sits under the finding sentence), default (under the HUD: the audio player).
+// Slots: "lead" (between the h1 and the finding sentence), "cta" (right after the finding sentence, above the readouts),
+// "find" (a figure that sits under the readouts), default (under the HUD: the audio player).
 import CsParts from './CsParts.astro';
 import { arrowSplit, type Part } from '../lib/caseStudy';
 import { pipelineCaseStudies as P } from '../data/copy';
@@ -11,18 +12,22 @@ interface Props {
   find: Part[];
   stats?: { v: string; u: string; s: string }[];
   hud: { label: string; v: string; small?: string; red?: boolean }[];
+  /** Narration anchors (scripts/audio): the h1 is "s0-title", the finding "s0-dek", the readouts "s0-stats". */
+  narr?: boolean;
 }
 
-const { kick, h1, find, stats = [], hud } = Astro.props;
+const { kick, h1, find, stats = [], hud, narr = false } = Astro.props;
 ---
 
 <section class="page-head cs-head gut">
   <div class="in">
     <p class="kick">{kick}</p>
-    <h1 class="display split">{h1}</h1>
-    <p class="cs-find"><CsParts parts={find} /></p>
+    <h1 class="display split" data-narr={narr ? 's0-title' : undefined}>{h1}</h1>
+    <slot name="lead" />
+    <p class="cs-find" data-narr={narr ? 's0-dek' : undefined}><CsParts parts={find} /></p>
+    <slot name="cta" />
     {stats.length > 0 && (
-      <div class="stats">
+      <div class="stats" data-narr={narr ? 's0-stats' : undefined}>
         {stats.map((s) => {
           const [a, b] = arrowSplit(s.v);
           return (

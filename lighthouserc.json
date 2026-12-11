@@ -6,7 +6,9 @@
         "http://localhost/",
         "http://localhost/builds/",
         "http://localhost/crosssource/",
-        "http://localhost/writing/"
+        "http://localhost/writing/",
+        "http://localhost/order-in-the-court/",
+        "http://localhost/order-in-the-court/how-i-made-it/"
       ],
       "numberOfRuns": 3,
       "settings": {

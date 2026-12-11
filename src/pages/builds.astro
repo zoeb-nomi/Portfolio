@@ -12,6 +12,7 @@ import { isExternal } from '../lib/isExternal';
 const systems = buildsLedger.filter((b) => b.group === 'systems');
 const evals = buildsLedger.filter((b) => b.group === 'evals');
 const contribs = buildsLedger.filter((b) => b.group === 'contributions');
+const guarded = buildsLedger.filter((b) => b.group === 'guarded');
 const E = home.evals;
 const pc = (n: number) => `${n}%`;
 
@@ -65,6 +66,10 @@ if (existsSync(velocityPath)) {
       <p class="kick">{PB.systems.kicker}</p>
       <h2 class="h2 split">{PB.systems.h2}</h2>
       <p class="lab bd-sub">{PB.systems.sub}</p>
+      <a class="bd-play" href="/order-in-the-court/?play=1" data-bd-play>
+        <img src={`${PB.systems.play.src}-1600x900.webp`} srcset={`${PB.systems.play.src}-800x450.webp 800w, ${PB.systems.play.src}-1600x900.webp 1600w`} sizes="(min-width: 1100px) 1000px, 100vw" width="1600" height="900" alt={PB.systems.play.alt} loading="lazy" decoding="async" />
+        <span class="bd-play-over"><span class="bd-play-btn">{PB.systems.play.label} <span aria-hidden="true">→</span></span><span class="bd-play-note">{PB.systems.play.note}</span></span>
+      </a>
       <BuildsLedger entries={systems} openFirst />
     </div>
   </section>
@@ -185,6 +190,15 @@ if (existsSync(velocityPath)) {
     </div>
   </section>
 
+  <section class="sec gut" id="guarded">
+    <div class="in">
+      <p class="kick">{PB.guarded.kicker}</p>
+      <h2 class="h2 split">{PB.guarded.h2}</h2>
+      <p class="lab bd-sub">{PB.guarded.sub}</p>
+      <BuildsLedger entries={guarded} />
+    </div>
+  </section>
+
   <section class="sec gut" id="shipping">
     <div class="in">
       <p class="kick">{PB.shipping.kicker}</p>
@@ -285,6 +299,53 @@ if (existsSync(velocityPath)) {
 
   .bd-sub {
     margin-top: 14px;
+  }
+
+  /* the Play call to action over the courtroom doors */
+  .bd-play {
+    position: relative;
+    display: block;
+    margin-top: clamp(24px, 4vh, 40px);
+    border: var(--line-hair);
+    color: var(--color-bezel-text);
+    text-decoration: none;
+    overflow: hidden;
+  }
+  .bd-play img {
+    display: block;
+    inline-size: 100%;
+    block-size: auto;
+    max-block-size: 56vh;
+    object-fit: cover;
+  }
+  .bd-play-over {
+    position: absolute;
+    inset: auto 0 0 0;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--s-2);
+    padding: clamp(16px, 3vw, 40px);
+    background: linear-gradient(0deg, color-mix(in srgb, var(--color-bezel) 90%, transparent), transparent);
+  }
+  .bd-play-btn {
+    font: 500 var(--t-prose) / 1 var(--font-text);
+    padding: var(--s-4) var(--s-6);
+    background: var(--color-bezel-text);
+    color: var(--color-bezel);
+  }
+  .bd-play:hover .bd-play-btn,
+  .bd-play:focus-visible .bd-play-btn {
+    background: var(--color-bezel-text-body);
+  }
+  .bd-play:focus-visible {
+    outline: 2px solid var(--color-text);
+    outline-offset: 3px;
+  }
+  .bd-play-note {
+    max-inline-size: 52ch;
+    font-size: var(--t-small);
+    color: var(--color-bezel-text-body);
   }
 
   /* ---------- method ---------- */

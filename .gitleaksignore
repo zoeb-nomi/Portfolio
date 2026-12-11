@@ -1,0 +1,2 @@
+# Reviewed 11 Dec 2026: a false positive in a bundled library (MCP client sign-in code that names access_token and refresh_token); no key is present.
+public/order-in-the-court/app/laptop/oitc-laptop-reader-CmB6syeV.js:generic-api-key:12

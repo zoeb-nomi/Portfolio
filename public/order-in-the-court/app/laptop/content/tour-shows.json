@@ -1,0 +1,48 @@
+{
+ "version": 1,
+ "note": "What each tour step shows. tour.json names the scene in prose (on_screen); this file names it as an id. The shell emits SHOW {panelId, then} on each step; ids starting with scene: are for the court, the rest are the laptop's panel ids from panels.json. Step 3 shows the assistant, 11 the scan.",
+ "steps": {
+  "1": {
+   "panelId": "scene:case"
+  },
+  "2": {
+   "panelId": "scene:court"
+  },
+  "3": {
+   "panelId": "assistant"
+  },
+  "4": {
+   "panelId": "map"
+  },
+  "5": {
+   "panelId": "retrieve"
+  },
+  "6": {
+   "panelId": "sources"
+  },
+  "7": {
+   "panelId": "index"
+  },
+  "8": {
+   "panelId": "selfcheck",
+   "then": [
+    "evals"
+   ]
+  },
+  "9": {
+   "panelId": "versions",
+   "then": [
+    "cost"
+   ]
+  },
+  "10": {
+   "panelId": "review"
+  },
+  "11": {
+   "panelId": "scan"
+  },
+  "12": {
+   "panelId": "scene:court"
+  }
+ }
+}

@@ -6,12 +6,14 @@ import type { Part } from '../lib/caseStudy';
 interface Props {
   kind: 'lim' | 'rules';
   items: Part[][];
+  /** Narration anchor id (scripts/audio); a list needs a spoken version in pages.json. */
+  narr?: string;
 }
 
-const { kind, items } = Astro.props;
+const { kind, items, narr } = Astro.props;
 ---
 
-<ol class={kind === 'lim' ? 'cs-lim' : 'cs-rules'} data-stagger>
+<ol class={kind === 'lim' ? 'cs-lim' : 'cs-rules'} data-stagger data-narr={narr}>
   {items.map((parts, i) => (
     <li><span>{String(i + 1).padStart(2, '0')}</span><p><CsParts parts={parts} /></p></li>
   ))}

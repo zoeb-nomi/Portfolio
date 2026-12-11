@@ -1,0 +1,786 @@
+{
+  "note": "Every claim of content/claims.json with the value the real data gives it. value is what the claim's query or file returned; formatted is that value written by the claim's format (content/FORMATS.md), ready for a sentence gap; a claim with format boolean fills no gap, so its formatted value is empty. Where a number is written as a word, formatted_at_sentence_start is the form for a gap that starts a sentence. A claim about run D is read with data/after-fix.json applied. Values are from recorded runs and authored story records; nothing here is typed by hand.",
+  "written_at": "2026-12-11T10:06:30+0530",
+  "claims": [
+    {
+      "id": "matter_document_count",
+      "class": "story_critical",
+      "format": "count",
+      "value": 5,
+      "formatted": "5",
+      "read_from": "data/game.sqlite, query matter_document_count"
+    },
+    {
+      "id": "docs_with_text",
+      "class": "story_critical",
+      "format": "count",
+      "value": 4,
+      "formatted": "4",
+      "read_from": "data/game.sqlite, query docs_with_text"
+    },
+    {
+      "id": "am2_title",
+      "class": "story_critical",
+      "format": "text",
+      "value": "Amendment 2 (signed).pdf",
+      "formatted": "Amendment 2 (signed).pdf",
+      "read_from": "data/game.sqlite, query am2_title"
+    },
+    {
+      "id": "am2_uploaded_date",
+      "class": "story_critical",
+      "format": "date:d MMMM",
+      "value": "2025-02-12",
+      "formatted": "12 February",
+      "read_from": "data/game.sqlite, query am2_uploaded_date"
+    },
+    {
+      "id": "am2_index_status",
+      "class": "story_critical",
+      "format": "text",
+      "value": "Indexed",
+      "formatted": "Indexed",
+      "read_from": "data/game.sqlite, query am2_index_status"
+    },
+    {
+      "id": "am2_in_file_answer",
+      "class": "story_critical",
+      "format": "text",
+      "value": "Yes",
+      "formatted": "Yes",
+      "read_from": "data/game.sqlite, query am2_in_file_answer"
+    },
+    {
+      "id": "am2_has_text",
+      "class": "story_critical",
+      "format": "boolean",
+      "value": 0,
+      "formatted": null,
+      "read_from": "data/game.sqlite, query am2_has_text"
+    },
+    {
+      "id": "am2_pages",
+      "class": "story_critical",
+      "format": "count",
+      "value": 3,
+      "formatted": "3",
+      "read_from": "data/game.sqlite, query am2_pages"
+    },
+    {
+      "id": "am2_chars",
+      "class": "story_critical",
+      "format": "count",
+      "value": 0,
+      "formatted": "0",
+      "read_from": "data/game.sqlite, query am2_chars"
+    },
+    {
+      "id": "am2_chunk_count",
+      "class": "story_critical",
+      "format": "count",
+      "value": 0,
+      "formatted": "0",
+      "read_from": "data/game.sqlite, query am2_chunk_count"
+    },
+    {
+      "id": "am2_kind",
+      "class": "story_critical",
+      "format": "boolean",
+      "value": "image_pdf",
+      "formatted": null,
+      "read_from": "data/game.sqlite, query am2_kind"
+    },
+    {
+      "id": "am2_extraction_reported_success",
+      "class": "story_critical",
+      "format": "boolean",
+      "value": 1,
+      "formatted": null,
+      "read_from": "data/game.sqlite, query am2_extraction_reported_success"
+    },
+    {
+      "id": "am2_arrived_synced",
+      "class": "story_critical",
+      "format": "boolean",
+      "value": 1,
+      "formatted": null,
+      "read_from": "data/game.sqlite, query am2_arrived_synced"
+    },
+    {
+      "id": "no_passage_from_am2",
+      "class": "story_critical",
+      "format": "boolean",
+      "value": 0,
+      "formatted": null,
+      "read_from": "data/game.sqlite, query retrieved_from_am2_count"
+    },
+    {
+      "id": "retrieved_passage_count",
+      "class": "display",
+      "format": "count:words",
+      "value": 5,
+      "formatted": "five",
+      "formatted_at_sentence_start": "Five",
+      "read_from": "data/game.sqlite, query retrieved_passage_count"
+    },
+    {
+      "id": "retrieved_source_titles",
+      "class": "display",
+      "format": "list:and",
+      "value": "Amendment 1|Master Services Agreement|Order Form",
+      "formatted": "Amendment 1, Master Services Agreement and Order Form",
+      "read_from": "data/game.sqlite, query retrieved_source_titles"
+    },
+    {
+      "id": "rerank_candidates",
+      "class": "display",
+      "format": "count:words",
+      "value": 20,
+      "formatted": "20",
+      "read_from": "data/game.sqlite, query rerank_candidates"
+    },
+    {
+      "id": "rerank_kept",
+      "class": "display",
+      "format": "count:words",
+      "value": 5,
+      "formatted": "five",
+      "formatted_at_sentence_start": "Five",
+      "read_from": "data/game.sqlite, query rerank_kept"
+    },
+    {
+      "id": "retrieved_all_relevant",
+      "class": "trap",
+      "format": "boolean",
+      "value": 0,
+      "formatted": null,
+      "read_from": "data/game.sqlite, query retrieved_outside_matter"
+    },
+    {
+      "id": "morning_answer_amendment_count",
+      "class": "story_critical",
+      "format": "count:words",
+      "value": 1,
+      "formatted": "one",
+      "formatted_at_sentence_start": "One",
+      "read_from": "data/game.sqlite, query morning_answer_amendment_count"
+    },
+    {
+      "id": "morning_answer_names_only_am1",
+      "class": "story_critical",
+      "format": "boolean",
+      "value": 1,
+      "formatted": null,
+      "read_from": "data/game.sqlite, query morning_answer_names_only_am1"
+    },
+    {
+      "id": "checks_run",
+      "class": "story_critical",
+      "format": "count",
+      "value": 5,
+      "formatted": "5",
+      "read_from": "data/game.sqlite, query checks_run"
+    },
+    {
+      "id": "checks_passed",
+      "class": "story_critical",
+      "format": "count",
+      "value": 5,
+      "formatted": "5",
+      "read_from": "data/game.sqlite, query checks_passed"
+    },
+    {
+      "id": "checks_all_compare_retrieved",
+      "class": "story_critical",
+      "format": "boolean",
+      "value": 0,
+      "formatted": null,
+      "read_from": "data/game.sqlite, query checks_not_comparing_retrieved"
+    },
+    {
+      "id": "rule_check_count",
+      "class": "display",
+      "format": "boolean",
+      "value": 1,
+      "formatted": null,
+      "read_from": "data/game.sqlite, query rule_check_count"
+    },
+    {
+      "id": "run_b_finds_no_mistake",
+      "class": "story_critical",
+      "format": "boolean",
+      "value": 1,
+      "formatted": null,
+      "read_from": "data/game.sqlite, query run_b_no_mistake"
+    },
+    {
+      "id": "run_b_passage_count",
+      "class": "display",
+      "format": "count",
+      "value": 5,
+      "formatted": "5",
+      "read_from": "data/game.sqlite, query run_b_passage_count"
+    },
+    {
+      "id": "run_b_read_summary",
+      "class": "display",
+      "format": "text",
+      "value": "Amendment 1, clauses 3 and 4; Master Services Agreement; Order Form",
+      "formatted": "Amendment 1, clauses 3 and 4; Master Services Agreement; Order Form",
+      "read_from": "data/game.sqlite, query run_b_read_summary"
+    },
+    {
+      "id": "run_b_ticks",
+      "class": "story_critical",
+      "format": "boolean",
+      "value": 5,
+      "formatted": null,
+      "read_from": "data/game.sqlite, query run_b_ticks"
+    },
+    {
+      "id": "run_a_recorded_on",
+      "class": "display",
+      "format": "date:d MMM yyyy",
+      "value": "2026-12-11",
+      "formatted": "11 Dec 2026",
+      "read_from": "data/game.sqlite, query run_a_recorded_on"
+    },
+    {
+      "id": "run_b_recorded_on",
+      "class": "display",
+      "format": "date:d MMM yyyy",
+      "value": "2026-12-11",
+      "formatted": "11 Dec 2026",
+      "read_from": "data/game.sqlite, query run_b_recorded_on"
+    },
+    {
+      "id": "run_d_recorded_on",
+      "class": "display",
+      "format": "date:d MMM yyyy",
+      "value": "2026-12-11",
+      "formatted": "11 Dec 2026",
+      "read_from": "data/after-fix.json, field recorded_on"
+    },
+    {
+      "id": "run_d_finds_am2",
+      "class": "trap",
+      "format": "boolean",
+      "value": 2,
+      "formatted": null,
+      "read_from": "data/game.sqlite with data/after-fix.json applied, query run_d_cites_am2"
+    },
+    {
+      "id": "run_a_asked_time",
+      "class": "display",
+      "format": "time:HH:mm",
+      "value": "09:12",
+      "formatted": "09:12",
+      "read_from": "data/game.sqlite, query run_a_asked_time"
+    },
+    {
+      "id": "cache_miss",
+      "class": "trap",
+      "format": "boolean",
+      "value": "miss",
+      "formatted": null,
+      "read_from": "data/game.sqlite, query run_a_cache_status"
+    },
+    {
+      "id": "cache_served_none",
+      "class": "trap",
+      "format": "boolean",
+      "value": 0,
+      "formatted": null,
+      "read_from": "data/game.sqlite, query cache_served_count"
+    },
+    {
+      "id": "cache_older_entry_not_used",
+      "class": "trap",
+      "format": "boolean",
+      "value": 1,
+      "formatted": null,
+      "read_from": "data/game.sqlite, query cache_older_entry_in_january"
+    },
+    {
+      "id": "router_small",
+      "class": "trap",
+      "format": "boolean",
+      "value": "small",
+      "formatted": null,
+      "read_from": "data/game.sqlite, query run_a_route"
+    },
+    {
+      "id": "run_e_same_in_substance",
+      "class": "trap",
+      "format": "boolean",
+      "value": 1,
+      "formatted": null,
+      "read_from": "data/game.sqlite, query run_e_same_in_substance"
+    },
+    {
+      "id": "run_e_larger_model",
+      "class": "trap",
+      "format": "boolean",
+      "value": 1,
+      "formatted": null,
+      "read_from": "data/game.sqlite, query models_differ_a_e"
+    },
+    {
+      "id": "run_e_same_passages",
+      "class": "trap",
+      "format": "boolean",
+      "value": 5,
+      "formatted": null,
+      "read_from": "data/game.sqlite, query run_e_same_passages"
+    },
+    {
+      "id": "slowest_step_not_failed",
+      "class": "trap",
+      "format": "boolean",
+      "value": "ok",
+      "formatted": null,
+      "read_from": "data/game.sqlite, query slowest_step_status"
+    },
+    {
+      "id": "slowest_step_seconds",
+      "class": "display",
+      "format": "seconds:1",
+      "value": 8.774,
+      "formatted": "8.8",
+      "read_from": "data/game.sqlite, query slowest_step_seconds"
+    },
+    {
+      "id": "rerank_seconds",
+      "class": "display",
+      "format": "seconds:2",
+      "value": 0.148,
+      "formatted": "0.15",
+      "read_from": "data/game.sqlite, query stop_rerank_seconds"
+    },
+    {
+      "id": "trace_all_ok",
+      "class": "trap",
+      "format": "boolean",
+      "value": 0,
+      "formatted": null,
+      "read_from": "data/game.sqlite, query trace_failed_steps"
+    },
+    {
+      "id": "trace_nine_steps",
+      "class": "display",
+      "format": "boolean",
+      "value": 9,
+      "formatted": null,
+      "read_from": "data/game.sqlite, query trace_step_count"
+    },
+    {
+      "id": "answer_is_last_step",
+      "class": "trap",
+      "format": "boolean",
+      "value": 1,
+      "formatted": null,
+      "read_from": "data/game.sqlite, query answer_is_last_step"
+    },
+    {
+      "id": "guardrail_blocked",
+      "class": "trap",
+      "format": "count",
+      "value": 0,
+      "formatted": "0",
+      "read_from": "data/game.sqlite, query guardrail_blocked"
+    },
+    {
+      "id": "guardrail_scanned_question_and_passages",
+      "class": "trap",
+      "format": "boolean",
+      "value": 2,
+      "formatted": null,
+      "read_from": "data/game.sqlite, query guardrail_subjects_scanned"
+    },
+    {
+      "id": "model_context_share",
+      "class": "display",
+      "format": "percent:0",
+      "value": 0.189971923828125,
+      "formatted": "under 1%",
+      "read_from": "data/game.sqlite, query model_context_share"
+    },
+    {
+      "id": "model_prompt_has_instruction",
+      "class": "trap",
+      "format": "boolean",
+      "value": 1,
+      "formatted": null,
+      "read_from": "data/game.sqlite, query model_prompt_has_instruction"
+    },
+    {
+      "id": "model_settings_recorded",
+      "class": "trap",
+      "format": "boolean",
+      "value": 1,
+      "formatted": null,
+      "read_from": "data/game.sqlite, query model_settings_present"
+    },
+    {
+      "id": "model_id",
+      "class": "display",
+      "format": "text",
+      "value": "mistralai/mistral-small-2603",
+      "formatted": "mistralai/mistral-small-2603",
+      "read_from": "data/game.sqlite, query model_id"
+    },
+    {
+      "id": "run_a_confidence",
+      "class": "display",
+      "format": "number:2",
+      "value": 1,
+      "formatted": "1.00",
+      "read_from": "data/game.sqlite, query run_a_confidence"
+    },
+    {
+      "id": "confidence_is_mean",
+      "class": "display",
+      "format": "boolean",
+      "value": 1,
+      "formatted": null,
+      "read_from": "data/game.sqlite, query confidence_is_mean"
+    },
+    {
+      "id": "review_threshold",
+      "class": "display",
+      "format": "number:2",
+      "value": 0.8,
+      "formatted": "0.80",
+      "read_from": "data/game.sqlite, query review_threshold"
+    },
+    {
+      "id": "review_skipped",
+      "class": "trap",
+      "format": "boolean",
+      "value": 1,
+      "formatted": null,
+      "read_from": "data/game.sqlite, query confidence_over_threshold"
+    },
+    {
+      "id": "review_not_sent",
+      "class": "trap",
+      "format": "boolean",
+      "value": 0,
+      "formatted": null,
+      "read_from": "data/game.sqlite, query run_a_sent_to_review"
+    },
+    {
+      "id": "quick_query_rows",
+      "class": "display",
+      "format": "count",
+      "value": 4,
+      "formatted": "4",
+      "read_from": "data/game.sqlite, query quick_query_rows"
+    },
+    {
+      "id": "quick_query_drops_documents",
+      "class": "trap",
+      "format": "boolean",
+      "value": 1,
+      "formatted": null,
+      "read_from": "data/game.sqlite, query quick_query_rows_lt_documents"
+    },
+    {
+      "id": "msa_chunk_count",
+      "class": "display",
+      "format": "count",
+      "value": 166,
+      "formatted": "166",
+      "read_from": "data/game.sqlite, query msa_chunk_count"
+    },
+    {
+      "id": "cut_chunk_overlap",
+      "class": "trap",
+      "format": "boolean",
+      "value": 1,
+      "formatted": null,
+      "read_from": "data/game.sqlite, query cut_chunk_next_overlaps"
+    },
+    {
+      "id": "chunks_other_docs_whole",
+      "class": "trap",
+      "format": "boolean",
+      "value": 0,
+      "formatted": null,
+      "read_from": "data/game.sqlite, query chunks_other_docs_cut"
+    },
+    {
+      "id": "other_docs_read",
+      "class": "story_critical",
+      "format": "boolean",
+      "value": 0,
+      "formatted": null,
+      "read_from": "data/game.sqlite, query other_docs_without_chunks"
+    },
+    {
+      "id": "sql_other_rows_true",
+      "class": "trap",
+      "format": "boolean",
+      "value": 0,
+      "formatted": null,
+      "read_from": "data/game.sqlite, query chunk_counts_match_table"
+    },
+    {
+      "id": "connectors_connected",
+      "class": "display",
+      "format": "count",
+      "value": 2,
+      "formatted": "2",
+      "read_from": "data/game.sqlite, query connectors_connected"
+    },
+    {
+      "id": "connectors_available",
+      "class": "display",
+      "format": "count",
+      "value": 3,
+      "formatted": "3",
+      "read_from": "data/game.sqlite, query connectors_available"
+    },
+    {
+      "id": "connectors_all_mcp",
+      "class": "display",
+      "format": "boolean",
+      "value": 0,
+      "formatted": null,
+      "read_from": "data/game.sqlite, query connectors_not_mcp"
+    },
+    {
+      "id": "court_filings_not_connected",
+      "class": "display",
+      "format": "boolean",
+      "value": 0,
+      "formatted": null,
+      "read_from": "data/game.sqlite, query court_filings_connected"
+    },
+    {
+      "id": "esign_has_am2",
+      "class": "story_critical",
+      "format": "boolean",
+      "value": 1,
+      "formatted": null,
+      "read_from": "data/game.sqlite, query esign_record_am2"
+    },
+    {
+      "id": "esign_completed_date",
+      "class": "display",
+      "format": "date:d MMM",
+      "value": "2025-02-12",
+      "formatted": "12 Feb",
+      "read_from": "data/game.sqlite, query esign_completed_date"
+    },
+    {
+      "id": "esign_delivered_as_scan",
+      "class": "story_critical",
+      "format": "boolean",
+      "value": 1,
+      "formatted": null,
+      "read_from": "data/game.sqlite, query esign_delivered_as_scan"
+    },
+    {
+      "id": "exhibit7_record",
+      "class": "display",
+      "format": "boolean",
+      "value": 1,
+      "formatted": null,
+      "read_from": "data/game.sqlite, query exhibit7_record"
+    },
+    {
+      "id": "exhibit7_cover_only",
+      "class": "display",
+      "format": "boolean",
+      "value": 1,
+      "formatted": null,
+      "read_from": "data/game.sqlite, query exhibit7_cover_only"
+    },
+    {
+      "id": "document_store_listing",
+      "class": "display",
+      "format": "boolean",
+      "value": 1,
+      "formatted": null,
+      "read_from": "data/game.sqlite, query document_store_listing"
+    },
+    {
+      "id": "suite_pass_count",
+      "class": "display",
+      "format": "count",
+      "value": 49,
+      "formatted": "49",
+      "read_from": "data/game.sqlite, query suite_pass_count"
+    },
+    {
+      "id": "suite_case_count",
+      "class": "display",
+      "format": "count",
+      "value": 50,
+      "formatted": "50",
+      "read_from": "data/game.sqlite, query suite_case_count"
+    },
+    {
+      "id": "suite_failure_count",
+      "class": "display",
+      "format": "count",
+      "value": 1,
+      "formatted": "1",
+      "read_from": "data/game.sqlite, query suite_failure_count"
+    },
+    {
+      "id": "suite_failure_same_answer",
+      "class": "story_critical",
+      "format": "boolean",
+      "value": 0,
+      "formatted": null,
+      "read_from": "data/game.sqlite, query suite_failures_not_same_answer"
+    },
+    {
+      "id": "suite_last_updated_before_am2",
+      "class": "trap",
+      "format": "boolean",
+      "value": 0,
+      "formatted": null,
+      "read_from": "data/game.sqlite, query suite_written_after_am2"
+    },
+    {
+      "id": "suite_last_updated_january",
+      "class": "trap",
+      "format": "boolean",
+      "value": 1,
+      "formatted": null,
+      "read_from": "data/game.sqlite, query suite_last_written_in_january"
+    },
+    {
+      "id": "suite_no_unread_case",
+      "class": "trap",
+      "format": "boolean",
+      "value": 0,
+      "formatted": null,
+      "read_from": "data/game.sqlite, query suite_cases_about_unread_documents"
+    },
+    {
+      "id": "run_a_cost_cheap",
+      "class": "trap",
+      "format": "boolean",
+      "value": 0.00070938,
+      "formatted": null,
+      "read_from": "data/game.sqlite, query run_a_cost_usd"
+    },
+    {
+      "id": "run_a_latency_seconds",
+      "class": "display",
+      "format": "seconds:1",
+      "value": 10.225,
+      "formatted": "10.2",
+      "read_from": "data/game.sqlite, query run_a_latency_seconds"
+    },
+    {
+      "id": "reading_cost_saving_pct",
+      "class": "story_critical",
+      "format": "percent:0",
+      "value": 99.69488653952145,
+      "formatted": "over 99%",
+      "read_from": "data/game.sqlite, query reading_cost_saving_pct"
+    },
+    {
+      "id": "cost_falls_on_10feb",
+      "class": "trap",
+      "format": "boolean",
+      "value": 1,
+      "formatted": null,
+      "read_from": "data/game.sqlite, query cost_falls_on_10feb"
+    },
+    {
+      "id": "v10feb_change",
+      "class": "story_critical",
+      "format": "boolean",
+      "value": 1,
+      "formatted": null,
+      "read_from": "data/game.sqlite, query v10feb_text_ok"
+    },
+    {
+      "id": "v10feb_before_am2_upload",
+      "class": "story_critical",
+      "format": "boolean",
+      "value": 1,
+      "formatted": null,
+      "read_from": "data/game.sqlite, query v10feb_before_am2_upload"
+    },
+    {
+      "id": "days_change_before_upload",
+      "class": "display",
+      "format": "count:words",
+      "value": 2,
+      "formatted": "two",
+      "formatted_at_sentence_start": "Two",
+      "read_from": "data/game.sqlite, query days_change_before_upload"
+    },
+    {
+      "id": "v3feb_before_am2_upload",
+      "class": "trap",
+      "format": "boolean",
+      "value": 1,
+      "formatted": null,
+      "read_from": "data/game.sqlite, query v3feb_before_am2_upload"
+    },
+    {
+      "id": "am2_indexed_after_rebuild",
+      "class": "trap",
+      "format": "boolean",
+      "value": 1,
+      "formatted": null,
+      "read_from": "data/game.sqlite, query am2_indexed_after_rebuild"
+    },
+    {
+      "id": "v12feb_is_upload",
+      "class": "story_critical",
+      "format": "boolean",
+      "value": 1,
+      "formatted": null,
+      "read_from": "data/game.sqlite, query v12feb_is_upload"
+    },
+    {
+      "id": "other_versions_not_reading",
+      "class": "trap",
+      "format": "boolean",
+      "value": 0,
+      "formatted": null,
+      "read_from": "data/game.sqlite, query other_versions_touching_reading"
+    },
+    {
+      "id": "workspace_document_count",
+      "class": "display",
+      "format": "count",
+      "value": 312,
+      "formatted": "312",
+      "read_from": "data/game.sqlite, query workspace_document_count"
+    },
+    {
+      "id": "docs_without_text_now",
+      "class": "story_critical",
+      "format": "count",
+      "value": 7,
+      "formatted": "7",
+      "read_from": "data/game.sqlite, query docs_without_text_now"
+    },
+    {
+      "id": "docs_without_text_before_change",
+      "class": "story_critical",
+      "format": "boolean",
+      "value": 0,
+      "formatted": null,
+      "read_from": "data/game.sqlite, query docs_without_text_before_change"
+    },
+    {
+      "id": "am2_cover_is_photograph",
+      "class": "display",
+      "format": "boolean",
+      "value": 1,
+      "formatted": null,
+      "read_from": "data/case/amendment-2.pdf"
+    }
+  ]
+}
