@@ -113,14 +113,44 @@
         "text": "Skip scene"
       },
       "choose_retort": {
-        "text": "How do you answer?",
+        "text": "How do you want to respond?",
         "shown_when": "above the two retorts (both choice moments)",
-        "note": "Written 11 Dec after the owner's play-test: the options did not look selectable."
+        "note": "Written 11 Dec after the owner's second play-test: a choice names the tone, not the line the player has not heard yet."
       },
       "choose_delivery": {
         "text": "How do you say it?",
         "shown_when": "above the two ways to deliver the ruling's argument",
         "note": "Written 11 Dec after the owner's play-test."
+      },
+      "tone_retort1_a": {
+        "text": "Go in confident",
+        "shown_when": "first retort, option A",
+        "note": "Written 11 Dec after the owner's second play-test: a choice names the tone, not the line the player has not heard yet."
+      },
+      "tone_retort1_b": {
+        "text": "Take a measured approach",
+        "shown_when": "first retort, option B",
+        "note": "Written 11 Dec after the owner's second play-test: a choice names the tone, not the line the player has not heard yet."
+      },
+      "tone_retort2_a": {
+        "text": "Stand firm, politely",
+        "shown_when": "second retort, option A",
+        "note": "Written 11 Dec after the owner's second play-test: a choice names the tone, not the line the player has not heard yet."
+      },
+      "tone_retort2_b": {
+        "text": "Double down",
+        "shown_when": "second retort, option B",
+        "note": "Written 11 Dec after the owner's second play-test: a choice names the tone, not the line the player has not heard yet."
+      },
+      "tone_delivery_plain": {
+        "text": "Keep it plain",
+        "shown_when": "the closing argument, plain",
+        "note": "Written 11 Dec after the owner's second play-test: a choice names the tone, not the line the player has not heard yet."
+      },
+      "tone_delivery_flourish": {
+        "text": "Make it a moment",
+        "shown_when": "the closing argument, with a flourish",
+        "note": "Written 11 Dec after the owner's second play-test: a choice names the tone, not the line the player has not heard yet."
       }
     },
     "bezel": {
