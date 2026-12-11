@@ -213,6 +213,8 @@ const msgs = JSON.stringify(C.messages);
     height: 100%;
     margin: 0;
     opacity: 0;
+    appearance: none; /* the native radio is invisible here; without this it keeps the browser's own grey, which is not in the palette */
+    background: transparent;
     cursor: pointer;
   }
   .fb-num {
@@ -254,8 +256,31 @@ const msgs = JSON.stringify(C.messages);
     width: 20px;
     height: 20px;
     margin: 0;
-    accent-color: var(--color-text);
+    /* drawn from the palette, not the browser's own grey box */
+    appearance: none;
+    display: grid;
+    place-content: center;
+    border: var(--line-strong);
+    background: var(--color-surface);
     cursor: pointer;
+  }
+  .fb-check input::before {
+    content: '';
+    width: 12px;
+    height: 12px;
+    background: var(--color-surface);
+    clip-path: polygon(14% 44%, 0 65%, 50% 100%, 100% 16%, 80% 0%, 43% 62%); /* a tick */
+    opacity: 0;
+  }
+  .fb-check input:checked {
+    background: var(--color-text);
+  }
+  .fb-check input:checked::before {
+    opacity: 1;
+  }
+  .fb-check input:focus-visible {
+    outline: var(--line-focus);
+    outline-offset: 3px;
   }
   .fb-privacy {
     font: 400 var(--t-label-lg) / var(--lh-snug) var(--font-data);
@@ -272,6 +297,9 @@ const msgs = JSON.stringify(C.messages);
     width: 1px;
     height: 1px;
     overflow: hidden;
+  }
+  .fb-hp input {
+    background: transparent; /* off screen anyway; keeps the browser's own grey out of the palette check */
   }
 
   .fb-status {
