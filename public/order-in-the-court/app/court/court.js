@@ -27549,9 +27549,9 @@ var o3 = -100, s3 = (e, t, n = 45) => ({
 		-3.2
 	], 45),
 	judgeWarm: s3([
-		-.55,
-		3,
-		-5.4
+		-.46,
+		2.84,
+		-5.86
 	], [
 		0,
 		3.65,
@@ -36981,21 +36981,21 @@ function m9(e = {}) {
 		F(r, w, T, l ? .3 : .25, .07, n, i, I + A - T / 2 + .08, 0), F(r, .17, .15, .19, .06, t, i, I + A - T + .05, 0);
 	}
 	if (b) {
-		let e = new G(-k, I + A, 0), t = -b.restA, n = Math.cos(t), r = Math.sin(t), i = (t, i, a) => [
-			e.x + t,
-			e.y + (i * n - a * r),
-			e.z + (i * r + a * n)
-		], a = b.armLen;
-		P("armL", new _s(.02, .024, .44, 8), "#80502a", i(0, -a, .15), [
+		let e = new G(-k, I + A, 0), t = -b.restA, n = Math.cos(t), r = Math.sin(t), i = b.armLen, a = (t) => [
+			e.x,
+			e.y - i - t * r,
+			e.z + t * n
+		];
+		P("armL", new _s(.02, .024, .44, 8), "#80502a", a(.15), [
 			Math.PI / 2 + t,
 			0,
 			0
-		]), P("armL", new _s(.068, .068, .2, 14), "#80502a", i(0, -a, .35), [
+		]), P("armL", new _s(.068, .068, .2, 14), "#80502a", a(.35), [
 			t,
 			0,
 			0
 		]);
-		for (let e of [-.07, .07]) P("armL", new _s(.072, .072, .02, 14), i9, i(0, -a, .35 + e), [
+		for (let e of [-.07, .07]) P("armL", new _s(.072, .072, .02, 14), i9, a(.35).map((t, i) => i === 1 ? t + e * n : i === 2 ? t + e * r : t), [
 			t,
 			0,
 			0

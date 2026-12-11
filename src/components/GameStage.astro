@@ -11,7 +11,7 @@
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import '../styles/order-in-the-court.css';
-import { orderInTheCourtPage as T } from '../data/copy';
+import { orderInTheCourtPage as T, home, cta, pipelineCaseStudies as P } from '../data/copy';
 
 const APP = '/order-in-the-court/app/';
 type ManifestEntry = { file: string; src?: string; isEntry?: boolean; css?: string[] };
@@ -26,6 +26,11 @@ const entryUrl = APP + entry.file;
 const cssUrls = [...new Set([...(entry.css ?? []), ...Object.values(manifest).map((m) => m.file).filter((f) => f.endsWith('.css'))])].map((f) => APP + f).join(' ');
 // The real court and laptop: module paths relative to APP (the shell loads them itself; see game/src/options.ts, `parts`).
 const PARTS = { court: 'court/court.js', laptop: 'laptop/laptop.js' };
+// The closing screen's ways on: the Builds page, and the contact line and email the site's own pages end with (never typed in the game).
+const CLOSING = {
+  builds: { label: T.closing.builds, href: '/builds/' },
+  contact: { line: home.ctaSlabBody, label: P.shared.emailMe, href: cta.email.href },
+};
 const p = T.poster;
 ---
 
@@ -40,6 +45,7 @@ const p = T.poster;
       data-entry={entryUrl}
       data-css={cssUrls}
       data-parts={JSON.stringify(PARTS)}
+      data-closing={JSON.stringify(CLOSING)}
       data-base={APP}
       data-how={T.links[0].href}
       data-loading={T.status.loading}
@@ -52,12 +58,30 @@ const p = T.poster;
         <source type="image/webp" srcset={`${p.src}-800x450.webp 800w, ${p.src}-1600x900.webp 1600w`} sizes="100vw" />
         <img src={`${p.src}-1600x900.webp`} width={p.width} height={p.height} alt={p.alt} decoding="async" />
       </picture>
-      <div class="oitc-host" data-oitc-host></div>
     </div>
   </div>
 </section>
 
+<div class="oitc-overlay" data-oitc-overlay data-lenis-prevent role="dialog" aria-modal="true" aria-label={T.stageLabel} hidden>
+  <div class="oitc-host" data-oitc-host></div>
+  <div class="oitc-bar">
+    <button type="button" class="oitc-bar-btn" data-oitc-close>{T.overlay.close}</button>
+    <button type="button" class="oitc-bar-btn" data-oitc-fullscreen aria-pressed="false">{T.overlay.fullscreen}</button>
+  </div>
+  <div class="oitc-leave" data-oitc-leave role="alertdialog" aria-modal="true" aria-labelledby="oitc-leave-title" hidden>
+    <div class="oitc-leave-box">
+      <p id="oitc-leave-title" class="oitc-leave-title">{T.overlay.leaveTitle}</p>
+      <p class="oitc-leave-sub">{T.overlay.leaveSub}</p>
+      <div class="oitc-leave-actions">
+        <button type="button" class="oitc-bar-btn" data-oitc-leave-keep>{T.overlay.keep}</button>
+        <button type="button" class="oitc-bar-btn" data-oitc-leave-yes>{T.overlay.leave}</button>
+      </div>
+    </div>
+  </div>
+</div>
+
 <script>
+  import { scrollLock } from '../scripts/ds';
   // The one script of the page. Without it the buttons are not shown and the poster is left out (see the stylesheet).
   type Game = { mount: (el: HTMLElement, o?: Record<string, unknown>) => Promise<void> | void; unmount: () => void };
   const stage = document.querySelector<HTMLElement>('[data-oitc-stage]');
@@ -122,49 +146,114 @@ const p = T.poster;
       umami.track(`game-${e.name}`, data);
     };
 
+    // The game runs in its own mode: an overlay that fills the window and covers the site's header. The page behind is locked (no scroll, nothing
+    // behind it reachable by keyboard or screen reader: `inert`), Esc or Close leaves (after asking, when a game is in progress), and the full-screen
+    // button offers true full screen. The shell saves the game, so leaving keeps the player's place.
+    const overlay = document.querySelector<HTMLElement>('[data-oitc-overlay]')!;
+    const leave = overlay.querySelector<HTMLElement>('[data-oitc-leave]')!;
+    const fsBtn = overlay.querySelector<HTMLButtonElement>('[data-oitc-fullscreen]')!;
+    const inerted: HTMLElement[] = [];
+    let opener: HTMLElement | null = null;
+    const lockPage = () => {
+      document.documentElement.classList.add('oitc-locked');
+      scrollLock(true); // the site's smooth scrolling lets go of the wheel
+      for (let el: HTMLElement | null = overlay; el && el !== document.body; el = el.parentElement) {
+        for (const sib of Array.from(el.parentElement?.children ?? []) as HTMLElement[]) {
+          if (sib !== el && !sib.hasAttribute('inert')) { sib.setAttribute('inert', ''); inerted.push(sib); }
+        }
+      }
+    };
+    const unlockPage = () => {
+      document.documentElement.classList.remove('oitc-locked');
+      scrollLock(false);
+      for (const el of inerted.splice(0)) el.removeAttribute('inert');
+    };
+    const inProgress = () => {
+      const s = overlay.querySelector('[data-testid="game"]')?.getAttribute('data-state') ?? '';
+      return !!s && !['start', 'loading', 'debrief.closing'].includes(s) && !s.startsWith('debrief.closing');
+    };
+    const askLeave = () => {
+      if (!inProgress()) return close();
+      leave.hidden = false;
+      leave.querySelector<HTMLElement>('[data-oitc-leave-keep]')?.focus();
+    };
     const close = () => {
+      leave.hidden = true;
+      if (document.fullscreenElement) void document.exitFullscreen().catch(() => {});
       game?.unmount();
       game = null;
       host.replaceChildren();
+      overlay.hidden = true;
+      unlockPage();
       poster.hidden = false;
       row.hidden = false;
       say('closed');
-      buttons[0]?.focus();
+      (opener && document.contains(opener) ? opener : buttons[0])?.focus();
     };
+    overlay.querySelector('[data-oitc-close]')?.addEventListener('click', askLeave);
+    leave.querySelector('[data-oitc-leave-keep]')?.addEventListener('click', () => { leave.hidden = true; host.querySelector<HTMLElement>('[data-testid="game"]')?.focus(); });
+    leave.querySelector('[data-oitc-leave-yes]')?.addEventListener('click', close);
+    fsBtn.addEventListener('click', () => {
+      if (document.fullscreenElement) void document.exitFullscreen().catch(() => {});
+      else void overlay.requestFullscreen?.().catch(() => {});
+    });
+    document.addEventListener('fullscreenchange', () => fsBtn.setAttribute('aria-pressed', String(!!document.fullscreenElement)));
+    // Esc: the shell's own dialogs take it first (the tour question, the flag confirm); otherwise it asks to leave. In full screen the browser keeps the first Esc.
+    window.addEventListener('keydown', (e) => {
+      if (e.key !== 'Escape' || overlay.hidden) return;
+      if (!leave.hidden) { e.preventDefault(); leave.hidden = true; return; }
+      if (host.querySelector('[role="dialog"], [role="alertdialog"]')) return;
+      e.preventDefault();
+      askLeave();
+    });
+    // wheel and touch stay inside the game
+    overlay.addEventListener('wheel', (e) => { if (!(e.target as HTMLElement).closest('[data-oitc-host] *')) e.preventDefault(); }, { passive: false });
 
-    const start = async (kind: string) => {
+    const start = async (kind: string, opener_: HTMLElement | null = null) => {
       if (busy || game) return;
       busy = true;
+      opener = opener_;
       say('loading');
       const slow = window.setTimeout(() => say('slow'), 8000);
+      const gesture = !!(navigator as Navigator & { userActivation?: { isActive: boolean; hasBeenActive: boolean } }).userActivation?.hasBeenActive;
       try {
         const [mod] = await Promise.all([import(/* @vite-ignore */ entry) as Promise<Game>, ...cssFiles.map(link)]);
         game = mod;
-        poster.hidden = true;
+        overlay.hidden = false;
+        lockPage();
         await mod.mount(host, {
           baseUrl: stage.dataset.base,
           howIMadeThisUrl: stage.dataset.how,
           onEvent: track,
           onClose: close,
           tour: kind === 'tour',
+          autoplay: kind === 'game', // the page's Play is the player's Play: no second start screen
+          gesture, // the player pressed Play: sound may start without a second click
           parts: JSON.parse(stage.dataset.parts ?? 'null') ?? undefined,
+          closing: JSON.parse(stage.dataset.closing ?? 'null') ?? undefined,
         });
         say('mounted');
-        // Focus moves into the stage first; only then are the buttons taken away, so focus is never left on a control that is gone.
-        stage.focus();
+        host.querySelector<HTMLElement>('[data-testid="game"]')?.focus({ preventScroll: true });
         row.hidden = true;
       } catch (err) {
         console.error(err);
         game?.unmount();
         game = null;
         host.replaceChildren();
-        poster.hidden = false;
+        overlay.hidden = true;
+        unlockPage();
         say('failed');
       } finally {
         window.clearTimeout(slow);
         busy = false;
       }
     };
-    for (const b of buttons) b.addEventListener('click', () => start(b.dataset.oitcPlay ?? 'game'));
+    for (const b of buttons) b.addEventListener('click', () => start(b.dataset.oitcPlay ?? 'game', b));
+    // Play on another page (the Builds page) arrives as /order-in-the-court/?play=1 (or ?play=tour): start at once, and tidy the address.
+    const want = new URLSearchParams(location.search).get('play');
+    if (want === '1' || want === 'tour') {
+      history.replaceState(null, '', location.pathname);
+      void start(want === 'tour' ? 'tour' : 'game', buttons[0] ?? null);
+    }
   }
 </script>

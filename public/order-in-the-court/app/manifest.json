@@ -1,13 +1,13 @@
 {
-  "_oitc-api-react-BfYP2xjR.js": {
-    "file": "oitc-api-react-BfYP2xjR.js",
+  "_oitc-api-react-BWBu02gS.js": {
+    "file": "oitc-api-react-BWBu02gS.js",
     "name": "api-react",
     "imports": [
-      "_oitc-entry-BxxgGpGR.js"
+      "_oitc-entry-Cz15YMEe.js"
     ]
   },
-  "_oitc-entry-BxxgGpGR.js": {
-    "file": "oitc-entry-BxxgGpGR.js",
+  "_oitc-entry-Cz15YMEe.js": {
+    "file": "oitc-entry-Cz15YMEe.js",
     "name": "entry",
     "dynamicImports": [
       "src/standins/court.tsx",
@@ -20,12 +20,12 @@
     ]
   },
   "index.html": {
-    "file": "oitc-CBGgKagS.js",
+    "file": "oitc-BpKgxfpM.js",
     "name": "index",
     "src": "index.html",
     "isEntry": true,
     "imports": [
-      "_oitc-entry-BxxgGpGR.js"
+      "_oitc-entry-Cz15YMEe.js"
     ]
   },
   "src/assets/fonts/archivo-latin-wdth-normal.woff2": {
@@ -41,36 +41,36 @@
     "src": "src/assets/fonts/ibm-plex-mono-latin-500-normal.woff2"
   },
   "src/entry.tsx": {
-    "file": "oitc-7tGV_wc5.js",
+    "file": "oitc-CF891z2M.js",
     "name": "oitc",
     "src": "src/entry.tsx",
     "isEntry": true,
     "imports": [
-      "_oitc-entry-BxxgGpGR.js"
+      "_oitc-entry-Cz15YMEe.js"
     ]
   },
   "src/standins/court.tsx": {
-    "file": "oitc-court-DqBSFIWx.js",
+    "file": "oitc-court-d1-3WZvI.js",
     "name": "court",
     "src": "src/standins/court.tsx",
     "isDynamicEntry": true,
     "imports": [
-      "_oitc-entry-BxxgGpGR.js",
-      "_oitc-api-react-BfYP2xjR.js"
+      "_oitc-entry-Cz15YMEe.js",
+      "_oitc-api-react-BWBu02gS.js"
     ]
   },
   "src/standins/laptop.tsx": {
-    "file": "oitc-laptop-BvyLiHXS.js",
+    "file": "oitc-laptop-FHv9lmeK.js",
     "name": "laptop",
     "src": "src/standins/laptop.tsx",
     "isDynamicEntry": true,
     "imports": [
-      "_oitc-entry-BxxgGpGR.js",
-      "_oitc-api-react-BfYP2xjR.js"
+      "_oitc-entry-Cz15YMEe.js",
+      "_oitc-api-react-BWBu02gS.js"
     ]
   },
   "style.css": {
-    "file": "style-CDvVjgy5.css",
+    "file": "style-DNOs-by5.css",
     "src": "style.css"
   }
 }

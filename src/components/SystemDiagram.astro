@@ -11,7 +11,9 @@ const f = H.system.fig;
 const [docs, index, ask, files] = f.steps;
 ---
 
-<svg class="oitc-dia wide" viewBox="0 0 900 400" role="img" aria-label={f.aria} xmlns="http://www.w3.org/2000/svg">
+<p class="visually-hidden" id="oitc-dia-desc">{f.aria}</p>
+<!-- One description for assistive tech (above); the two drawings are for the eye and are hidden from it, so the diagram is not read twice. -->
+<svg class="oitc-dia wide" viewBox="0 0 900 400" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
   <defs>
     <marker id="oitc-a1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" class="tip"></path></marker>
     <marker id="oitc-a2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" class="tip-pen"></path></marker>
@@ -48,7 +50,7 @@ const [docs, index, ask, files] = f.steps;
   <text x="448" y="296" font-size="13">{f.sends}</text>
 </svg>
 
-<svg class="oitc-dia narrow" viewBox="0 0 300 800" role="img" aria-label={f.aria} xmlns="http://www.w3.org/2000/svg">
+<svg class="oitc-dia narrow" viewBox="0 0 300 800" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
   <defs>
     <marker id="oitc-b1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" class="tip"></path></marker>
     <marker id="oitc-b2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" class="tip-pen"></path></marker>

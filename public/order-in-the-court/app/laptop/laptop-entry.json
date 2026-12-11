@@ -1,8 +1,8 @@
 {
-  "entry": "oitc-laptop-CfccWV1H.js",
+  "entry": "oitc-laptop-DGStF4eP.js",
   "exports": [
     "mountLaptop",
     "configureLaptop"
   ],
-  "harness": "oitc-laptop-rULVbPO5.js"
+  "harness": "oitc-laptop-drGowWVG.js"
 }

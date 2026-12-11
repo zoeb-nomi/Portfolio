@@ -1274,7 +1274,13 @@ export const pipelineBuilds = {
     { v: '2', u: 'open pull requests', s: 'TaxCalcBench · eyecite' },
     { v: '12', u: 'items shipped by my agents', s: 'since 10 Nov 2026' },
   ],
-  systems: { kicker: '§1 Systems', h2: 'Things you can call or play.', sub: 'MCP servers and a game' },
+  systems: {
+    kicker: '§1 Systems',
+    h2: "Let's play a game.",
+    sub: "There is more on this page, but I'd start with the game.",
+    /** The Play call to action over the courtroom doors: it opens the game directly. */
+    play: { label: 'Play Order in the Court', note: 'Five minutes. You are the lawyer; the AI assistant has passed every check and is still wrong.', alt: 'The courtroom doors in the dark, with one beam of light across them.', src: '/order-in-the-court/poster/poster' },
+  },
   guarded: { kicker: '§5 Guarded automation', h2: 'Who decides what runs.', sub: 'AI proposes, code decides' },
   harnesses: {
     kicker: '§2 Eval harnesses',
@@ -5136,6 +5142,10 @@ export const orderInTheCourtPage = {
     height: 900,
     alt: 'The courtroom doors in the dark, with one beam of light across them.',
   },
+  /** The closing screen of the game: the link to the Builds page (the contact line is `home.ctaSlabBody` and the email `cta.email`, as on every page). */
+  closing: { builds: 'The other builds' },
+  /** The game's own mode (an overlay over the whole window): its controls and the question before leaving. */
+  overlay: { close: 'Close', fullscreen: 'Full screen', leaveTitle: 'Leave the game?', leaveSub: 'Your place is saved.', keep: 'Keep playing', leave: 'Leave' },
   stageLabel: 'The game',
   status: {
     idle: 'Nothing loads until you press Play.',
@@ -5207,7 +5217,7 @@ export const orderInTheCourtHowPage = {
   frames: {
     kick: 'The frames',
     h2: 'Six stills from the build',
-    dek: 'These are screenshots of the game as built on 11 December 2026, not drawings. Some of it will change before it is final.',
+    dek: 'These are screenshots of the game as built on 11 December 2026, not drawings.',
     items: [
       { id: 'doors', title: 'The doors', alt: 'Two courtroom doors in the dark, with one beam of light across them.', t: "The start screen is the game's own room, drawn in this site's graphite look, with one beam of light." },
       { id: 'court', title: 'Court is in session', alt: 'A 3D courtroom seen from the public gallery: the judge at the bench, two lawyers, rows of onlookers.', t: "Marrick's counsel quotes Amendment 2. You tell the court there is no such thing." },

@@ -4,7 +4,12 @@
   "slots": {
     "name": "the player's typed name, or Harvey, Saul, or Counsel (tour, or no name asked)",
     "time_left": "the clock reading when the game ended",
-    "hearts_left": "hearts the player had left"
+    "hearts_left": "hearts the player had left",
+    "question_count": "how many quick questions the assistant offers under the chat (the laptop counts copy assistant.q1 to q3), written as a word",
+    "chances_left": "hearts left after a flag that cost one, written as a word with a capital (it starts the sentence)",
+    "hints": "how many hints the player took (the laptop's saved state, hints), shown on the closing screen as a figure",
+    "step": "the step of a replayed exchange now showing (digits, from the recorded session)",
+    "steps": "how many steps the replayed exchange has (digits, from the recorded session)"
   },
   "screens": {
     "start": {
@@ -86,11 +91,36 @@
         "text": "That's me",
         "shown_when": "the confirm button for the picked figure",
         "note": "Written 11 Dec after the name study was cut; the specs give no wording for this step."
+      },
+      "pick_man": {
+        "text": "Man",
+        "shown_when": "the pick step: the label of the first 'you' figure",
+        "note": "Written 11 Dec after the owner's play-test: 'You 1' meant nothing to a visitor."
+      },
+      "pick_woman": {
+        "text": "Woman",
+        "shown_when": "the pick step: the label of the second 'you' figure",
+        "note": "Written 11 Dec after the owner's play-test."
+      },
+      "name_hint": {
+        "text": "Type your name and press Enter. It goes on your nameplate.",
+        "shown_when": "above the name box",
+        "note": "Written 11 Dec after the first-time-visitor pass: the loss screen said nothing about losing."
       }
     },
     "court": {
       "skip_scene": {
         "text": "Skip scene"
+      },
+      "choose_retort": {
+        "text": "How do you answer?",
+        "shown_when": "above the two retorts (both choice moments)",
+        "note": "Written 11 Dec after the owner's play-test: the options did not look selectable."
+      },
+      "choose_delivery": {
+        "text": "How do you say it?",
+        "shown_when": "above the two ways to deliver the ruling's argument",
+        "note": "Written 11 Dec after the owner's play-test."
       }
     },
     "bezel": {
@@ -124,6 +154,16 @@
         "text": "A wrong flag costs a heart. You have three.",
         "dismissed_by": "the confirm step is answered",
         "shown": "once, on the first flag, inside the confirm step"
+      },
+      "send": {
+        "text": "Press Send to ask Averline where you went wrong.",
+        "dismissed_by": "Send is pressed",
+        "note": "Written 11 Dec for the owner's play-test (PLAYTEST_ZOEB_2026-12-11.md), item 10: a pointer on Send at the start."
+      },
+      "ask": {
+        "text": "You can ask {slot:question_count} quick questions, or ask to see how the answer was made.",
+        "dismissed_by": "a question is asked or the inspector is opened",
+        "note": "Written 11 Dec for the owner's play-test (PLAYTEST_ZOEB_2026-12-11.md), item 10: a pointer on the questions and on the button after the answer. The count is a slot so no number word is typed."
       }
     },
     "assistant": {
@@ -224,6 +264,10 @@
           "am2_has_text"
         ],
         "note": "The wording once Amendment 2 has text is not in the specs. See OPEN_QUESTIONS."
+      },
+      "ask_heading": {
+        "text": "Ask Averline",
+        "note": "Written 11 Dec for the owner's play-test (PLAYTEST_ZOEB_2026-12-11.md), item 11: the heading over the three questions."
       }
     },
     "inspector": {
@@ -270,6 +314,28 @@
       },
       "rail_tip_cost": {
         "text": "What each answer cost"
+      },
+      "replaying": {
+        "text": "Replaying the recorded exchange: step {slot:step} of {slot:steps}.",
+        "shown_when": "Connect on court filings, while its recorded exchange plays",
+        "note": "Written 11 Dec for the first-time visitor pass (PLAYTEST_FIRSTTIME_2026-12-11.md), item 5."
+      },
+      "replay_done": {
+        "text": "Connected. The recorded exchange is below, ending on the filing record it returned.",
+        "shown_when": "the replay has ended",
+        "note": "Written 11 Dec for the first-time visitor pass (PLAYTEST_FIRSTTIME_2026-12-11.md), item 5."
+      },
+      "marks_legend": {
+        "text": "How each part was made",
+        "note": "Written 11 Dec for the first-time visitor pass (PLAYTEST_FIRSTTIME_2026-12-11.md), item 6: the legend in the inspector header; each mark beside it explains itself on hover or focus."
+      },
+      "run_a": {
+        "text": "This morning's answer",
+        "note": "Written 11 Dec for the first-time visitor pass (PLAYTEST_FIRSTTIME_2026-12-11.md), item 9: run A, the answer the lawyer got."
+      },
+      "run_e": {
+        "text": "The same question to a larger model",
+        "note": "Written 11 Dec for the first-time visitor pass (PLAYTEST_FIRSTTIME_2026-12-11.md), item 9: run E, the comparison run."
       }
     },
     "marks": {
@@ -324,6 +390,26 @@
       },
       "heart_breaks_caption": {
         "text": "[a heart breaks]"
+      },
+      "chances_left": {
+        "text": "{slot:chances_left} chances left.",
+        "shown_when": "a flag cost a heart and more than one is left",
+        "note": "Written 11 Dec for the owner's play-test (PLAYTEST_ZOEB_2026-12-11.md), item 13 (\"Two chances left.\"). The count is a slot so no number word is typed."
+      },
+      "last_chance": {
+        "text": "Last chance.",
+        "shown_when": "a flag cost a heart and one is left",
+        "note": "Written 11 Dec for the owner's play-test (PLAYTEST_ZOEB_2026-12-11.md), item 13, worded there."
+      },
+      "correct": {
+        "text": "Correct. That is the cause.",
+        "shown_when": "a flag found the cause",
+        "note": "Written 11 Dec for the first-time visitor pass (PLAYTEST_FIRSTTIME_2026-12-11.md), item 4: a right flag said so in words, not only in red."
+      },
+      "correct_deeper": {
+        "text": "Correct. That is the cause behind the cause.",
+        "shown_when": "a flag found the cause of the cause (the 10 February entry)",
+        "note": "Written 11 Dec for the first-time visitor pass (PLAYTEST_FIRSTTIME_2026-12-11.md), item 4."
       }
     },
     "scan": {
@@ -344,6 +430,15 @@
       "paragraph_3": {
         "text": null,
         "source": "The wording for a tap on paragraph 3 is not in the specs; the clock stops and the game goes to court (UX spec sections 7 and 8)."
+      },
+      "instruction": {
+        "text": "Read the amendment. Tap the paragraph that wins the case.",
+        "note": "Written 11 Dec for the owner's play-test (PLAYTEST_ZOEB_2026-12-11.md), item 14, worded there: shown before anything can be tapped."
+      },
+      "paragraph_3_confirm": {
+        "text": "That's it.",
+        "shown_when": "paragraph 3 is tapped, just before the game moves on",
+        "note": "Written 11 Dec for the owner's play-test (PLAYTEST_ZOEB_2026-12-11.md), item 14. The play-test wording \"That's the one.\" holds a number word the content rule refuses (no allow-list entry); this is the nearest wording without one."
       }
     },
     "debrief": {
@@ -394,6 +489,30 @@
       "that_is_the_job": {
         "text": "That is the job: turn what you found into a check that runs every time.",
         "note": "From the story, scene 9. The UX spec section 9 replaces the scene and says its three bullets are not shown; this line is not one of the bullets."
+      },
+      "path_lead": {
+        "text": "Every panel you opened, in order, beside the shortest route to the cause: the gap between them is what the confident answer cost you.",
+        "note": "Written 11 Dec for the owner's play-test (PLAYTEST_ZOEB_2026-12-11.md), item 15: one sentence on what the page is and why it matters."
+      },
+      "shortest_path": {
+        "text": "Shortest path.",
+        "note": "Written 11 Dec for the owner's play-test (PLAYTEST_ZOEB_2026-12-11.md), item 15: the heading of the second list and map (was typed in the laptop)."
+      },
+      "fix_lead": {
+        "text": "Now repair it: run a reader that can see scans on Amendment 2, and watch the index gain the text it never had.",
+        "note": "Written 11 Dec for the owner's play-test (PLAYTEST_ZOEB_2026-12-11.md), item 15."
+      },
+      "check_lead": {
+        "text": "Fixing this document is not enough: a check that runs every night finds the next unreadable scan before a client does.",
+        "note": "Written 11 Dec for the owner's play-test (PLAYTEST_ZOEB_2026-12-11.md), item 15."
+      },
+      "show_query": {
+        "text": "Show the query",
+        "note": "Written 11 Dec for the first-time visitor pass (PLAYTEST_FIRSTTIME_2026-12-11.md), item 14: the check's SQL is behind this toggle; the result is said in words first."
+      },
+      "hide_query": {
+        "text": "Hide the query",
+        "note": "Written 11 Dec for the first-time visitor pass (PLAYTEST_FIRSTTIME_2026-12-11.md), item 14."
       }
     },
     "closing": {
@@ -418,6 +537,11 @@
       "credits": {
         "text": null,
         "source": "one credit line for the two characters' names, and the synthetic voices (build plan 5.3 and decision 11); no wording in the specs"
+      },
+      "hints_used": {
+        "text": "Hints used: {slot:hints}",
+        "shown_when": "the closing screen's card, beside the time and the hearts",
+        "note": "Written 11 Dec (the owner's play-test, item 12 and 18). The number is a run-time value, not copy."
       }
     },
     "losing": {
@@ -429,6 +553,21 @@
       },
       "how_i_made_this": {
         "text": "How I made this"
+      },
+      "title": {
+        "text": "The recess is over. You lost the motion.",
+        "shown_when": "the loss screen's heading, with the judge's lines",
+        "note": "Written 11 Dec after the first-time-visitor pass: the loss screen said nothing about losing."
+      },
+      "reason_hearts": {
+        "text": "Three wrong flags.",
+        "shown_when": "the reason under the heading when the hearts ran out",
+        "note": "Written 11 Dec after the first-time-visitor pass: the loss screen said nothing about losing."
+      },
+      "reason_clock": {
+        "text": "Time ran out.",
+        "shown_when": "the reason under the heading when the clock ran out",
+        "note": "Written 11 Dec after the first-time-visitor pass: the loss screen said nothing about losing."
       }
     },
     "tour_ui": {
@@ -437,6 +576,286 @@
       },
       "back": {
         "text": "Back"
+      },
+      "reason_retrieve": {
+        "text": "Look at where each passage came from: none came from Amendment 2.",
+        "shown_when": "the tour shows this panel: under its title",
+        "note": "Written 11 Dec for the owner's play-test (PLAYTEST_ZOEB_2026-12-11.md), items 16 and 17: one line on why this is shown."
+      },
+      "reason_sources": {
+        "text": "Amendment 2 is here: the system had the file.",
+        "shown_when": "the tour shows this panel: beside the highlighted row (Amendment 2)",
+        "note": "Written 11 Dec for the owner's play-test (PLAYTEST_ZOEB_2026-12-11.md), items 16 and 17: one line on why this is shown."
+      },
+      "reason_index": {
+        "text": "No characters and no chunks, yet its status says indexed.",
+        "shown_when": "the tour shows this panel: beside the highlighted row (Amendment 2)",
+        "note": "Written 11 Dec for the owner's play-test (PLAYTEST_ZOEB_2026-12-11.md), items 16 and 17: one line on why this is shown."
+      },
+      "reason_selfcheck": {
+        "text": "Each check compares the answer with the passages it was given.",
+        "shown_when": "the tour shows this panel: under its title",
+        "note": "Written 11 Dec for the owner's play-test (PLAYTEST_ZOEB_2026-12-11.md), items 16 and 17: one line on why this is shown."
+      },
+      "reason_evals": {
+        "text": "No case asks whether a document went unread.",
+        "shown_when": "the tour shows this panel: under its title",
+        "note": "Written 11 Dec for the owner's play-test (PLAYTEST_ZOEB_2026-12-11.md), items 16 and 17: one line on why this is shown."
+      },
+      "reason_versions": {
+        "text": "This change switched off the slow reader that could read scans.",
+        "shown_when": "the tour shows this panel: beside the highlighted row (the 10 February entry)",
+        "note": "Written 11 Dec for the owner's play-test (PLAYTEST_ZOEB_2026-12-11.md), items 16 and 17: one line on why this is shown."
+      },
+      "reason_cost": {
+        "text": "The cost fell the day the slow reader was switched off.",
+        "shown_when": "the tour shows this panel: under its title",
+        "note": "Written 11 Dec for the owner's play-test (PLAYTEST_ZOEB_2026-12-11.md), items 16 and 17: one line on why this is shown."
+      },
+      "reason_review": {
+        "text": "Confidence was high, so no person was asked to look.",
+        "shown_when": "the tour shows this panel: beside the highlighted row (the morning answer)",
+        "note": "Written 11 Dec for the owner's play-test (PLAYTEST_ZOEB_2026-12-11.md), items 16 and 17: one line on why this is shown."
+      }
+    },
+    "case_file": {
+      "title": {
+        "text": "The case: Saltmarsh Logistics v. Marrick Freight Systems",
+        "shown_when": "the heading of the case file page",
+        "note": "Written 11 Dec for the one-page case file (the owner's play-test, item 19); it names no step of the answer."
+      },
+      "fact_1": {
+        "text": "Customer shipment records leaked through Marrick's freight software. Your client, Saltmarsh, is claiming damages of seven times the yearly fees.",
+        "note": "Written 11 Dec for the one-page case file (the owner's play-test, item 19); it names no step of the answer."
+      },
+      "fact_2": {
+        "text": "This morning Marrick asked the court to cap the damages at twelve months' fees. Their lawyer says a February change to the contract, Amendment 2, sets that cap.",
+        "note": "Written 11 Dec for the one-page case file (the owner's play-test, item 19); it names no step of the answer."
+      },
+      "fact_3": {
+        "text": "Before the hearing you asked Averline, your firm's AI assistant, what amendments the contract has. It said there is only one, Amendment 1, about payment dates. Nothing about a limit on damages.",
+        "note": "Written 11 Dec for the one-page case file (the owner's play-test, item 19); it names no step of the answer. The owner's wording says \"Nothing about a cap\"; the content test that keeps the assistant from being said to explain the cap matches the word, so it reads \"a limit on damages\" here (reported to the coordinator)."
+      },
+      "fact_4": {
+        "text": "So you are going to tell the judge that Amendment 2 does not exist.",
+        "note": "Written 11 Dec for the one-page case file (the owner's play-test, item 19); it names no step of the answer."
+      },
+      "job_title": {
+        "text": "Your job",
+        "note": "Written 11 Dec for the one-page case file (the owner's play-test, item 19); it names no step of the answer."
+      },
+      "job_1": {
+        "text": "When the judge calls a five-minute recess, open your laptop and find out why Averline got it wrong. See how its answer was made, step by step, and flag the one thing that caused the mistake. Three wrong flags and you lose.",
+        "note": "Written 11 Dec for the one-page case file (the owner's play-test, item 19); it names no step of the answer."
+      },
+      "job_2": {
+        "text": "Then read the amendment yourself and find the paragraph that wins the case.",
+        "note": "Written 11 Dec for the one-page case file (the owner's play-test, item 19); it names no step of the answer."
+      },
+      "how_title": {
+        "text": "How to play",
+        "note": "Written 11 Dec for the one-page case file (the owner's play-test, item 19); it names no step of the answer."
+      },
+      "how_1": {
+        "text": "Ask Averline. Open any step on the map to see what it did. Flag the cause. Stuck? Press Hint.",
+        "note": "Written 11 Dec for the one-page case file (the owner's play-test, item 19); it names no step of the answer."
+      },
+      "enter": {
+        "text": "Enter the courtroom",
+        "shown_when": "the button at the foot of the case file before the court scene",
+        "note": "Written 11 Dec for the one-page case file (the owner's play-test, item 19); it names no step of the answer."
+      },
+      "button": {
+        "text": "Case file",
+        "shown_when": "the bezel and HUD button that reopens the case file at any time",
+        "note": "Written 11 Dec for the one-page case file (the owner's play-test, item 19); it names no step of the answer."
+      },
+      "back": {
+        "text": "Back to the game",
+        "shown_when": "the button that closes the case file when it was reopened",
+        "note": "Written 11 Dec for the one-page case file (the owner's play-test, item 19); it names no step of the answer."
+      }
+    },
+    "hint": {
+      "label": {
+        "text": "Hint",
+        "note": "Written 11 Dec for the owner's play-test (PLAYTEST_ZOEB_2026-12-11.md), item 12: the hint control in the inspector. Hints cost nothing; they are counted."
+      },
+      "level_1": {
+        "text": "The answer never quoted Amendment 2. Where would you check what the system read from each document?",
+        "note": "Written 11 Dec for the owner's play-test (PLAYTEST_ZOEB_2026-12-11.md), item 12, worded there."
+      },
+      "level_2": {
+        "text": "Open Index.",
+        "note": "Written 11 Dec for the owner's play-test (PLAYTEST_ZOEB_2026-12-11.md), item 12, worded there; a pointer on the Index stop."
+      },
+      "level_3": {
+        "text": "Look at the characters column for Amendment 2.",
+        "note": "Written 11 Dec for the owner's play-test (PLAYTEST_ZOEB_2026-12-11.md), item 12, worded there; a pointer on the row."
+      }
+    },
+    "panel_plain": {
+      "question": {
+        "text": "The question the lawyer asked this morning, word for word, and when.",
+        "note": "Written 11 Dec for the first-time visitor pass (PLAYTEST_FIRSTTIME_2026-12-11.md), item 8: the panel's description in plain words (panels.json keeps the technical one)."
+      },
+      "answer": {
+        "text": "The answer the lawyer received, with the source each sentence points to.",
+        "note": "Written 11 Dec for the first-time visitor pass (PLAYTEST_FIRSTTIME_2026-12-11.md), item 8: the panel's description in plain words (panels.json keeps the technical one)."
+      },
+      "guardrail": {
+        "text": "A safety screen: did anything in the question or the sources try to trick the assistant?",
+        "note": "Written 11 Dec for the first-time visitor pass (PLAYTEST_FIRSTTIME_2026-12-11.md), item 8: the panel's description in plain words (panels.json keeps the technical one)."
+      },
+      "router": {
+        "text": "Which size of model was picked to write the answer, and why.",
+        "note": "Written 11 Dec for the first-time visitor pass (PLAYTEST_FIRSTTIME_2026-12-11.md), item 8: the panel's description in plain words (panels.json keeps the technical one)."
+      },
+      "cache": {
+        "text": "Whether a saved answer to a similar question was reused instead of working it out again.",
+        "note": "Written 11 Dec for the first-time visitor pass (PLAYTEST_FIRSTTIME_2026-12-11.md), item 8: the panel's description in plain words (panels.json keeps the technical one)."
+      },
+      "retrieve": {
+        "text": "The search: which passages from the matter's documents were found and handed to the model.",
+        "note": "Written 11 Dec for the first-time visitor pass (PLAYTEST_FIRSTTIME_2026-12-11.md), item 8: the panel's description in plain words (panels.json keeps the technical one)."
+      },
+      "rerank": {
+        "text": "A second pass that puts the found passages in order of how well they fit the question.",
+        "note": "Written 11 Dec for the first-time visitor pass (PLAYTEST_FIRSTTIME_2026-12-11.md), item 8: the panel's description in plain words (panels.json keeps the technical one)."
+      },
+      "model": {
+        "text": "The language model that wrote the answer, its settings, and how much text it was given.",
+        "note": "Written 11 Dec for the first-time visitor pass (PLAYTEST_FIRSTTIME_2026-12-11.md), item 8: the panel's description in plain words (panels.json keeps the technical one)."
+      },
+      "selfcheck": {
+        "text": "The assistant's own checks on its answer before sending it.",
+        "note": "Written 11 Dec for the first-time visitor pass (PLAYTEST_FIRSTTIME_2026-12-11.md), item 8: the panel's description in plain words (panels.json keeps the technical one)."
+      },
+      "index": {
+        "text": "What the system could read from each document, and how much of it can be searched.",
+        "note": "Written 11 Dec for the first-time visitor pass (PLAYTEST_FIRSTTIME_2026-12-11.md), item 8: the panel's description in plain words (panels.json keeps the technical one)."
+      },
+      "chunks": {
+        "text": "The short pieces each document was cut into, so the search can find them.",
+        "note": "Written 11 Dec for the first-time visitor pass (PLAYTEST_FIRSTTIME_2026-12-11.md), item 8: the panel's description in plain words (panels.json keeps the technical one)."
+      },
+      "sources": {
+        "text": "The documents filed in this matter, and where each came from.",
+        "note": "Written 11 Dec for the first-time visitor pass (PLAYTEST_FIRSTTIME_2026-12-11.md), item 8: the panel's description in plain words (panels.json keeps the technical one)."
+      },
+      "connectors": {
+        "text": "The outside systems the assistant can fetch documents from.",
+        "note": "Written 11 Dec for the first-time visitor pass (PLAYTEST_FIRSTTIME_2026-12-11.md), item 8: the panel's description in plain words (panels.json keeps the technical one)."
+      },
+      "trace": {
+        "text": "Every step of this answer in order, with how long each took.",
+        "note": "Written 11 Dec for the first-time visitor pass (PLAYTEST_FIRSTTIME_2026-12-11.md), item 8: the panel's description in plain words (panels.json keeps the technical one)."
+      },
+      "sql": {
+        "text": "Ask the product's own records directly.",
+        "note": "Written 11 Dec for the first-time visitor pass (PLAYTEST_FIRSTTIME_2026-12-11.md), item 8: the panel's description in plain words (panels.json keeps the technical one)."
+      },
+      "evals": {
+        "text": "The test questions run every night to catch mistakes.",
+        "note": "Written 11 Dec for the first-time visitor pass (PLAYTEST_FIRSTTIME_2026-12-11.md), item 8: the panel's description in plain words (panels.json keeps the technical one)."
+      },
+      "review": {
+        "text": "Whether a person was asked to look at the answer before it went out.",
+        "note": "Written 11 Dec for the first-time visitor pass (PLAYTEST_FIRSTTIME_2026-12-11.md), item 8: the panel's description in plain words (panels.json keeps the technical one)."
+      },
+      "versions": {
+        "text": "What changed in the product, and when.",
+        "note": "Written 11 Dec for the first-time visitor pass (PLAYTEST_FIRSTTIME_2026-12-11.md), item 8: the panel's description in plain words (panels.json keeps the technical one)."
+      },
+      "cost": {
+        "text": "What this answer cost, and how the cost of reading documents changed day by day.",
+        "note": "Written 11 Dec for the first-time visitor pass (PLAYTEST_FIRSTTIME_2026-12-11.md), item 8: the panel's description in plain words (panels.json keeps the technical one)."
+      }
+    },
+    "glossary": {
+      "guardrail": {
+        "text": "A filter that screens text for attempts to make the assistant misbehave.",
+        "note": "Written 11 Dec for the first-time visitor pass (PLAYTEST_FIRSTTIME_2026-12-11.md), item 8: shown on hover or focus of the word."
+      },
+      "router": {
+        "text": "A rule that sends each question to a smaller or a larger model.",
+        "note": "Written 11 Dec for the first-time visitor pass (PLAYTEST_FIRSTTIME_2026-12-11.md), item 8: shown on hover or focus of the word."
+      },
+      "cache": {
+        "text": "A store of earlier answers, reused when a new question is close enough to an earlier question.",
+        "note": "Written 11 Dec for the first-time visitor pass (PLAYTEST_FIRSTTIME_2026-12-11.md), item 8: shown on hover or focus of the word."
+      },
+      "retrieve": {
+        "text": "Searching the documents for passages that might answer the question.",
+        "note": "Written 11 Dec for the first-time visitor pass (PLAYTEST_FIRSTTIME_2026-12-11.md), item 8: shown on hover or focus of the word."
+      },
+      "rerank": {
+        "text": "Putting the found passages in a better order with a second, more careful model.",
+        "note": "Written 11 Dec for the first-time visitor pass (PLAYTEST_FIRSTTIME_2026-12-11.md), item 8: shown on hover or focus of the word."
+      },
+      "model": {
+        "text": "The language model: the part that reads the passages and writes the answer.",
+        "note": "Written 11 Dec for the first-time visitor pass (PLAYTEST_FIRSTTIME_2026-12-11.md), item 8: shown on hover or focus of the word."
+      },
+      "selfcheck": {
+        "text": "Checks the assistant runs on its own answer before sending it.",
+        "note": "Written 11 Dec for the first-time visitor pass (PLAYTEST_FIRSTTIME_2026-12-11.md), item 8: shown on hover or focus of the word."
+      },
+      "index": {
+        "text": "The searchable store built from the documents' text.",
+        "note": "Written 11 Dec for the first-time visitor pass (PLAYTEST_FIRSTTIME_2026-12-11.md), item 8: shown on hover or focus of the word."
+      },
+      "chunks": {
+        "text": "Short pieces of a document's text: the search finds these, not whole documents.",
+        "note": "Written 11 Dec for the first-time visitor pass (PLAYTEST_FIRSTTIME_2026-12-11.md), item 8: shown on hover or focus of the word."
+      },
+      "connectors": {
+        "text": "Links to outside systems, here over MCP, a standard way for AI tools to talk to other software.",
+        "note": "Written 11 Dec for the first-time visitor pass (PLAYTEST_FIRSTTIME_2026-12-11.md), item 8: shown on hover or focus of the word."
+      },
+      "trace": {
+        "text": "A log of every step of an answer, with its timings.",
+        "note": "Written 11 Dec for the first-time visitor pass (PLAYTEST_FIRSTTIME_2026-12-11.md), item 8: shown on hover or focus of the word."
+      },
+      "sql": {
+        "text": "A language for asking a database questions.",
+        "note": "Written 11 Dec for the first-time visitor pass (PLAYTEST_FIRSTTIME_2026-12-11.md), item 8: shown on hover or focus of the word."
+      },
+      "evals": {
+        "text": "Evaluations: fixed test questions with known answers, run again and again to catch a change for the worse.",
+        "note": "Written 11 Dec for the first-time visitor pass (PLAYTEST_FIRSTTIME_2026-12-11.md), item 8: shown on hover or focus of the word."
+      },
+      "keyword_score": {
+        "text": "How well a passage matches the question's exact words.",
+        "note": "Written 11 Dec for the first-time visitor pass (PLAYTEST_FIRSTTIME_2026-12-11.md), item 8: shown on hover or focus of the word."
+      },
+      "vector_score": {
+        "text": "How close a passage's meaning is to the question's, as an embedding model measures it.",
+        "note": "Written 11 Dec for the first-time visitor pass (PLAYTEST_FIRSTTIME_2026-12-11.md), item 8: shown on hover or focus of the word."
+      },
+      "rerank_score": {
+        "text": "The second model's view of how well the passage answers the question; higher is better.",
+        "note": "Written 11 Dec for the first-time visitor pass (PLAYTEST_FIRSTTIME_2026-12-11.md), item 8: shown on hover or focus of the word."
+      },
+      "top_k": {
+        "text": "How many passages are kept and given to the model.",
+        "note": "Written 11 Dec for the first-time visitor pass (PLAYTEST_FIRSTTIME_2026-12-11.md), item 8: shown on hover or focus of the word."
+      },
+      "confidence": {
+        "text": "How sure the system was of its answer.",
+        "note": "Written 11 Dec for the first-time visitor pass (PLAYTEST_FIRSTTIME_2026-12-11.md), item 8: shown on hover or focus of the word."
+      },
+      "threshold": {
+        "text": "The line a score must cross for something to happen.",
+        "note": "Written 11 Dec for the first-time visitor pass (PLAYTEST_FIRSTTIME_2026-12-11.md), item 8: shown on hover or focus of the word."
+      },
+      "chunk_id": {
+        "text": "The name of a piece of a document in the index.",
+        "note": "Written 11 Dec for the first-time visitor pass (PLAYTEST_FIRSTTIME_2026-12-11.md), item 8: shown on hover or focus of the word."
+      },
+      "hybrid_rank": {
+        "text": "The place a passage gets when keyword and meaning search are combined.",
+        "note": "Written 11 Dec for the first-time visitor pass (PLAYTEST_FIRSTTIME_2026-12-11.md), item 8: shown on hover or focus of the word."
       }
     }
   }

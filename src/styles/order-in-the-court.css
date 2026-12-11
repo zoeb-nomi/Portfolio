@@ -7,6 +7,8 @@
 .oitc-head{border-bottom:0}
 .oitc-ctas{margin-top:clamp(20px,3vh,32px);min-block-size:calc(var(--s-6) * 2)}
 .oitc-ctas[hidden]{display:none}
+/* the tour is the quieter second choice: smaller, no fill */
+.oitc-ctas .btn.ghost{font-size:var(--t-label-lg);block-size:40px;padding-block:0;padding-inline:var(--s-4);opacity:.85}
 .oitc-ctas-how{margin-top:clamp(20px,3vh,32px)}
 .oitc-meta{margin-top:var(--s-5)}
 .oitc-status{margin-top:var(--s-3);min-block-size:calc(var(--t-label-lg) * 1.5)}
@@ -31,8 +33,20 @@
 .oitc-poster,.oitc-poster img{display:block;inline-size:100%;block-size:100%}
 .oitc-poster img{object-fit:cover}
 .oitc-poster[hidden]{display:none}
-.oitc-host{position:absolute;inset:0;z-index:var(--z-stage-ui)}
-.oitc-host:empty{display:none}
+.oitc-host{position:absolute;inset:0}
+/* The game's own mode: an overlay over the whole window, above the site's header. The page behind is locked. */
+html.oitc-locked,html.oitc-locked body{overflow:hidden;overscroll-behavior:none}
+.oitc-overlay{position:fixed;inset:0;z-index:calc(var(--z-top) + 10);background:var(--color-bezel);overscroll-behavior:contain}
+.oitc-overlay[hidden]{display:none}
+.oitc-bar{position:absolute;top:0;left:0;z-index:2;display:flex;gap:var(--s-2);padding:var(--s-2)}
+.oitc-bar-btn{font:500 var(--t-label-lg)/1 var(--font-data);letter-spacing:var(--track-caps);text-transform:uppercase;padding:var(--s-2) var(--s-3);min-block-size:32px;color:var(--color-bezel-text-body);background:color-mix(in srgb,var(--color-bezel) 72%,transparent);border:var(--line-hair);border-color:var(--color-bezel-line-strong);cursor:pointer}
+.oitc-bar-btn:hover,.oitc-bar-btn:focus-visible{color:var(--color-bezel);background:var(--color-bezel-text);border-color:var(--color-bezel-text)}
+.oitc-leave{position:absolute;inset:0;z-index:3;display:grid;place-items:center;background:color-mix(in srgb,var(--color-bezel) 70%,transparent)}
+.oitc-leave[hidden]{display:none}
+.oitc-leave-box{max-inline-size:min(420px,90vw);padding:var(--s-5);background:var(--color-bezel-raise);border:var(--line-hair);border-color:var(--color-bezel-line-strong);color:var(--color-bezel-text);text-align:center}
+.oitc-leave-title{font:500 var(--t-prose)/1.3 var(--font-text);margin:0 0 var(--s-2)}
+.oitc-leave-sub{color:var(--color-bezel-text-body);margin:0 0 var(--s-4);font-size:var(--t-small)}
+.oitc-leave-actions{display:flex;gap:var(--s-3);justify-content:center}
 /* With no script the stage is a picture of a button that does nothing: leave it out, and say so. */
 html:not(.js) .oitc-stage-sec,html:not(.js) .oitc-ctas{display:none}
 .oitc-noscript{margin-top:var(--s-5);max-width:var(--measure);color:var(--color-text-body)}
