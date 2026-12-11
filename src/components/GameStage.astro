@@ -29,7 +29,8 @@ const PARTS = { court: 'court/court.js', laptop: 'laptop/laptop.js' };
 // The closing screen's ways on: the Builds page, and the contact line and email the site's own pages end with (never typed in the game).
 const CLOSING = {
   builds: { label: T.closing.builds, href: '/builds/' },
-  contact: { line: home.ctaSlabBody, label: P.shared.emailMe, href: cta.email.href },
+  // The address is never written into the HTML (Cloudflare's email protection rewrites any address in a page into /cdn-cgi/l/email-protection and the game would show "[email protected]"): only its two halves travel, and the script joins them.
+  contact: { line: home.ctaSlabBody, label: P.shared.emailMe, user: cta.email.href.replace(/^mailto:/, '').split('@')[0], host: cta.email.href.replace(/^mailto:/, '').split('@')[1] },
 };
 const p = T.poster;
 ---
@@ -98,6 +99,7 @@ const p = T.poster;
   if (stage && host && poster && row && status && buttons.length) {
     let busy = false;
     let game: Game | null = null;
+    let ended = false; // set by the game's won or lost event
     let prefetched = false;
     const say = (key: string) => {
       status.textContent = stage.dataset[key] ?? '';
@@ -188,7 +190,13 @@ const p = T.poster;
       poster.hidden = false;
       row.hidden = false;
       say('closed');
-      (opener && document.contains(opener) ? opener : buttons[0])?.focus();
+      // After a finished game, closing it leads to the feedback form; otherwise focus goes back to the button that opened it.
+      const fbTitle = ended ? document.getElementById('feedback-title') : null;
+      if (fbTitle) {
+        fbTitle.setAttribute('tabindex', '-1');
+        fbTitle.scrollIntoView({ block: 'start' });
+        fbTitle.focus({ preventScroll: true });
+      } else (opener && document.contains(opener) ? opener : buttons[0])?.focus();
     };
     overlay.querySelector('[data-oitc-close]')?.addEventListener('click', askLeave);
     leave.querySelector('[data-oitc-leave-keep]')?.addEventListener('click', () => { leave.hidden = true; host.querySelector<HTMLElement>('[data-testid="game"]')?.focus(); });
@@ -224,13 +232,25 @@ const p = T.poster;
         await mod.mount(host, {
           baseUrl: stage.dataset.base,
           howIMadeThisUrl: stage.dataset.how,
-          onEvent: track,
+          onEvent: (e: { name?: unknown; [k: string]: unknown }) => {
+            track(e);
+            // The feedback form under the game (FeedbackForm.astro) records how the game went; closing the game then leads to it.
+            if (e.name === 'won' || e.name === 'lost') {
+              ended = true;
+              window.dispatchEvent(new CustomEvent('oitc:result', { detail: e.name }));
+            }
+          },
           onClose: close,
           tour: kind === 'tour',
           autoplay: kind === 'game', // the page's Play is the player's Play: no second start screen
           gesture, // the player pressed Play: sound may start without a second click
           parts: JSON.parse(stage.dataset.parts ?? 'null') ?? undefined,
-          closing: JSON.parse(stage.dataset.closing ?? 'null') ?? undefined,
+          closing: ((): unknown => {
+            const c = JSON.parse(stage.dataset.closing ?? 'null') as { builds?: unknown; contact?: { line: string; label: string; user: string; host: string } } | null;
+            if (!c) return undefined;
+            const k = c.contact;
+            return { builds: c.builds, contact: k ? { line: k.line, label: k.label, href: ['mailto:', k.user, '@', k.host].join('') } : undefined };
+          })() as never,
         });
         say('mounted');
         host.querySelector<HTMLElement>('[data-testid="game"]')?.focus({ preventScroll: true });

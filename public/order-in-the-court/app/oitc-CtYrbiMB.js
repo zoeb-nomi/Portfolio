@@ -1,0 +1,1 @@
+import{r as e}from"./oitc-entry-D7-4kX2l.js";e(document.getElementById(`app`),{howIMadeThisUrl:`./how-i-made-it/`});
