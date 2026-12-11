@@ -12070,7 +12070,7 @@ var Jf = class {
 	}
 };
 typeof __THREE_DEVTOOLS__ < "u" && __THREE_DEVTOOLS__.dispatchEvent(new CustomEvent("register", { detail: { revision: "187" } })), typeof window < "u" && (window.__THREE__ ? U("WARNING: Multiple instances of Three.js being imported.") : window.__THREE__ = "187");
-// ../../../court/node_modules/three/build/three.module.js
+// node_modules/three/build/three.module.js
 var Yf = /* @__PURE__ */ s({
 	ACESFilmicToneMapping: () => 4,
 	AddEquation: () => 100,
@@ -18575,7 +18575,7 @@ var wg = (e, t, n) => Cg(e, t, !1, n), Tg = (e, t, n) => void Cg(e, t, !0, n), E
 	}
 };
 typeof window < "u" && (window.document?.createElement || window.navigator?.product === "ReactNative") ? f.useLayoutEffect : f.useEffect, f.Component;
-// ../../../court/node_modules/scheduler/cjs/scheduler.production.js
+// node_modules/scheduler/cjs/scheduler.production.js
 var Dg = /* @__PURE__ */ o(((e) => {
 	function t(e, t) {
 		var n = e.length;
@@ -25363,7 +25363,7 @@ var G1 = [
 	"room_loosen",
 	"confetti"
 ];
-// ../../../court/node_modules/gsap/gsap-core.js
+// node_modules/gsap/gsap-core.js
 function K1(e) {
 	if (e === void 0) throw ReferenceError("this hasn't been initialised - super() hasn't been called");
 	return e;
@@ -26845,7 +26845,7 @@ var D2 = function(e, t) {
 	}
 }, k2("roundProps", Qv), k2("modifiers"), k2("snap", $v)) || E2;
 n2.version = Hy.version = A2.version = "3.15.1", M0 = 1, p0() && Dy(), Oy.Power0, Oy.Power1, Oy.Power2, Oy.Power3, Oy.Power4, Oy.Linear, Oy.Quad, Oy.Cubic, Oy.Quart, Oy.Quint, Oy.Strong, Oy.Elastic, Oy.Back, Oy.SteppedEase, Oy.Bounce, Oy.Sine, Oy.Expo, Oy.Circ;
-// ../../../court/node_modules/gsap/CSSPlugin.js
+// node_modules/gsap/CSSPlugin.js
 var j2, M2, N2, P2, F2, I2, L2, R2 = function() {
 	return typeof window < "u";
 }, z2 = {}, B2 = 180 / Math.PI, V2 = Math.PI / 180, H2 = Math.atan2, U2 = 1e8, W2 = /([A-Z])/g, G2 = /(left|right|width|margin|padding|x)/i, K2 = /[\s,\(]\S/, q2 = {
@@ -27193,7 +27193,7 @@ A2.utils.checkPrefix = _4, A2.core.getStyleSaver = f4, (function(e, t, n, r) {
 })("x,y,z,scale,scaleX,scaleY,xPercent,yPercent", "rotation,rotationX,rotationY,skewX,skewY", "transform,transformOrigin,svgOrigin,force3D,smoothOrigin,transformPerspective", "0:translateX,1:translateY,2:translateZ,8:rotate,8:rotationZ,8:rotateZ,9:rotateX,10:rotateY"), $0("x,y,z,top,right,bottom,left,width,height,fontSize,padding,margin,perspective", function(e) {
 	J1.units[e] = "px";
 }), A2.registerPlugin(Q4);
-// ../../../court/node_modules/gsap/index.js
+// node_modules/gsap/index.js
 var $4 = A2.registerPlugin(Q4) || A2;
 $4.core.Tween;
 // src/lib/cuesheet.ts
@@ -28379,7 +28379,7 @@ var C3 = class {
 		this.clear(), this.canvas.remove();
 	}
 };
-// ../../../court/node_modules/@babel/runtime/helpers/esm/extends.js
+// node_modules/@babel/runtime/helpers/esm/extends.js
 function w3() {
 	return w3 = Object.assign ? Object.assign.bind() : function(e) {
 		for (var t = 1; t < arguments.length; t++) {
@@ -28389,7 +28389,7 @@ function w3() {
 		return e;
 	}, w3.apply(null, arguments);
 }
-// ../../../court/node_modules/maath/dist/objectSpread2-284232a6.esm.js
+// node_modules/maath/dist/objectSpread2-284232a6.esm.js
 function T3(e, t, n) {
 	return t in e ? Object.defineProperty(e, t, {
 		value: n,
@@ -28399,11 +28399,11 @@ function T3(e, t, n) {
 	}) : e[t] = n, e;
 }
 new W(), new W();
-// ../../../court/node_modules/maath/dist/classCallCheck-9098b006.esm.js
+// node_modules/maath/dist/classCallCheck-9098b006.esm.js
 function E3(e, t) {
 	if (!(e instanceof t)) throw TypeError("Cannot call a class as a function");
 }
-// ../../../court/node_modules/maath/dist/index-0332b2ed.esm.js
+// node_modules/maath/dist/index-0332b2ed.esm.js
 var D3 = function e(t, n, r) {
 	var i = this;
 	E3(this, e), T3(this, "dot2", function(e, t) {
@@ -28711,7 +28711,7 @@ new function e(t) {
 		n.seed = e, n.value = N3(e);
 	}), T3(this, "value", N3(this.seed)), this.init(t);
 }(Math.random());
-// ../../../court/node_modules/three-stdlib/_polyfill/constants.js
+// node_modules/three-stdlib/_polyfill/constants.js
 var P3 = /* @__PURE__ */ parseInt("187".replace(/\D+/g, "")), F3 = Uint8Array, I3 = Uint16Array, L3 = Uint32Array, R3 = new F3([
 	0,
 	0,
@@ -28939,7 +28939,7 @@ var u6 = typeof TextDecoder < "u" && /*#__PURE__*/ new TextDecoder();
 try {
 	u6.decode(s6, { stream: !0 });
 } catch {}
-// ../../../court/node_modules/three-stdlib/math/SimplexNoise.js
+// node_modules/three-stdlib/math/SimplexNoise.js
 var d6 = Object.defineProperty, f6 = (e, t, n) => t in e ? d6(e, t, {
 	enumerable: !0,
 	configurable: !0,
@@ -32204,7 +32204,7 @@ function Yb(e) {
 function Xb(e) {
 	return e === "cube" ? du : e === "hdr" ? _6 : e === "exr" ? y6 : e === "jpg" || e === "jpeg" ? Bb : e === "webp" ? zb : null;
 }
-// ../../../court/node_modules/@react-three/drei/core/Environment.js
+// node_modules/@react-three/drei/core/Environment.js
 var Zb = (e) => e.current && e.current.isScene, Qb = (e) => Zb(e) ? e.current : e;
 function $b(e, t, n, r, i = {}) {
 	var a, o;
@@ -32331,7 +32331,7 @@ function r8(e) {
 function i8(e) {
 	return e.ground ? /*#__PURE__*/ f.createElement(r8, e) : e.map ? /*#__PURE__*/ f.createElement(e8, e) : e.children ? /*#__PURE__*/ f.createElement(n8, e) : /*#__PURE__*/ f.createElement(t8, e);
 }
-// ../../../court/node_modules/three/examples/jsm/environments/RoomEnvironment.js
+// node_modules/three/examples/jsm/environments/RoomEnvironment.js
 var a8 = class extends zr {
 	constructor() {
 		super(), this.name = "RoomEnvironment", this.position.y = -3.5;
@@ -32371,7 +32371,7 @@ function o8(e) {
 		emissiveIntensity: e
 	});
 }
-// ../../../court/node_modules/postprocessing/build/index.js
+// node_modules/postprocessing/build/index.js
 var s8 = /* @__PURE__ */ (() => {
 	let e = new Float32Array([
 		-1,
@@ -35265,7 +35265,7 @@ function Yx(e, t, n) {
 function Xx(e, t, n, r) {
 	return Yx(Yx(e, t, .75), Yx(n, r, .75), .875);
 }
-// ../../../court/node_modules/n8ao/dist/N8AO.js
+// node_modules/n8ao/dist/N8AO.js
 function Zx(e) {
 	return e && e.__esModule ? e.default : e;
 }
@@ -36713,7 +36713,7 @@ function U7({ q: e, S: t, screen: n, fx: r }) {
 		children: p
 	});
 }
-// ../../../court/node_modules/three/examples/jsm/utils/BufferGeometryUtils.js
+// node_modules/three/examples/jsm/utils/BufferGeometryUtils.js
 function W7(e, t = !1) {
 	let n = e[0].index !== null, r = new Set(Object.keys(e[0].attributes)), i = new Set(Object.keys(e[0].morphAttributes)), a = {}, o = {}, s = e[0].morphTargetsRelative, c = new Ui();
 	c.morphTargetsRelative = s;
@@ -36794,7 +36794,7 @@ function G7(e) {
 	}
 	return i !== void 0 && (s.gpuType = i), s;
 }
-// ../../../court/node_modules/three/examples/jsm/geometries/RoundedBoxGeometry.js
+// node_modules/three/examples/jsm/geometries/RoundedBoxGeometry.js
 var K7 = new G();
 function q7(e, t, n, r, i, a) {
 	let o = 2 * Math.PI * i / 4, s = Math.max(a - 2 * i, 0), c = Math.PI / 4;
@@ -39451,7 +39451,7 @@ var OS = class {
 					10.9
 				]
 			}
-		}, await r.configure(this.cfg), this.sign(), this.mode = "3d", this.fitSize(), r.render((0, f.createElement)(_S, {
+		}, await r.configure(this.cfg), this.mode = "3d", this.fitSize(), r.render((0, f.createElement)(_S, {
 			ctl: this.ctl,
 			q: this.q,
 			probe: this.probe,
@@ -39496,17 +39496,12 @@ var OS = class {
 			if (this.lastTs = e, this.mode === "3d") {
 				let t = y1.get(this.canvas)?.store.getState();
 				if (!t) return;
-				B1(e / 1e3, !0, t), this.frames++, this.readySent || this.sign(), this.probe.frames >= 3 && !this.readySent && (this.canvas.style.opacity = "1", this.ready()), this.readySent && n > 0 && this.govern(n);
+				B1(e / 1e3, !0, t), this.frames++, this.probe.frames >= 3 && !this.readySent && (this.canvas.style.opacity = "1", this.ready()), this.readySent && n > 0 && this.govern(n);
 			} else this.mode === "stills" && this.ctl.tick(t);
 		} catch (e) {
 			this.fail(e);
 		}
 	};
-	sign() {
-		if (!this.disposed && !this.readySent) try {
-			this.api.progress?.();
-		} catch {}
-	}
 	ready() {
 		this.readySent || this.disposed || (this.readySent = !0, this.root.dataset.courtReady = "1", this.publishRect(), this.api.send({ type: "COURT_READY" }));
 	}
@@ -39540,7 +39535,7 @@ var OS = class {
 		}
 	}
 	async toStills(e) {
-		if (this.root.dataset.courtMode = "stills", this.root.dataset.stillsWhy = e, this.ctl.settle(), this.ctl.cues.mode = "still", this.mode = "stills", this.stills.visible(!0), this.sign(), await this.showStill(!0), !this.disposed) {
+		if (this.root.dataset.courtMode = "stills", this.root.dataset.stillsWhy = e, this.ctl.settle(), this.ctl.cues.mode = "still", this.mode = "stills", this.stills.visible(!0), await this.showStill(!0), !this.disposed) {
 			this.canvas.style.display = "none";
 			try {
 				await this.r3f?.unmount?.();

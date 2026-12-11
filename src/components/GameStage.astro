@@ -91,10 +91,8 @@ const p = T.poster;
   const row = document.querySelector<HTMLElement>('[data-oitc-buttons]');
   const status = document.querySelector<HTMLElement>('[data-oitc-status]');
   const buttons = [...document.querySelectorAll<HTMLButtonElement>('[data-oitc-play]')];
-  const answer = document.querySelector<HTMLDetailsElement>('[data-oitc-answer]');
 
-  // Phones get the story, open, and no game.
-  if (answer && matchMedia('(max-width: 599px)').matches) answer.open = true;
+  // Phones are offered the game (11 Dec 2026), so the ending is no longer opened for them: it stays one tap away, under the story.
 
   if (stage && host && poster && row && status && buttons.length) {
     let busy = false;
@@ -201,6 +199,8 @@ const p = T.poster;
     overlay.querySelector('[data-oitc-close]')?.addEventListener('click', askLeave);
     leave.querySelector('[data-oitc-leave-keep]')?.addEventListener('click', () => { leave.hidden = true; host.querySelector<HTMLElement>('[data-testid="game"]')?.focus(); });
     leave.querySelector('[data-oitc-leave-yes]')?.addEventListener('click', close);
+    // A phone without the Fullscreen API (an iPhone's browser) is not shown a button that cannot work; the overlay already fills its window.
+    if (!document.fullscreenEnabled) fsBtn.hidden = true;
     fsBtn.addEventListener('click', () => {
       if (document.fullscreenElement) void document.exitFullscreen().catch(() => {});
       else void overlay.requestFullscreen?.().catch(() => {});

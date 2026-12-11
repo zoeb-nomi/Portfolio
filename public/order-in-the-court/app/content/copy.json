@@ -9,7 +9,8 @@
     "chances_left": "hearts left after a flag that cost one, written as a word with a capital (it starts the sentence)",
     "hints": "how many hints the player took (the laptop's saved state, hints), shown on the closing screen as a figure",
     "step": "the step of a replayed exchange now showing (digits, from the recorded session)",
-    "steps": "how many steps the replayed exchange has (digits, from the recorded session)"
+    "steps": "how many steps the replayed exchange has (digits, from the recorded session)",
+    "percent": "how much of what the part being loaded needs has arrived, as a figure with a percent sign (bytes received over the bytes the build listed for that part; the shell's loading line)"
   },
   "screens": {
     "start": {
@@ -37,8 +38,19 @@
         "note": "What the switch reads when sound is off."
       },
       "phone_note": {
-        "text": "Play on a laptop for the full game",
-        "shown_when": "only if the first phone test says the full game is too tight (UX spec section 12)"
+        "text": "Best on a laptop. It also plays on a phone, held sideways.",
+        "shown_when": "on a phone: under Play on the start screen, on the turn card and at the top of the plain reader",
+        "note": "Rewritten 11 Dec 2026 when phones were offered the game (the owner: better enjoyed on a laptop, and playable on a phone)."
+      },
+      "read": {
+        "text": "Read it instead",
+        "shown_when": "on a phone: the start screen's third button and the turn card's button; opens the plain reader",
+        "note": "Written 11 Dec 2026; the same words as the failure screen's button."
+      },
+      "turn_title": {
+        "text": "Turn your phone sideways",
+        "shown_when": "on a phone held upright, past the start screen; the game waits (clock stopped) until it is turned",
+        "note": "Written 11 Dec 2026."
       }
     },
     "opening": {
@@ -50,6 +62,14 @@
     "loading": {
       "courtroom": {
         "text": "Loading the courtroom"
+      },
+      "laptop": {
+        "text": "Starting the laptop",
+        "note": "The shell's line while the laptop's files are still arriving (inside the laptop's screen)."
+      },
+      "percent": {
+        "text": "{slot:percent}",
+        "note": "Beside the loading line once it has shown for about a second, and only when the build listed the part's files: the bytes received over the bytes listed, never going back, 100 only when the part is ready. Screen readers hear it in steps of a quarter."
       },
       "matter": {
         "text": "Opening the Marrick matter: {claim:matter_document_count} documents"

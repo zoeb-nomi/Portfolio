@@ -288,8 +288,11 @@ the game carries `data-lenis-prevent`.
 300 KB. Pointing at or focusing Play prefetches the entry. From the click to the doors 5.0 MB, 2.5 MB for each later piece, the scan
 reader 7.5 MB. The loading line states a state in words and never counts up.
 
-**Phones.** Below 600px the game is not offered: the page shows the story as plain text, prominently, with one line saying the game is for a
-laptop. (The brief said 640px; the site's breakpoints are 599 and 899 only, enforced by lint, so the cut is at 599.)
+**Phones.** (11 Dec 2026, the owner's call: better on a laptop, playable on a phone.) Phones are offered Play and the tour. Below 600px one
+honest line replaces the meta line: best on a laptop, it also plays on a phone held sideways, the story is below. The story and its ending
+stay on the page as the alternative, and inside the game "Read it instead" opens the plain reader. The game asks for the phone sideways in
+the courtroom; the laptop fills the phone either way. Every control is 44px on a coarse pointer. (The site's breakpoints are 599 and 899 only,
+enforced by lint.)
 
 **Sound and motion.** Nothing makes a sound before a click; mute is always on screen and on `M`; every voiced line has a caption; synthetic
 voices are named in the credits. The clock changes through a whole-number tick and never rolls. A wrong flag costs a heart and plays a
