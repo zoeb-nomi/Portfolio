@@ -1,9 +1,9 @@
 {
-  "entry": "oitc-laptop-BWwjl_j7.js",
+  "entry": "oitc-laptop-DJ2lXWlk.js",
   "exports": [
     "mountLaptop",
     "configureLaptop",
     "preloadLaptop"
   ],
-  "harness": "oitc-laptop-C86k8m60.js"
+  "harness": "oitc-laptop-Ch9-CdyM.js"
 }
