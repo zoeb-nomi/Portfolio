@@ -99,6 +99,7 @@ const p = T.poster;
   if (stage && host && poster && row && status && buttons.length) {
     let busy = false;
     let game: Game | null = null;
+    let ended = false; // set by the game's won or lost event
     let prefetched = false;
     const say = (key: string) => {
       status.textContent = stage.dataset[key] ?? '';
@@ -189,7 +190,13 @@ const p = T.poster;
       poster.hidden = false;
       row.hidden = false;
       say('closed');
-      (opener && document.contains(opener) ? opener : buttons[0])?.focus();
+      // After a finished game, closing it leads to the feedback form; otherwise focus goes back to the button that opened it.
+      const fbTitle = ended ? document.getElementById('feedback-title') : null;
+      if (fbTitle) {
+        fbTitle.setAttribute('tabindex', '-1');
+        fbTitle.scrollIntoView({ block: 'start' });
+        fbTitle.focus({ preventScroll: true });
+      } else (opener && document.contains(opener) ? opener : buttons[0])?.focus();
     };
     overlay.querySelector('[data-oitc-close]')?.addEventListener('click', askLeave);
     leave.querySelector('[data-oitc-leave-keep]')?.addEventListener('click', () => { leave.hidden = true; host.querySelector<HTMLElement>('[data-testid="game"]')?.focus(); });
@@ -225,7 +232,14 @@ const p = T.poster;
         await mod.mount(host, {
           baseUrl: stage.dataset.base,
           howIMadeThisUrl: stage.dataset.how,
-          onEvent: track,
+          onEvent: (e: { name?: unknown; [k: string]: unknown }) => {
+            track(e);
+            // The feedback form under the game (FeedbackForm.astro) records how the game went; closing the game then leads to it.
+            if (e.name === 'won' || e.name === 'lost') {
+              ended = true;
+              window.dispatchEvent(new CustomEvent('oitc:result', { detail: e.name }));
+            }
+          },
           onClose: close,
           tour: kind === 'tour',
           autoplay: kind === 'game', // the page's Play is the player's Play: no second start screen
