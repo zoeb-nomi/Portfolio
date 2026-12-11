@@ -9,6 +9,7 @@
 .oitc-ctas[hidden]{display:none}
 /* the tour is the quieter second choice: smaller, no fill */
 .oitc-ctas .btn.ghost{font-size:var(--t-label-lg);block-size:40px;padding-block:0;padding-inline:var(--s-4);opacity:.85}
+@media (pointer:coarse){.oitc-ctas .btn.ghost{block-size:44px}}
 .oitc-ctas-how{margin-top:clamp(20px,3vh,32px)}
 .oitc-meta{margin-top:var(--s-5)}
 .oitc-status{margin-top:var(--s-3);min-block-size:calc(var(--t-label-lg) * 1.5)}
@@ -40,6 +41,9 @@ html.oitc-locked,html.oitc-locked body{overflow:hidden;overscroll-behavior:none}
 .oitc-overlay[hidden]{display:none}
 .oitc-bar{position:absolute;top:0;left:0;z-index:2;display:flex;gap:var(--s-2);padding:var(--s-2)}
 .oitc-bar-btn{font:500 var(--t-label-lg)/1 var(--font-data);letter-spacing:var(--track-caps);text-transform:uppercase;padding:var(--s-2) var(--s-3);min-block-size:32px;color:var(--color-bezel-text-body);background:color-mix(in srgb,var(--color-bezel) 72%,transparent);border:var(--line-hair);border-color:var(--color-bezel-line-strong);cursor:pointer}
+/* a finger needs 44 px (phones and tablets) */
+@media (pointer:coarse){.oitc-bar-btn{min-block-size:44px;min-inline-size:44px}}
+.oitc-bar-btn[hidden]{display:none}
 .oitc-bar-btn:hover,.oitc-bar-btn:focus-visible{color:var(--color-bezel);background:var(--color-bezel-text);border-color:var(--color-bezel-text)}
 .oitc-leave{position:absolute;inset:0;z-index:3;display:grid;place-items:center;background:color-mix(in srgb,var(--color-bezel) 70%,transparent)}
 .oitc-leave[hidden]{display:none}
@@ -108,8 +112,8 @@ html.js .oitc-noscript{display:none}
 }
 
 @media (max-width:599px){
-  /* Phones are not offered the game: the owner cut it. They get the story, prominently, and one line saying why. */
-  .oitc-ctas,.oitc-meta,.oitc-stage-sec,.oitc-status{display:none}
+  /* Phones are offered the game too (11 Dec 2026): Play and the tour stay; one honest line replaces the meta line (best on a laptop, plays on a phone held sideways, the story is below). */
+  .oitc-meta{display:none}
   .oitc-phone{display:block;margin-top:var(--s-5);max-width:var(--measure);font-size:var(--t-prose);line-height:var(--lh-snug);color:var(--color-text)}
   .oitc-frames{grid-template-columns:minmax(0,1fr)}
 }

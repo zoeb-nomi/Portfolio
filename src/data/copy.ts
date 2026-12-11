@@ -5155,7 +5155,8 @@ export const orderInTheCourtPage = {
     closed: 'The game was closed.',
     failed: 'The game did not load. The story is below, and you can press Play to try again.',
   },
-  phone: 'This game is for a laptop. The whole story is below.',
+  /** Phones (under 600 px) see this line instead of `meta`: the game is offered, honestly (the owner, 11 Dec 2026: better on a laptop, playable on a phone). */
+  phone: 'Best on a laptop. It also plays on a phone, held sideways. The whole story is below if you would rather read it.',
   noscript: 'The game needs JavaScript. The whole story is below.',
   story: {
     kick: 'The story',
