@@ -1,0 +1,385 @@
+---
+// FeedbackForm: a section with a short feedback form that goes to Zoeb (design/components/FeedbackForm.md).
+// Variants: `source` 'game-end' (the game page, after the story) or 'builds' (the Builds page); the head changes with it.
+// Posts to /api/feedback (functions/api/feedback.ts, same origin, so the CSP's connect-src and form-action 'self' cover it).
+// With script: fetch + JSON, the form is replaced by a thank-you line, errors are announced in a role=status line and
+// what was typed stays. Without script: a plain POST; the function answers 303 back to this page at #<id>-sent or
+// #<id>-error, and CSS :target shows the matching line (the function uses the default id, "feedback").
+// The game's result: the form keeps it in data-result ("not played" until told otherwise) and listens on window for
+// `oitc:result` (a CustomEvent whose detail is 'won' or 'lost'). Motion: none beyond the kit's heading fade.
+// Copy: `feedbackForm` in src/data/copy.ts.
+import { feedbackForm as C } from '../data/copy';
+
+interface Props {
+  source: 'game-end' | 'builds';
+  /** The section's id, and the prefix of every field id. Default "feedback". */
+  id?: string;
+}
+
+const { source, id = 'feedback' } = Astro.props;
+const H = C.heads[source];
+const f = (k: string) => `${id}-${k}`;
+const msgs = JSON.stringify(C.messages);
+---
+
+<section class="sec gut fb" id={id}>
+  <div class="in">
+    <p class="kick">{H.kick}</p>
+    <h2 class="h2 split" id={f('title')}>{H.h2}</h2>
+    <p class="fb-dek">{H.dek}</p>
+
+    <p class="fb-target fb-sent" id={f('sent')}>{C.noScript.sent}</p>
+    <p class="fb-target fb-err" id={f('error')}>{C.noScript.error}</p>
+
+    <form class="fb-form" action="/api/feedback" method="post" aria-labelledby={f('title')} data-feedback data-result="not played" data-msgs={msgs}>
+      <input type="hidden" name="source" value={source} />
+      <input type="hidden" name="result" value="not played" data-fb-result />
+
+      <div class="fb-row">
+        <div class="fb-field">
+          <label class="fb-lab" for={f('name')}>{C.name.label}</label>
+          <input class="fb-in" id={f('name')} name="name" type="text" autocomplete="name" required maxlength="100" />
+        </div>
+        <div class="fb-field">
+          <label class="fb-lab" for={f('email')}>{C.email.label}</label>
+          <input class="fb-in" id={f('email')} name="email" type="email" autocomplete="email" required maxlength="200" aria-describedby={f('email-hint')} />
+          <p class="fb-hint" id={f('email-hint')}>{C.email.hint}</p>
+        </div>
+      </div>
+
+      <div class="fb-field">
+        <label class="fb-lab" for={f('linkedin')}>{C.linkedin.label} <span class="fb-opt">{C.linkedin.optional}</span></label>
+        <input
+          class="fb-in"
+          id={f('linkedin')}
+          name="linkedin"
+          type="url"
+          inputmode="url"
+          autocomplete="url"
+          maxlength="200"
+          pattern="https://(www\.)?linkedin\.com(/.*)?"
+          aria-describedby={f('linkedin-hint')}
+        />
+        <p class="fb-hint" id={f('linkedin-hint')}>{C.linkedin.hint}</p>
+      </div>
+
+      <fieldset class="fb-field fb-rate" aria-describedby={f('rating-hint')}>
+        <legend class="fb-lab">{C.rating.legend}</legend>
+        <div class="fb-scale">
+          {
+            C.rating.words.map((w, i) => (
+              <label class="fb-pick">
+                <input type="radio" name="rating" value={String(i + 1)} required />
+                <span class="fb-num">
+                  {i + 1}
+                  <span class="sr">, {w}</span>
+                </span>
+              </label>
+            ))
+          }
+        </div>
+        <p class="fb-hint" id={f('rating-hint')}>{C.rating.hint}</p>
+      </fieldset>
+
+      <div class="fb-field">
+        <label class="fb-lab" for={f('thoughts')}>{C.thoughts.label} <span class="fb-opt">{C.thoughts.optional}</span></label>
+        <textarea class="fb-in fb-ta" id={f('thoughts')} name="thoughts" rows="5" maxlength="2000" aria-describedby={f('thoughts-hint')} data-lenis-prevent></textarea>
+        <p class="fb-hint" id={f('thoughts-hint')}>{C.thoughts.hint}</p>
+      </div>
+
+      <label class="fb-check">
+        <input type="checkbox" name="contact_ok" value="yes" checked />
+        <span>{C.contact}</span>
+      </label>
+
+      <div class="fb-hp" aria-hidden="true">
+        <label>{C.honeypot} <input type="text" name="website" tabindex="-1" autocomplete="off" /></label>
+      </div>
+
+      <p class="fb-privacy">{C.privacy}</p>
+
+      <div class="ctas fb-send">
+        <button class="btn" type="submit"><span class="mi">{C.send}</span><span class="ar" aria-hidden="true">{C.arrow}</span></button>
+      </div>
+    </form>
+
+    <p class="fb-status" role="status" aria-live="polite" tabindex="-1" data-fb-status></p>
+  </div>
+</section>
+
+<style>
+  .fb-dek {
+    margin-top: var(--s-4);
+    max-width: 52ch;
+    font-size: var(--t-small);
+    line-height: var(--lh-body);
+    color: var(--color-text-body);
+  }
+  .fb-form {
+    display: grid;
+    gap: var(--s-6);
+    max-width: 760px;
+    margin-top: clamp(28px, 5vh, 48px);
+    padding-top: var(--s-6);
+    border-top: var(--line-heavy);
+  }
+  .fb-form[hidden] {
+    display: none;
+  }
+  .fb-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: var(--s-6);
+  }
+  @media (max-width: 599px) {
+    .fb-row {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+  .fb-field {
+    display: grid;
+    align-content: start;
+    gap: var(--s-2);
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+  .fb-lab {
+    padding: 0;
+    font: 500 var(--t-label-lg) / var(--lh-label) var(--font-data);
+    letter-spacing: var(--track-caps);
+    text-transform: uppercase;
+    color: var(--color-text);
+  }
+  .fb-rate legend {
+    margin-bottom: var(--s-2);
+  }
+  .fb-opt,
+  .fb-hint {
+    font: 400 var(--t-label-lg) / var(--lh-snug) var(--font-data);
+    letter-spacing: 0;
+    text-transform: none;
+    color: var(--color-text-muted);
+  }
+  .fb-opt {
+    margin-left: var(--s-2);
+  }
+  .fb-in {
+    width: 100%;
+    min-height: var(--hit-touch);
+    padding: var(--s-3) var(--s-4);
+    background: var(--color-surface-sunk);
+    border: var(--line-strong);
+    border-radius: 0;
+    color: var(--color-text);
+    font: 400 var(--t-body) / var(--lh-base) var(--font-text);
+    transition: border-color 0.25s ease;
+  }
+  .fb-in:hover {
+    border-color: var(--color-text-muted);
+  }
+  .fb-in:focus-visible {
+    border-color: var(--color-text);
+  }
+  .fb-in[aria-invalid='true'] {
+    border-color: var(--color-accent);
+  }
+  .fb-ta {
+    resize: vertical;
+    min-height: 140px;
+  }
+
+  /* rating: five native radios, drawn as one segmented row; the number carries the state, focus is the kit's ring */
+  .fb-scale {
+    display: inline-grid;
+    grid-template-columns: repeat(5, minmax(var(--hit-touch), 64px));
+    border: var(--line-strong);
+    width: max-content;
+    max-width: 100%;
+  }
+  .fb-pick {
+    position: relative;
+    display: block;
+    cursor: pointer;
+  }
+  .fb-pick + .fb-pick {
+    border-left: var(--line-strong);
+  }
+  .fb-pick input {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    opacity: 0;
+    cursor: pointer;
+  }
+  .fb-num {
+    display: grid;
+    place-items: center;
+    min-height: var(--hit-touch);
+    font: 500 var(--t-data) / 1 var(--font-data);
+    color: var(--color-text-body);
+    font-variant-numeric: tabular-nums;
+    transition: background-color 0.25s ease, color 0.25s ease;
+  }
+  .fb-pick:hover .fb-num {
+    background: var(--color-surface-raised);
+    color: var(--color-text);
+  }
+  .fb-pick input:checked + .fb-num {
+    background: var(--color-text);
+    color: var(--color-surface);
+  }
+  .fb-pick input:focus-visible + .fb-num {
+    outline: var(--line-focus);
+    outline-offset: 3px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .fb-check {
+    display: flex;
+    align-items: center;
+    gap: var(--s-3);
+    min-height: var(--hit-touch);
+    font-size: var(--t-small);
+    line-height: var(--lh-snug);
+    color: var(--color-text);
+    cursor: pointer;
+  }
+  .fb-check input {
+    flex: none;
+    width: 20px;
+    height: 20px;
+    margin: 0;
+    accent-color: var(--color-text);
+    cursor: pointer;
+  }
+  .fb-privacy {
+    font: 400 var(--t-label-lg) / var(--lh-snug) var(--font-data);
+    color: var(--color-text-muted);
+  }
+  .fb-send {
+    margin-top: var(--s-1);
+  }
+
+  /* the honeypot: off screen, out of the tab order and hidden from assistive tech */
+  .fb-hp {
+    position: absolute;
+    left: -10000px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+
+  .fb-status {
+    margin-top: var(--s-4);
+    max-width: 60ch;
+    font-size: var(--t-small);
+    line-height: var(--lh-body);
+    color: var(--color-text);
+  }
+  .fb-status:empty {
+    margin: 0;
+  }
+  .fb-status:focus {
+    outline: none;
+  }
+  .fb-status.fb-done,
+  .fb-target {
+    padding: var(--s-4) var(--s-5);
+    border-left: var(--line-pen);
+    background: var(--color-surface-sunk);
+    font-size: var(--t-prose);
+  }
+  .fb-status.fb-done {
+    margin-top: clamp(28px, 5vh, 48px);
+  }
+
+  /* no-script: the page comes back at #<id>-sent or #<id>-error and the matching line shows */
+  .fb-target {
+    display: none;
+    margin-top: clamp(28px, 5vh, 48px);
+    max-width: 60ch;
+    line-height: var(--lh-body);
+    color: var(--color-text);
+  }
+  .fb-target:target {
+    display: block;
+  }
+  .fb-sent:target ~ .fb-form {
+    display: none;
+  }
+</style>
+
+<script>
+  /* FeedbackForm: post with fetch, announce the outcome, keep what was typed on an error.
+     The game sets the result later with: window.dispatchEvent(new CustomEvent('oitc:result', { detail: 'won' })). */
+  document.querySelectorAll<HTMLFormElement>('form[data-feedback]').forEach((form) => {
+    const status = form.parentElement?.querySelector<HTMLElement>('[data-fb-status]');
+    const resultInput = form.querySelector<HTMLInputElement>('[data-fb-result]');
+    const msgs: Record<string, string> = JSON.parse(form.dataset.msgs || '{}');
+    let busy = false;
+
+    window.addEventListener('oitc:result', (e) => {
+      const d = (e as CustomEvent).detail;
+      if (d === 'won' || d === 'lost') {
+        form.dataset.result = d;
+        if (resultInput) resultInput.value = d;
+      }
+    });
+
+    const say = (text: string) => {
+      if (status) status.textContent = text;
+    };
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (busy) return;
+      busy = true;
+      form.setAttribute('aria-busy', 'true');
+      form.querySelectorAll('[aria-invalid]').forEach((el) => el.removeAttribute('aria-invalid'));
+      say(msgs.sending);
+
+      const fd = new FormData(form);
+      const body: Record<string, string> = {};
+      fd.forEach((v, k) => {
+        if (typeof v === 'string') body[k] = v;
+      });
+      body.contact_ok = fd.get('contact_ok') === 'yes' ? 'yes' : 'no';
+      body.result = form.dataset.result || 'not played';
+
+      try {
+        const res = await fetch(form.action, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify(body),
+          credentials: 'same-origin',
+        });
+        const out = await res.json().catch(() => ({}));
+        if (res.ok && out.ok) {
+          form.hidden = true;
+          status?.classList.add('fb-done');
+          say(msgs.sent);
+          status?.focus();
+          return;
+        }
+        const code = typeof out.error === 'string' ? out.error : '';
+        say(msgs[code] || msgs.error);
+        const field = code.startsWith('invalid_') ? form.elements.namedItem(code.slice(8)) : null;
+        const el = field instanceof RadioNodeList ? (field[0] as HTMLElement | undefined) : (field as HTMLElement | null);
+        if (el) {
+          el.setAttribute('aria-invalid', 'true');
+          el.focus();
+        }
+      } catch {
+        say(msgs.network);
+      } finally {
+        busy = false;
+        form.removeAttribute('aria-busy');
+      }
+    });
+  });
+</script>

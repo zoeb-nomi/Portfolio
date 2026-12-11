@@ -5707,3 +5707,57 @@ export const ogCards = {
     { id: '404', title: '404', sub: 'No source found for that claim.' },
   ],
 };
+
+// ---------------------------------------------------------------------------
+// Feedback form (src/components/FeedbackForm.astro): on /order-in-the-court/ (source "game-end") and
+// /builds/ (source "builds"). It posts to /api/feedback (functions/api/feedback.ts), which forwards it to Zoeb.
+// ---------------------------------------------------------------------------
+
+export const feedbackForm = {
+  /** One head per page the form sits on, keyed by the form's `source`. */
+  heads: {
+    'game-end': {
+      kick: 'Feedback',
+      h2: 'Played it? Tell me what you thought.',
+      dek: 'What worked, what lost you, what you would change. A line is plenty.',
+    },
+    builds: {
+      kick: 'Feedback',
+      h2: 'Tell me what you’d want to see built.',
+      dek: 'A problem you keep running into, a check you wish existed, or a note on what is here.',
+    },
+  },
+  formLabel: 'Feedback for Zoeb',
+  name: { label: 'Name' },
+  email: { label: 'Email', hint: 'Only so I can reply.' },
+  linkedin: { label: 'LinkedIn', optional: 'Optional', hint: 'Your profile link, starting https://' },
+  rating: {
+    legend: 'How would you rate it?',
+    hint: '1 is poor, 5 is great.',
+    /** Spoken with each number, so a screen reader hears what the number means. */
+    words: ['poor', 'fair', 'good', 'very good', 'great'],
+  },
+  thoughts: { label: 'Your thoughts', optional: 'Optional', hint: 'Up to 2,000 characters.' },
+  contact: 'It’s fine to reach out to me',
+  privacy: 'Goes only to Zoeb. Not shared; deleted on request.',
+  honeypot: 'Leave this empty',
+  send: 'Send',
+  arrow: '→',
+  messages: {
+    sending: 'Sending.',
+    sent: 'Thank you. It reached me.',
+    error: 'That did not send. Please try again in a minute.',
+    network: 'That did not send: the connection dropped. What you typed is still here.',
+    rate_limited: 'That is a lot of sends in a short time. Please wait ten minutes and try again.',
+    invalid_name: 'Please add your name (up to 100 characters).',
+    invalid_email: 'Please check your email address.',
+    invalid_rating: 'Please pick a rating from 1 to 5.',
+    invalid_linkedin: 'The LinkedIn link should be a full linkedin.com address, starting https://',
+    invalid_thoughts: 'Your thoughts are over 2,000 characters. Please trim them a little.',
+  },
+  /** Shown after a post sent without JavaScript, when the page comes back at #feedback-sent or #feedback-error. */
+  noScript: {
+    sent: 'Thank you. It reached me.',
+    error: 'That did not send. Please go back, check the form and try again in a minute.',
+  },
+};
