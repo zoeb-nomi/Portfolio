@@ -1,0 +1,140 @@
+---
+// /order-in-the-court/how-i-made-it/ : how the game was made (11 Dec 2026).
+// Order: the idea → six stills from the build → the system (a diagram drawn as code, and in words) → what is live, recorded
+// and authored → the pipeline built for the game → every open source project (generated) → tools and models → credits.
+// The libraries, models, marks and counts are read from src/data/game-libraries.json, which scripts/game/libraries.mjs
+// generates from the game's own package files, content and manifest; every library on this page is a real direct
+// dependency and every direct dependency is on it (the script fails otherwise). Prose: `orderInTheCourtHowPage` in
+// src/data/copy.ts. No code is shown. The page does not say who the game was first made for.
+import Base from '../../layouts/Base.astro';
+import '../../styles/case-study.css';
+import '../../styles/order-in-the-court.css';
+import CsSection from '../../components/CsSection.astro';
+import CsTable from '../../components/CsTable.astro';
+import CsFig from '../../components/CsFig.astro';
+import CsParts from '../../components/CsParts.astro';
+import CsContact from '../../components/CsContact.astro';
+import SystemDiagram from '../../components/SystemDiagram.astro';
+import { meta, orderInTheCourtHowPage as H, orderInTheCourtCredits as C, orderInTheCourtPage as G } from '../../data/copy';
+import data from '../../data/game-libraries.json';
+
+const { libraries, models, facts, panels } = data;
+const arrow = G.arrow;
+const rowsFor = (group: string) => {
+  const rows = libraries.filter((l) => l.group === group && !l.name.startsWith('@types/'));
+  const types = libraries.filter((l) => l.group === group && l.name.startsWith('@types/'));
+  const out = rows.map((l) => ({ cells: [l.name, l.version, l.licence, l.role] }));
+  if (types.length) out.push({ cells: [`${H.open.typesName} (${types.length})`, '', types[0].licence, types[0].role] });
+  return out;
+};
+const count = (g: string) => libraries.filter((l) => l.group === g).length;
+const total = libraries.length;
+const recorded = facts.recordedOn.map((d: string) =>
+  new Date(d + 'T00:00:00+05:30').toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Asia/Kolkata' }),
+);
+const img = (id: string) => `/img/order-in-the-court/${id}`;
+const sizes = '(max-width: 599px) 100vw, (max-width: 1099px) 46vw, 600px';
+const tall = new Set(['map', 'first-red']); // laptop screenshots are 1440 x 900, courtroom ones 1440 x 810
+---
+
+<Base title={meta.orderInTheCourtHow.title} description={meta.orderInTheCourtHow.description} path="/order-in-the-court/how-i-made-it/" ogImage="/og/order-in-the-court-how.png">
+  <section class="page-head cs-head gut">
+    <div class="in">
+      <p class="kick">{H.kick}</p>
+      <h1 class="display split">{H.h1}</h1>
+      <p class="cs-find">{H.find}</p>
+      <div class="ctas oitc-ctas-how">
+        <a class="btn" href={H.ctaPlay.href}><span class="mi">{H.ctaPlay.label}</span><span class="ar" aria-hidden="true">{arrow}</span></a>
+      </div>
+    </div>
+  </section>
+
+  <CsSection id="idea" kick={H.idea.kick} h2={H.idea.h2}>
+    <Fragment slot="dek">{H.idea.dek}</Fragment>
+    {H.idea.paras.map((t) => <p class="cs-body">{t}</p>)}
+  </CsSection>
+
+  <CsSection id="frames" kick={H.frames.kick} h2={H.frames.h2} wide>
+    <Fragment slot="dek">{H.frames.dek}</Fragment>
+    <ol class="oitc-frames">
+      {H.frames.items.map((f, i) => (
+        <li>
+          <figure class="oitc-frame">
+            <picture>
+              <source type="image/webp" srcset={`${img(f.id)}-640.webp 640w, ${img(f.id)}-1240.webp 1240w`} sizes={sizes} />
+              <img src={`${img(f.id)}-1240.jpg`} width="1240" height={tall.has(f.id) ? 775 : 698} alt={f.alt} loading="lazy" decoding="async" />
+            </picture>
+            <figcaption><b><span class="fno">{String(i + 1).padStart(2, '0')}</span>{f.title}</b>{f.t}</figcaption>
+          </figure>
+        </li>
+      ))}
+    </ol>
+  </CsSection>
+
+  <CsSection id="system" kick={H.system.kick} h2={H.system.h2} wide>
+    <Fragment slot="dek">{H.system.dek}</Fragment>
+    <CsFig no={H.system.fig.no} title={H.system.fig.title} foot={H.system.fig.foot}>
+      <SystemDiagram />
+    </CsFig>
+    <div class="oitc-words">
+      {H.system.words.map((w) => <div><h3>{w.h}</h3><p>{w.t}</p></div>)}
+    </div>
+  </CsSection>
+
+  <CsSection id="marks" kick={H.marks.kick} h2={H.marks.h2} wide>
+    <Fragment slot="dek">{H.marks.dek}</Fragment>
+    <ul class="oitc-defs">
+      {H.marks.defs.map((d) => <li><CsParts parts={[{ b: d.b }, { text: d.t }]} /></li>)}
+    </ul>
+    <div class="tbl-wrap oitc-marks">
+      <table class="tbl">
+        <caption>{H.marks.table.caption}</caption>
+        <thead><tr>{H.marks.table.columns.map((c, i) => <th class={i > 0 ? 'n' : undefined}>{c}</th>)}</tr></thead>
+        <tbody>
+          {panels.map((p) => <tr><td>{p.title}</td><td class="n">{p.live}</td><td class="n">{p.recorded}</td><td class="n">{p.authored}</td></tr>)}
+        </tbody>
+        <tfoot><tr><td>{H.marks.table.total}</td><td class="n">{facts.marks.live}</td><td class="n">{facts.marks.recorded}</td><td class="n">{facts.marks.authored}</td></tr></tfoot>
+      </table>
+    </div>
+    <p class="cs-note">{H.marks.connectors}</p>
+  </CsSection>
+
+  <CsSection id="pipeline" kick={H.pipeline.kick} h2={H.pipeline.h2} wide>
+    <Fragment slot="dek">{H.pipeline.dek}</Fragment>
+    {H.pipeline.paras.map((t) => <p class="cs-body">{t}</p>)}
+    <p class="cs-body">{H.pipeline.facts(facts)}</p>
+    <CsTable caption={H.pipeline.stages.caption} columns={H.pipeline.stages.columns} textCols={3} rows={H.pipeline.stages.rows.map((r) => ({ cells: r }))} />
+  </CsSection>
+
+  <CsSection id="open-source" kick={H.open.kick} h2={H.open.h2} wide>
+    <Fragment slot="dek">{H.open.dek(total)}</Fragment>
+    {(['browser', 'pipeline', 'tools'] as const).map((g) => (
+      <div class="oitc-lib">
+        <CsTable caption={H.open.caption(H.open.groups[g].cap, count(g))} columns={H.open.columns} textCols={4} rows={rowsFor(g)} />
+        <p class="cs-note oitc-lib-note">{H.open.groups[g].note}</p>
+      </div>
+    ))}
+    <p class="cs-body">{H.open.notFree}</p>
+    <p class="cs-body">{H.open.rule}</p>
+    <p class="cs-body">{H.open.notesLead} <a class="tl" href={H.open.notesLink.href}>{H.open.notesLink.label}</a></p>
+  </CsSection>
+
+  <CsSection id="tools" kick={H.tools.kick} h2={H.tools.h2} wide>
+    <Fragment slot="dek">{H.tools.dek}</Fragment>
+    <CsTable caption={H.tools.tools.caption} columns={H.tools.tools.columns} textCols={2} rows={H.tools.tools.rows.map((r) => ({ cells: r }))} />
+    <div class="oitc-mono">
+      <CsTable caption={H.tools.models.caption} columns={H.tools.models.columns} textCols={3} rows={models.map((m) => ({ cells: [m.job, m.id, m.where + (m.licence ? ` · ${m.licence}` : '')] }))} />
+    </div>
+    <p class="cs-note">{H.tools.recordedLead} {recorded.join(', ')}.</p>
+  </CsSection>
+
+  <CsSection id="credits" kick={H.credits.kick} h2={H.credits.h2} wide>
+    <Fragment slot="dek">{H.credits.dek}</Fragment>
+    <CsTable caption={H.credits.voices.caption} columns={H.credits.voices.columns} textCols={2} rows={C.voices.map((v) => ({ cells: [v.role, v.voice] }))} />
+    <p class="cs-body">{H.credits.sound}</p>
+    <p class="cs-body">{H.credits.names}</p>
+    <div class="ctas oitc-ctas-how"><a class="btn" href={H.back.href}><span class="mi">{H.back.label}</span></a></div>
+  </CsSection>
+
+  <CsContact />
+</Base>

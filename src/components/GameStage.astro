@@ -1,0 +1,170 @@
+---
+// The stage of /order-in-the-court/: a full-width band in the page flow that shows a poster until a click, then mounts
+// the game in it. Nothing heavy loads before the click. Pointing at or focusing a Play button only prefetches the entry.
+// Which buttons start it: any element with data-oitc-play ("game") or data-oitc-play="tour". The row that holds them is
+// data-oitc-buttons; it is hidden while the game runs. The status line is data-oitc-status.
+// The game is a separate bundle in public/order-in-the-court/app/ (Vite manifest.json lists its hashed files). The page
+// reads the manifest at build time, so no file name is typed here. Contract: mount(element, options) returns a promise and
+// unmount() stops it; options are baseUrl, howIMadeThisUrl, onEvent (whole-number events only), onClose, tour (true
+// when "Take the guided tour" started it) and parts (where the built court and laptop modules are, relative to baseUrl).
+// Copy: `orderInTheCourtPage` in src/data/copy.ts. Component notes: design/components/GameStage.md.
+import { readFileSync } from 'node:fs';
+import path from 'node:path';
+import '../styles/order-in-the-court.css';
+import { orderInTheCourtPage as T } from '../data/copy';
+
+const APP = '/order-in-the-court/app/';
+type ManifestEntry = { file: string; src?: string; isEntry?: boolean; css?: string[] };
+const manifest: Record<string, ManifestEntry> = JSON.parse(
+  readFileSync(path.join(process.cwd(), 'public', APP, 'manifest.json'), 'utf8'),
+);
+// The shell is built with two entries: src/entry.tsx (exports mount and unmount) and index.html (its standalone page, which mounts itself). The page needs the first.
+const entry = manifest['src/entry.tsx'] ?? Object.values(manifest).find((m) => m.isEntry && !String(m.src ?? '').endsWith('index.html'));
+if (!entry) throw new Error('order-in-the-court: the game bundle manifest has no entry');
+const entryUrl = APP + entry.file;
+// With one stylesheet for the whole bundle Vite lists it as an entry of its own (style.css), not under the entry's css.
+const cssUrls = [...new Set([...(entry.css ?? []), ...Object.values(manifest).map((m) => m.file).filter((f) => f.endsWith('.css'))])].map((f) => APP + f).join(' ');
+// The real court and laptop: module paths relative to APP (the shell loads them itself; see game/src/options.ts, `parts`).
+const PARTS = { court: 'court/court.js', laptop: 'laptop/laptop.js' };
+const p = T.poster;
+---
+
+<section class="sec gut oitc-stage-sec">
+  <div class="in">
+    <div
+      class="oitc-stage"
+      role="region"
+      aria-label={T.stageLabel}
+      tabindex="-1"
+      data-oitc-stage
+      data-entry={entryUrl}
+      data-css={cssUrls}
+      data-parts={JSON.stringify(PARTS)}
+      data-base={APP}
+      data-how={T.links[0].href}
+      data-loading={T.status.loading}
+      data-slow={T.status.slow}
+      data-mounted={T.status.mounted}
+      data-closed={T.status.closed}
+      data-failed={T.status.failed}
+    >
+      <picture class="oitc-poster" data-oitc-poster>
+        <source type="image/webp" srcset={`${p.src}-800x450.webp 800w, ${p.src}-1600x900.webp 1600w`} sizes="100vw" />
+        <img src={`${p.src}-1600x900.webp`} width={p.width} height={p.height} alt={p.alt} decoding="async" />
+      </picture>
+      <div class="oitc-host" data-oitc-host></div>
+    </div>
+  </div>
+</section>
+
+<script>
+  // The one script of the page. Without it the buttons are not shown and the poster is left out (see the stylesheet).
+  type Game = { mount: (el: HTMLElement, o?: Record<string, unknown>) => Promise<void> | void; unmount: () => void };
+  const stage = document.querySelector<HTMLElement>('[data-oitc-stage]');
+  const host = document.querySelector<HTMLElement>('[data-oitc-host]');
+  const poster = document.querySelector<HTMLElement>('[data-oitc-poster]');
+  const row = document.querySelector<HTMLElement>('[data-oitc-buttons]');
+  const status = document.querySelector<HTMLElement>('[data-oitc-status]');
+  const buttons = [...document.querySelectorAll<HTMLButtonElement>('[data-oitc-play]')];
+  const answer = document.querySelector<HTMLDetailsElement>('[data-oitc-answer]');
+
+  // Phones get the story, open, and no game.
+  if (answer && matchMedia('(max-width: 599px)').matches) answer.open = true;
+
+  if (stage && host && poster && row && status && buttons.length) {
+    let busy = false;
+    let game: Game | null = null;
+    let prefetched = false;
+    const say = (key: string) => {
+      status.textContent = stage.dataset[key] ?? '';
+    };
+    const cssFiles = (stage.dataset.css ?? '').split(' ').filter(Boolean);
+    const entry = stage.dataset.entry ?? '';
+
+    // Pointing at or focusing Play fetches the entry and its stylesheet, nothing else, so the wait after the click is short.
+    const prefetch = () => {
+      if (prefetched) return;
+      prefetched = true;
+      const m = document.createElement('link');
+      m.rel = 'modulepreload';
+      m.href = entry;
+      document.head.append(m);
+      for (const href of cssFiles) {
+        const l = document.createElement('link');
+        l.rel = 'prefetch';
+        l.as = 'style';
+        l.href = href;
+        document.head.append(l);
+      }
+    };
+    for (const b of buttons) {
+      b.addEventListener('pointerenter', prefetch, { once: true });
+      b.addEventListener('focus', prefetch, { once: true });
+    }
+
+    const link = (href: string) =>
+      new Promise<void>((resolve, reject) => {
+        if (document.querySelector(`link[rel="stylesheet"][href="${href}"]`)) return resolve();
+        const el = document.createElement('link');
+        el.rel = 'stylesheet';
+        el.href = href;
+        el.onload = () => resolve();
+        el.onerror = () => reject(new Error(`stylesheet ${href}`));
+        document.head.append(el);
+      });
+
+    // Only whole numbers leave the page (started, won, lost, seconds, hearts). A typed name never does.
+    const track = (e: { name?: unknown; [k: string]: unknown }) => {
+      const umami = (window as unknown as { umami?: { track: (n: string, d?: Record<string, number>) => void } }).umami;
+      if (!umami || typeof e.name !== 'string') return;
+      const data: Record<string, number> = {};
+      for (const [k, v] of Object.entries(e)) if (k !== 'name' && typeof v === 'number' && Number.isInteger(v)) data[k] = v;
+      umami.track(`game-${e.name}`, data);
+    };
+
+    const close = () => {
+      game?.unmount();
+      game = null;
+      host.replaceChildren();
+      poster.hidden = false;
+      row.hidden = false;
+      say('closed');
+      buttons[0]?.focus();
+    };
+
+    const start = async (kind: string) => {
+      if (busy || game) return;
+      busy = true;
+      say('loading');
+      const slow = window.setTimeout(() => say('slow'), 8000);
+      try {
+        const [mod] = await Promise.all([import(/* @vite-ignore */ entry) as Promise<Game>, ...cssFiles.map(link)]);
+        game = mod;
+        poster.hidden = true;
+        await mod.mount(host, {
+          baseUrl: stage.dataset.base,
+          howIMadeThisUrl: stage.dataset.how,
+          onEvent: track,
+          onClose: close,
+          tour: kind === 'tour',
+          parts: JSON.parse(stage.dataset.parts ?? 'null') ?? undefined,
+        });
+        say('mounted');
+        // Focus moves into the stage first; only then are the buttons taken away, so focus is never left on a control that is gone.
+        stage.focus();
+        row.hidden = true;
+      } catch (err) {
+        console.error(err);
+        game?.unmount();
+        game = null;
+        host.replaceChildren();
+        poster.hidden = false;
+        say('failed');
+      } finally {
+        window.clearTimeout(slow);
+        busy = false;
+      }
+    };
+    for (const b of buttons) b.addEventListener('click', () => start(b.dataset.oitcPlay ?? 'game'));
+  }
+</script>

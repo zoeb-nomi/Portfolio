@@ -1,0 +1,62 @@
+{
+  "version": 1,
+  "note": "Every spoken or captioned line. Wording is verbatim from UX_SPEC_2026-12-10.md and STORY_V2 scenes 3 and 8. Caption-only lines carry the bracketed caption UX spec Five rules, rule 4 requires. timed_at is the clock reading (remaining) at which the line plays. No audio paths yet.",
+  "voices_by_speaker": {
+    "judge": ["judge"],
+    "opposing": ["opposing"],
+    "clerk": ["clerk"],
+    "player": ["harvey", "saul", "you_m", "you_f"]
+  },
+  "lines": [
+    { "id": "open.01", "scene": "opening", "order": 1, "speaker": null, "text": "You are entering a courtroom drama.", "caption_only": true, "kind": "title_card", "voices": [] },
+    { "id": "open.02", "scene": "opening", "order": 2, "speaker": null, "text": "[low note]", "caption_only": true, "kind": "sound", "voices": [] },
+    { "id": "open.03", "scene": "opening", "order": 3, "speaker": null, "text": "[the doors open]", "caption_only": true, "kind": "sound", "voices": [] },
+
+    { "id": "select.music.harvey", "scene": "select", "order": 1, "speaker": null, "text": "[slick blues-funk music]", "caption_only": true, "kind": "music", "voices": [] },
+    { "id": "select.music.saul", "scene": "select", "order": 2, "speaker": null, "text": "[twangy desert guitar music]", "caption_only": true, "kind": "music", "voices": [] },
+    { "id": "select.music.you", "scene": "select", "order": 3, "speaker": null, "text": "[confident modern beat]", "caption_only": true, "kind": "music", "voices": [] },
+
+    { "id": "court.music.start", "scene": "court", "order": 1, "speaker": null, "text": "[tense music]", "caption_only": true, "kind": "music", "voices": [] },
+    { "id": "court.01", "scene": "court", "order": 2, "speaker": "opposing", "text": "Your Honour, this is simple. Amendment Two, signed in February, caps my client's liability at twelve months' fees. The claim is seven times that.", "voices": ["opposing"] },
+    { "id": "court.02", "scene": "court", "order": 3, "speaker": "player", "text": "There is no Amendment Two.", "voices": ["harvey", "saul", "you_m", "you_f"] },
+    { "id": "court.03", "scene": "court", "order": 4, "speaker": "opposing", "text": "It is Exhibit 7. It is in your own bundle.", "voices": ["opposing"] },
+    { "id": "court.04.a", "scene": "court", "order": 5, "speaker": "player", "text": "I asked our system this morning. It has read every contract this company has ever signed. One amendment on file, and it moves a payment date. You are wrong, and so is your exhibit.", "choice": { "group": "retort_1", "option": "A" }, "voices": ["harvey", "saul", "you_m", "you_f"] },
+    { "id": "court.04.b", "scene": "court", "order": 5, "speaker": "player", "text": "Our system has read every contract this company ever signed, counsel. It found one amendment, about a payment date. Whatever you are holding, it is not ours.", "choice": { "group": "retort_1", "option": "B" }, "voices": ["harvey", "saul", "you_m", "you_f"] },
+    { "id": "court.05", "scene": "court", "order": 6, "speaker": "judge", "text": "Counsel. You do not tell this court what is on its own record. You are out of line.", "cue": "dark_begins_when_the_line_reaches: Counsel. You do not tell this court what is on its own record", "voices": ["judge"] },
+    { "id": "court.06.a", "scene": "court", "order": 7, "speaker": "player", "text": "Your Honour, with respect, the system does not miss things.", "choice": { "group": "retort_2", "option": "A" }, "voices": ["harvey", "saul", "you_m", "you_f"] },
+    { "id": "court.06.b", "scene": "court", "order": 7, "speaker": "player", "text": "Your Honour, I would stake this case on that system.", "choice": { "group": "retort_2", "option": "B" }, "voices": ["harvey", "saul", "you_m", "you_f"] },
+    { "id": "court.07", "scene": "court", "order": 8, "speaker": "judge", "text": "This court is in recess. Five minutes. Sit down, calm down, and find out what your machine did.", "cue": "clock_appears_at_5:00_on_the_gavel", "voices": ["judge"] },
+    { "id": "court.cap.gavel", "scene": "court", "order": 9, "speaker": null, "text": "[gavel]", "caption_only": true, "kind": "sound", "voices": [] },
+    { "id": "court.08", "scene": "court", "order": 10, "speaker": "clerk", "text": "All rise.", "voices": ["clerk"] },
+    { "id": "court.cap.stand", "scene": "court", "order": 11, "speaker": null, "text": "[people standing]", "caption_only": true, "kind": "sound", "voices": [] },
+    { "id": "court.cap.door", "scene": "court", "order": 12, "speaker": null, "text": "[door closing]", "caption_only": true, "kind": "sound", "voices": [] },
+    { "id": "court.cap.murmur", "scene": "court", "order": 13, "speaker": null, "text": "[gallery murmuring]", "caption_only": true, "kind": "sound", "voices": [] },
+
+    { "id": "recess.cap.heartbeat", "scene": "recess", "order": 1, "speaker": null, "text": "[heartbeat quickens]", "caption_only": true, "kind": "sound", "voices": [], "note": "Shown each time the heartbeat steps up, at each minute." },
+    { "id": "recess.take_your_time", "scene": "recess", "order": 2, "speaker": "opposing", "text": "Take your time.", "timed_at": "2:30", "timed_basis": "clock remaining; around this time", "voices": ["opposing"] },
+    { "id": "recess.one_minute", "scene": "recess", "order": 3, "speaker": "clerk", "text": "One minute, counsel.", "timed_at": "1:00", "timed_basis": "clock remaining", "voices": ["clerk"] },
+    { "id": "recess.cap.ching", "scene": "recess", "order": 4, "speaker": null, "text": "[ching]", "caption_only": true, "kind": "sound", "voices": [], "note": "A wrong flag." },
+    { "id": "recess.cap.heart_breaks", "scene": "recess", "order": 5, "speaker": null, "text": "[a heart breaks]", "caption_only": true, "kind": "sound", "voices": [], "note": "A heart is lost." },
+
+    { "id": "return.01", "scene": "return", "order": 1, "speaker": "clerk", "text": "All rise.", "voices": ["clerk"] },
+    { "id": "return.cap.stand", "scene": "return", "order": 2, "speaker": null, "text": "[people standing]", "caption_only": true, "kind": "sound", "voices": [] },
+    { "id": "return.02", "scene": "return", "order": 3, "speaker": "judge", "text": "Counsel. Your five minutes.", "voices": ["judge"] },
+    { "id": "return.03", "scene": "return", "order": 4, "speaker": "player", "text": "Your Honour, I owe the court an apology. Amendment Two is real. Our system filed it and never read a word of it. I have now read it myself.", "voices": ["harvey", "saul", "you_m", "you_f"] },
+    { "id": "return.04", "scene": "return", "order": 5, "speaker": "opposing", "text": "Then we agree. The cap applies.", "voices": ["opposing"] },
+    { "id": "return.05.plain", "scene": "return", "order": 6, "speaker": "player", "text": "Paragraph two caps liability. Counsel stopped reading there. Paragraph three says the cap does not apply to a breach of data protection. This is a data breach.", "choice": { "group": "delivery", "option": "plain" }, "voices": ["harvey", "saul", "you_m", "you_f"] },
+    { "id": "return.05.flourish", "scene": "return", "order": 6, "speaker": "player", "text": "Counsel read the court paragraph two and sat down. I kept reading. Paragraph three: the cap does not apply to a breach of data protection. And this, Your Honour, is a data breach.", "choice": { "group": "delivery", "option": "flourish" }, "voices": ["harvey", "saul", "you_m", "you_f"] },
+    { "id": "return.06", "scene": "return", "order": 7, "speaker": "judge", "text": "Counsel for Marrick. Is that what paragraph three says?", "voices": ["judge"] },
+    { "id": "return.07", "scene": "return", "order": 8, "speaker": "opposing", "text": "...It is, Your Honour.", "voices": ["opposing"] },
+    { "id": "return.08", "scene": "return", "order": 9, "speaker": "judge", "text": "The motion is denied.", "voices": ["judge"] },
+    { "id": "return.cap.gavel", "scene": "return", "order": 10, "speaker": null, "text": "[gavel]", "caption_only": true, "kind": "sound", "voices": [] },
+    { "id": "return.cap.gallery", "scene": "return", "order": 11, "speaker": null, "text": "[gallery reacts]", "caption_only": true, "kind": "sound", "voices": [] },
+    { "id": "return.cap.sting", "scene": "return", "order": 12, "speaker": null, "text": "[win sting]", "caption_only": true, "kind": "sound", "voices": [] },
+
+    { "id": "losing.01", "scene": "losing", "order": 1, "speaker": "clerk", "text": "All rise.", "voices": ["clerk"] },
+    { "id": "losing.cap.stand", "scene": "losing", "order": 2, "speaker": null, "text": "[people standing]", "caption_only": true, "kind": "sound", "voices": [] },
+    { "id": "losing.02", "scene": "losing", "order": 3, "speaker": "judge", "text": "Counsel?", "voices": ["judge"] },
+    { "id": "losing.cap.silence", "scene": "losing", "order": 4, "speaker": null, "text": "[silence]", "caption_only": true, "kind": "sound", "voices": [] },
+    { "id": "losing.03", "scene": "losing", "order": 5, "speaker": "judge", "text": "The motion is granted.", "voices": ["judge"] },
+    { "id": "losing.cap.gavel", "scene": "losing", "order": 6, "speaker": null, "text": "[gavel]", "caption_only": true, "kind": "sound", "voices": [] }
+  ]
+}

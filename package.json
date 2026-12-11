@@ -30,7 +30,11 @@
     "lhci": "lhci autorun --config=lighthouserc.json && lhci autorun --config=lighthouserc.mobile.json",
     "og": "node scripts/generate-og.mjs",
     "budget": "node scripts/copy-budget.mjs",
-    "floor": "node scripts/text-floor.mjs"
+    "floor": "node scripts/text-floor.mjs",
+    "game:install": "npm --prefix scripts/game install --no-audit --no-fund",
+    "game:data": "node scripts/game/libraries.mjs",
+    "game:notices": "node scripts/game/notices.mjs",
+    "game:check": "node scripts/game/libraries.mjs --check && node scripts/game/notices.mjs --check"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.2.1",

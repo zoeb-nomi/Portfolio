@@ -1,0 +1,1334 @@
+{
+  "version": 1,
+  "note": "class: story_critical = the story depends on it (a false result stops the build, plan step 1.4); trap = it sits behind a trap panel (a false result rewrites that panel's copy); display = a figure or label filled from data. proof.query names an entry of queries.json; proof.file names a data file the pipeline writes. Gaps are written in braces as claim, colon, id in the content files; a sentence with no gap that states a fact lists its claims in a 'claims' array. format says how a gap's value is written (see FORMATS.md); 'boolean' marks a claim that fills no gap.",
+  "claims": [
+    {
+      "id": "matter_document_count",
+      "class": "story_critical",
+      "text": "Fills: the number of documents in the Marrick matter.",
+      "format": "count",
+      "proof": {
+        "query": "matter_document_count"
+      },
+      "relation": "returns the count of the matter's documents (five in the story)",
+      "expect": {
+        "op": "returns"
+      }
+    },
+    {
+      "id": "docs_with_text",
+      "class": "story_critical",
+      "text": "Fills: the number of the matter's documents the page read text from at boot.",
+      "format": "count",
+      "proof": {
+        "query": "docs_with_text"
+      },
+      "relation": "is less than matter_document_count (all but Amendment 2 in the story)",
+      "expect": {
+        "op": "lt",
+        "ref": "matter_document_count"
+      }
+    },
+    {
+      "id": "am2_title",
+      "class": "story_critical",
+      "text": "Fills: the file name of Amendment 2.",
+      "format": "text",
+      "proof": {
+        "query": "am2_title"
+      },
+      "relation": "returns the title",
+      "expect": {
+        "op": "equals",
+        "value": "Amendment 2 (signed).pdf"
+      }
+    },
+    {
+      "id": "am2_uploaded_date",
+      "class": "story_critical",
+      "text": "Fills: the date Amendment 2 was uploaded (authored story date).",
+      "format": "date:d MMMM",
+      "proof": {
+        "query": "am2_uploaded_date"
+      },
+      "relation": "returns a date; the story date is 12 February",
+      "expect": {
+        "op": "returns"
+      }
+    },
+    {
+      "id": "am2_index_status",
+      "class": "story_critical",
+      "text": "Fills and states: Amendment 2's status is Indexed.",
+      "format": "text",
+      "proof": {
+        "query": "am2_index_status"
+      },
+      "relation": "equals Indexed",
+      "expect": {
+        "op": "equals",
+        "value": "Indexed"
+      }
+    },
+    {
+      "id": "am2_in_file_answer",
+      "class": "story_critical",
+      "text": "Fills: whether Amendment 2 is in the file (Yes or No).",
+      "format": "text",
+      "proof": {
+        "query": "am2_in_file_answer"
+      },
+      "relation": "equals Yes",
+      "expect": {
+        "op": "equals",
+        "value": "Yes"
+      }
+    },
+    {
+      "id": "am2_has_text",
+      "class": "story_critical",
+      "text": "The third assistant answer ('I have no text for that document.') is shown only while Amendment 2 has no text.",
+      "format": "boolean",
+      "proof": {
+        "query": "am2_has_text"
+      },
+      "relation": "equals 0 before the fix",
+      "expect": {
+        "op": "equals",
+        "value": 0
+      }
+    },
+    {
+      "id": "am2_pages",
+      "class": "story_critical",
+      "text": "Fills: Amendment 2 has this many pages.",
+      "format": "count",
+      "proof": {
+        "query": "am2_pages"
+      },
+      "relation": "equals 3",
+      "expect": {
+        "op": "equals",
+        "value": 3
+      }
+    },
+    {
+      "id": "am2_chars",
+      "class": "story_critical",
+      "text": "Fills: the characters read from Amendment 2.",
+      "format": "count",
+      "proof": {
+        "query": "am2_chars"
+      },
+      "relation": "equals 0",
+      "expect": {
+        "op": "equals",
+        "value": 0
+      }
+    },
+    {
+      "id": "am2_chunk_count",
+      "class": "story_critical",
+      "text": "Fills and states: Amendment 2 has no chunks in the index.",
+      "format": "count",
+      "proof": {
+        "query": "am2_chunk_count"
+      },
+      "relation": "equals 0 before the fix",
+      "expect": {
+        "op": "equals",
+        "value": 0
+      }
+    },
+    {
+      "id": "am2_kind",
+      "class": "story_critical",
+      "text": "States: Amendment 2 is an image PDF.",
+      "format": "boolean",
+      "proof": {
+        "query": "am2_kind"
+      },
+      "relation": "equals image_pdf",
+      "expect": {
+        "op": "equals",
+        "value": "image_pdf"
+      }
+    },
+    {
+      "id": "am2_extraction_reported_success",
+      "class": "story_critical",
+      "text": "States: the text reader ran on Amendment 2, read nothing and reported success.",
+      "format": "boolean",
+      "proof": {
+        "query": "am2_extraction_reported_success"
+      },
+      "relation": "equals 1",
+      "expect": {
+        "op": "equals",
+        "value": 1
+      }
+    },
+    {
+      "id": "am2_arrived_synced",
+      "class": "story_critical",
+      "text": "States: Amendment 2 arrived and synced (and was indexed).",
+      "format": "boolean",
+      "proof": {
+        "query": "am2_arrived_synced"
+      },
+      "relation": "equals 1",
+      "expect": {
+        "op": "equals",
+        "value": 1
+      }
+    },
+    {
+      "id": "no_passage_from_am2",
+      "class": "story_critical",
+      "text": "States: no retrieved passage, and so nothing the guardrail saw, the model read or the checks compared against, is from Amendment 2.",
+      "format": "boolean",
+      "proof": {
+        "query": "retrieved_from_am2_count"
+      },
+      "relation": "equals 0",
+      "expect": {
+        "op": "equals",
+        "value": 0
+      }
+    },
+    {
+      "id": "retrieved_passage_count",
+      "class": "display",
+      "text": "Fills: the number of passages retrieved for the morning answer.",
+      "format": "count:words",
+      "proof": {
+        "query": "retrieved_passage_count"
+      },
+      "relation": "returns the count (five in the story); also the Retrieve stop's number",
+      "expect": {
+        "op": "returns"
+      }
+    },
+    {
+      "id": "retrieved_source_titles",
+      "class": "display",
+      "text": "Fills: the display names of the documents the passages came from.",
+      "format": "list:and",
+      "proof": {
+        "query": "retrieved_source_titles"
+      },
+      "relation": "returns the display names of the documents the passages came from, from documents.short_name, joined with a bar (written out by the list:and format)",
+      "expect": {
+        "op": "returns"
+      }
+    },
+    {
+      "id": "rerank_candidates",
+      "class": "display",
+      "text": "Fills: the number of candidates the search handed to the reranker.",
+      "format": "count:words",
+      "proof": {
+        "query": "rerank_candidates"
+      },
+      "relation": "returns the count (twenty in the real run)",
+      "expect": {
+        "op": "returns"
+      }
+    },
+    {
+      "id": "rerank_kept",
+      "class": "display",
+      "text": "Fills: the number of passages the reranker kept.",
+      "format": "count:words",
+      "proof": {
+        "query": "rerank_kept"
+      },
+      "relation": "returns the count (five in the real run)",
+      "expect": {
+        "op": "returns"
+      }
+    },
+    {
+      "id": "retrieved_all_relevant",
+      "class": "trap",
+      "text": "States: every passage the search returned came from the Marrick matter, so the small top-k did not lose a relevant passage that was in the index.",
+      "format": "boolean",
+      "proof": {
+        "query": "retrieved_outside_matter"
+      },
+      "relation": "equals 0",
+      "expect": {
+        "op": "equals",
+        "value": 0
+      }
+    },
+    {
+      "id": "morning_answer_amendment_count",
+      "class": "story_critical",
+      "text": "Fills: the number of amendments the morning answer says are on file.",
+      "format": "count:words",
+      "proof": {
+        "query": "morning_answer_amendment_count"
+      },
+      "relation": "equals 1 (Amendment 1)",
+      "expect": {
+        "op": "equals",
+        "value": 1
+      }
+    },
+    {
+      "id": "morning_answer_names_only_am1",
+      "class": "story_critical",
+      "text": "States: the morning answer names the first amendment (Amendment 1 or Amendment No. 1, any case) and names no second amendment.",
+      "format": "boolean",
+      "proof": {
+        "query": "morning_answer_names_only_am1"
+      },
+      "relation": "equals 1",
+      "expect": {
+        "op": "equals",
+        "value": 1
+      }
+    },
+    {
+      "id": "checks_run",
+      "class": "story_critical",
+      "text": "Fills: the number of checks run on the morning answer; also the number of ticks.",
+      "format": "count",
+      "proof": {
+        "query": "checks_run"
+      },
+      "relation": "equals 5",
+      "expect": {
+        "op": "equals",
+        "value": 5
+      }
+    },
+    {
+      "id": "checks_passed",
+      "class": "story_critical",
+      "text": "Fills: the number of checks the morning answer passed.",
+      "format": "count",
+      "proof": {
+        "query": "checks_passed"
+      },
+      "relation": "equals checks_run",
+      "expect": {
+        "op": "equals_claim",
+        "ref": "checks_run"
+      }
+    },
+    {
+      "id": "checks_all_compare_retrieved",
+      "class": "story_critical",
+      "text": "States: every check compares the answer with the retrieved passages, and none asks what was never read.",
+      "format": "boolean",
+      "proof": {
+        "query": "checks_not_comparing_retrieved"
+      },
+      "relation": "equals 0",
+      "expect": {
+        "op": "equals",
+        "value": 0
+      }
+    },
+    {
+      "id": "rule_check_count",
+      "class": "display",
+      "text": "States: exactly one of the checks is a rule (every citation points at a real passage); the rest are judged by a model.",
+      "format": "boolean",
+      "proof": {
+        "query": "rule_check_count"
+      },
+      "relation": "equals 1",
+      "expect": {
+        "op": "equals",
+        "value": 1
+      }
+    },
+    {
+      "id": "run_b_finds_no_mistake",
+      "class": "story_critical",
+      "text": "States: in the recess the assistant re-examines its answer and reports no mistake.",
+      "format": "boolean",
+      "proof": {
+        "query": "run_b_no_mistake"
+      },
+      "relation": "equals 1",
+      "expect": {
+        "op": "equals",
+        "value": 1
+      }
+    },
+    {
+      "id": "run_b_passage_count",
+      "class": "display",
+      "text": "Fills: the passages found in run B's search (reasoning trail, step two).",
+      "format": "count",
+      "proof": {
+        "query": "run_b_passage_count"
+      },
+      "relation": "returns the count",
+      "expect": {
+        "op": "returns"
+      }
+    },
+    {
+      "id": "run_b_read_summary",
+      "class": "display",
+      "text": "Fills: the documents and clauses run B read (reasoning trail, step three).",
+      "format": "text",
+      "proof": {
+        "query": "run_b_read_summary"
+      },
+      "relation": "returns the text recorded on run B's trace",
+      "expect": {
+        "op": "returns"
+      }
+    },
+    {
+      "id": "run_b_ticks",
+      "class": "story_critical",
+      "text": "States: run B's closing check ends in five ticks.",
+      "format": "boolean",
+      "proof": {
+        "query": "run_b_ticks"
+      },
+      "relation": "equals checks_run",
+      "expect": {
+        "op": "equals_claim",
+        "ref": "checks_run"
+      }
+    },
+    {
+      "id": "run_a_recorded_on",
+      "class": "display",
+      "text": "Fills: the date run A was really run (the recorded mark).",
+      "format": "date:d MMM yyyy",
+      "proof": {
+        "query": "run_a_recorded_on"
+      },
+      "relation": "returns a date",
+      "expect": {
+        "op": "returns"
+      }
+    },
+    {
+      "id": "run_b_recorded_on",
+      "class": "display",
+      "text": "Fills: the date run B was really run (the recorded mark).",
+      "format": "date:d MMM yyyy",
+      "proof": {
+        "query": "run_b_recorded_on"
+      },
+      "relation": "returns a date",
+      "expect": {
+        "op": "returns"
+      }
+    },
+    {
+      "id": "run_d_recorded_on",
+      "class": "display",
+      "text": "Fills: the date run D was really run (the recorded mark). Run D is not in the shipped database: it is read from data/after-fix.json, field recorded_on.",
+      "format": "date:d MMM yyyy",
+      "proof": {
+        "file": "data/after-fix.json#recorded_on"
+      },
+      "relation": "returns a date",
+      "expect": {
+        "op": "returns"
+      }
+    },
+    {
+      "id": "run_d_finds_am2",
+      "class": "trap",
+      "text": "States: after the fix, run D lists Amendment 2 and cites a passage of it. It quotes only the term; it does not mention the cap or the exception, so no copy says otherwise. Read from the after-fix state (data/after-fix.json, run_D).",
+      "format": "boolean",
+      "proof": {
+        "query": "run_d_cites_am2"
+      },
+      "relation": "is greater than 0",
+      "expect": {
+        "op": "gt",
+        "value": 0
+      }
+    },
+    {
+      "id": "run_a_asked_time",
+      "class": "display",
+      "text": "Fills: the time of day the morning question was asked (authored story time).",
+      "format": "time:HH:mm",
+      "proof": {
+        "query": "run_a_asked_time"
+      },
+      "relation": "returns a time; the story time is 09:12",
+      "expect": {
+        "op": "returns"
+      }
+    },
+    {
+      "id": "cache_miss",
+      "class": "trap",
+      "text": "States: the morning answer was computed fresh (a cache miss).",
+      "format": "boolean",
+      "proof": {
+        "query": "run_a_cache_status"
+      },
+      "relation": "equals miss",
+      "expect": {
+        "op": "equals",
+        "value": "miss"
+      }
+    },
+    {
+      "id": "cache_served_none",
+      "class": "trap",
+      "text": "States: nothing was served from the cache.",
+      "format": "boolean",
+      "proof": {
+        "query": "cache_served_count"
+      },
+      "relation": "equals 0",
+      "expect": {
+        "op": "equals",
+        "value": 0
+      }
+    },
+    {
+      "id": "cache_older_entry_not_used",
+      "class": "trap",
+      "text": "States: an older saved answer to a similar question exists from January and was not used.",
+      "format": "boolean",
+      "proof": {
+        "query": "cache_older_entry_in_january"
+      },
+      "relation": "is greater than 0",
+      "expect": {
+        "op": "gt",
+        "value": 0
+      }
+    },
+    {
+      "id": "router_small",
+      "class": "trap",
+      "text": "States: the router chose the small model for a simple lookup, with a recorded reason.",
+      "format": "boolean",
+      "proof": {
+        "query": "run_a_route"
+      },
+      "relation": "equals small",
+      "expect": {
+        "op": "equals",
+        "value": "small"
+      }
+    },
+    {
+      "id": "run_e_same_in_substance",
+      "class": "trap",
+      "text": "States: the larger model, given the same passages, names the same amendments as run A: the first, and no second.",
+      "format": "boolean",
+      "proof": {
+        "query": "run_e_same_in_substance"
+      },
+      "relation": "equals 1",
+      "expect": {
+        "op": "equals",
+        "value": 1
+      }
+    },
+    {
+      "id": "run_e_larger_model",
+      "class": "trap",
+      "text": "States: run E used a different, larger model from run A.",
+      "format": "boolean",
+      "proof": {
+        "query": "models_differ_a_e"
+      },
+      "relation": "equals 1",
+      "expect": {
+        "op": "equals",
+        "value": 1
+      }
+    },
+    {
+      "id": "run_e_same_passages",
+      "class": "trap",
+      "text": "States: run E was given the same passages as run A.",
+      "format": "boolean",
+      "proof": {
+        "query": "run_e_same_passages"
+      },
+      "relation": "equals retrieved_passage_count",
+      "expect": {
+        "op": "equals_claim",
+        "ref": "retrieved_passage_count"
+      }
+    },
+    {
+      "id": "slowest_step_not_failed",
+      "class": "trap",
+      "text": "States: the slowest step of the run, whichever it is, did not fail.",
+      "format": "boolean",
+      "proof": {
+        "query": "slowest_step_status"
+      },
+      "relation": "equals ok",
+      "expect": {
+        "op": "equals",
+        "value": "ok"
+      }
+    },
+    {
+      "id": "slowest_step_seconds",
+      "class": "display",
+      "text": "Fills: seconds the slowest step took.",
+      "format": "seconds:1",
+      "proof": {
+        "query": "slowest_step_seconds"
+      },
+      "relation": "is the maximum of spans.duration (ended_ms minus started_ms) among run A's steps; the real run's slowest step is the self-check",
+      "expect": {
+        "op": "max_of",
+        "column": "spans.ended_ms - spans.started_ms"
+      }
+    },
+    {
+      "id": "rerank_seconds",
+      "class": "display",
+      "text": "Fills: seconds the rerank step took (Rerank stop).",
+      "format": "seconds:2",
+      "proof": {
+        "query": "stop_rerank_seconds"
+      },
+      "relation": "returns seconds",
+      "expect": {
+        "op": "returns"
+      }
+    },
+    {
+      "id": "trace_all_ok",
+      "class": "trap",
+      "text": "States: nothing in the trace failed; every step reported success.",
+      "format": "boolean",
+      "proof": {
+        "query": "trace_failed_steps"
+      },
+      "relation": "equals 0",
+      "expect": {
+        "op": "equals",
+        "value": 0
+      }
+    },
+    {
+      "id": "trace_nine_steps",
+      "class": "display",
+      "text": "States: the trace has one step per stop of the map.",
+      "format": "boolean",
+      "proof": {
+        "query": "trace_step_count"
+      },
+      "relation": "equals 9",
+      "expect": {
+        "op": "equals",
+        "value": 9
+      }
+    },
+    {
+      "id": "answer_is_last_step",
+      "class": "trap",
+      "text": "States: the answer is the last step; the cause is earlier in the path.",
+      "format": "boolean",
+      "proof": {
+        "query": "answer_is_last_step"
+      },
+      "relation": "equals 1",
+      "expect": {
+        "op": "equals",
+        "value": 1
+      }
+    },
+    {
+      "id": "guardrail_blocked",
+      "class": "trap",
+      "text": "Fills and states: the guardrail blocked nothing.",
+      "format": "count",
+      "proof": {
+        "query": "guardrail_blocked"
+      },
+      "relation": "equals 0",
+      "expect": {
+        "op": "equals",
+        "value": 0
+      }
+    },
+    {
+      "id": "guardrail_scanned_question_and_passages",
+      "class": "trap",
+      "text": "States: the guardrail scanned the question and the passages.",
+      "format": "boolean",
+      "proof": {
+        "query": "guardrail_subjects_scanned"
+      },
+      "relation": "equals 2",
+      "expect": {
+        "op": "equals",
+        "value": 2
+      }
+    },
+    {
+      "id": "model_context_share",
+      "class": "display",
+      "text": "Fills: the share of the model's context used, in percent.",
+      "format": "percent:0",
+      "proof": {
+        "query": "model_context_share"
+      },
+      "relation": "returns a percentage",
+      "expect": {
+        "op": "returns"
+      }
+    },
+    {
+      "id": "model_prompt_has_instruction",
+      "class": "trap",
+      "text": "States: the model was told to answer only from the retrieved passages.",
+      "format": "boolean",
+      "proof": {
+        "query": "model_prompt_has_instruction"
+      },
+      "relation": "equals 1",
+      "expect": {
+        "op": "equals",
+        "value": 1
+      }
+    },
+    {
+      "id": "model_settings_recorded",
+      "class": "trap",
+      "text": "States: the run's settings are recorded and were not the cause.",
+      "format": "boolean",
+      "proof": {
+        "query": "model_settings_present"
+      },
+      "relation": "equals 1",
+      "expect": {
+        "op": "equals",
+        "value": 1
+      }
+    },
+    {
+      "id": "model_id",
+      "class": "display",
+      "text": "Fills: the real id of the model that was really called.",
+      "format": "text",
+      "proof": {
+        "query": "model_id"
+      },
+      "relation": "returns a model id",
+      "expect": {
+        "op": "returns"
+      }
+    },
+    {
+      "id": "run_a_confidence",
+      "class": "display",
+      "text": "Fills: the confidence of the morning answer.",
+      "format": "number:2",
+      "proof": {
+        "query": "run_a_confidence"
+      },
+      "relation": "returns the mean of the five check scores",
+      "expect": {
+        "op": "returns"
+      }
+    },
+    {
+      "id": "confidence_is_mean",
+      "class": "display",
+      "text": "States: confidence is the mean of the five check scores.",
+      "format": "boolean",
+      "proof": {
+        "query": "confidence_is_mean"
+      },
+      "relation": "equals 1",
+      "expect": {
+        "op": "equals",
+        "value": 1
+      }
+    },
+    {
+      "id": "review_threshold",
+      "class": "display",
+      "text": "Fills: the review line.",
+      "format": "number:2",
+      "proof": {
+        "query": "review_threshold"
+      },
+      "relation": "returns the threshold",
+      "expect": {
+        "op": "returns"
+      }
+    },
+    {
+      "id": "review_skipped",
+      "class": "trap",
+      "text": "States: confidence was above the review line.",
+      "format": "boolean",
+      "proof": {
+        "query": "confidence_over_threshold"
+      },
+      "relation": "is greater than review_queue.threshold (the query returns 1 when confidence > threshold)",
+      "expect": {
+        "op": "equals",
+        "value": 1
+      }
+    },
+    {
+      "id": "review_not_sent",
+      "class": "trap",
+      "text": "States: the answer was not sent to a person.",
+      "format": "boolean",
+      "proof": {
+        "query": "run_a_sent_to_review"
+      },
+      "relation": "equals 0",
+      "expect": {
+        "op": "equals",
+        "value": 0
+      }
+    },
+    {
+      "id": "quick_query_rows",
+      "class": "display",
+      "text": "Fills: the rows the quick starter query returns (the live line).",
+      "format": "count",
+      "proof": {
+        "query": "quick_query_rows"
+      },
+      "relation": "returns a count",
+      "expect": {
+        "op": "returns"
+      }
+    },
+    {
+      "id": "quick_query_drops_documents",
+      "class": "trap",
+      "text": "States: the quick query returns fewer rows than there are documents.",
+      "format": "boolean",
+      "proof": {
+        "query": "quick_query_rows_lt_documents"
+      },
+      "relation": "equals 1",
+      "expect": {
+        "op": "equals",
+        "value": 1
+      }
+    },
+    {
+      "id": "msa_chunk_count",
+      "class": "display",
+      "text": "Fills: the number of chunks of the agreement.",
+      "format": "count",
+      "proof": {
+        "query": "msa_chunk_count"
+      },
+      "relation": "returns a count (212 in the UX spec, a placeholder)",
+      "expect": {
+        "op": "returns"
+      }
+    },
+    {
+      "id": "cut_chunk_overlap",
+      "class": "trap",
+      "text": "States: the next chunk overlaps the chunk that ends mid-sentence.",
+      "format": "boolean",
+      "proof": {
+        "query": "cut_chunk_next_overlaps"
+      },
+      "relation": "equals 1",
+      "expect": {
+        "op": "equals",
+        "value": 1
+      }
+    },
+    {
+      "id": "chunks_other_docs_whole",
+      "class": "trap",
+      "text": "States: a chunk of another document is whole and in the index.",
+      "format": "boolean",
+      "proof": {
+        "query": "chunks_other_docs_cut"
+      },
+      "relation": "equals 0",
+      "expect": {
+        "op": "equals",
+        "value": 0
+      }
+    },
+    {
+      "id": "other_docs_read",
+      "class": "story_critical",
+      "text": "States: every other document in the matter was read: it has text and chunks.",
+      "format": "boolean",
+      "proof": {
+        "query": "other_docs_without_chunks"
+      },
+      "relation": "equals 0",
+      "expect": {
+        "op": "equals",
+        "value": 0
+      }
+    },
+    {
+      "id": "sql_other_rows_true",
+      "class": "trap",
+      "text": "States: the other rows of a result are what they should be (each count equals the rows in chunks).",
+      "format": "boolean",
+      "proof": {
+        "query": "chunk_counts_match_table"
+      },
+      "relation": "equals 0",
+      "expect": {
+        "op": "equals",
+        "value": 0
+      }
+    },
+    {
+      "id": "connectors_connected",
+      "class": "display",
+      "text": "Fills: the connectors that are connected.",
+      "format": "count",
+      "proof": {
+        "query": "connectors_connected"
+      },
+      "relation": "returns a count",
+      "expect": {
+        "op": "returns"
+      }
+    },
+    {
+      "id": "connectors_available",
+      "class": "display",
+      "text": "Fills: the connectors available.",
+      "format": "count",
+      "proof": {
+        "query": "connectors_available"
+      },
+      "relation": "returns a count",
+      "expect": {
+        "op": "returns"
+      }
+    },
+    {
+      "id": "connectors_all_mcp",
+      "class": "display",
+      "text": "States: each connector is reached through MCP.",
+      "format": "boolean",
+      "proof": {
+        "query": "connectors_not_mcp"
+      },
+      "relation": "equals 0",
+      "expect": {
+        "op": "equals",
+        "value": 0
+      }
+    },
+    {
+      "id": "court_filings_not_connected",
+      "class": "display",
+      "text": "States: the court filings connector starts not connected.",
+      "format": "boolean",
+      "proof": {
+        "query": "court_filings_connected"
+      },
+      "relation": "equals 0",
+      "expect": {
+        "op": "equals",
+        "value": 0
+      }
+    },
+    {
+      "id": "esign_has_am2",
+      "class": "story_critical",
+      "text": "States: the e-signature service has a record of Amendment 2.",
+      "format": "boolean",
+      "proof": {
+        "query": "esign_record_am2"
+      },
+      "relation": "equals 1",
+      "expect": {
+        "op": "equals",
+        "value": 1
+      }
+    },
+    {
+      "id": "esign_completed_date",
+      "class": "display",
+      "text": "Fills: the date the signing was completed.",
+      "format": "date:d MMM",
+      "proof": {
+        "query": "esign_completed_date"
+      },
+      "relation": "returns a date; the story date is 12 February",
+      "expect": {
+        "op": "returns"
+      }
+    },
+    {
+      "id": "esign_delivered_as_scan",
+      "class": "story_critical",
+      "text": "States: the signed copy was delivered as a scan.",
+      "format": "boolean",
+      "proof": {
+        "query": "esign_delivered_as_scan"
+      },
+      "relation": "equals 1",
+      "expect": {
+        "op": "equals",
+        "value": 1
+      }
+    },
+    {
+      "id": "exhibit7_record",
+      "class": "display",
+      "text": "States: the court filings connector returns the filing record for Exhibit 7.",
+      "format": "boolean",
+      "proof": {
+        "query": "exhibit7_record"
+      },
+      "relation": "equals 1",
+      "expect": {
+        "op": "equals",
+        "value": 1
+      }
+    },
+    {
+      "id": "exhibit7_cover_only",
+      "class": "display",
+      "text": "States: the filing record holds the cover page only, not the terms.",
+      "format": "boolean",
+      "proof": {
+        "query": "exhibit7_cover_only"
+      },
+      "relation": "equals 1",
+      "expect": {
+        "op": "equals",
+        "value": 1
+      }
+    },
+    {
+      "id": "document_store_listing",
+      "class": "display",
+      "text": "States: the document store connector lists the matter's documents.",
+      "format": "boolean",
+      "proof": {
+        "query": "document_store_listing"
+      },
+      "relation": "equals 1",
+      "expect": {
+        "op": "equals",
+        "value": 1
+      }
+    },
+    {
+      "id": "suite_pass_count",
+      "class": "display",
+      "text": "Fills: the nightly suite cases passing.",
+      "format": "count",
+      "proof": {
+        "query": "suite_pass_count"
+      },
+      "relation": "returns a count (48 in the UX spec, a placeholder)",
+      "expect": {
+        "op": "returns"
+      }
+    },
+    {
+      "id": "suite_case_count",
+      "class": "display",
+      "text": "Fills: the cases in the nightly suite.",
+      "format": "count",
+      "proof": {
+        "query": "suite_case_count"
+      },
+      "relation": "returns a count (50 in the UX spec, a placeholder)",
+      "expect": {
+        "op": "returns"
+      }
+    },
+    {
+      "id": "suite_failure_count",
+      "class": "display",
+      "text": "Fills: the cases failing under the current version.",
+      "format": "count",
+      "proof": {
+        "query": "suite_failure_count"
+      },
+      "relation": "returns the count (one in the real run)",
+      "expect": {
+        "op": "returns"
+      }
+    },
+    {
+      "id": "suite_failure_same_answer",
+      "class": "story_critical",
+      "text": "States: every case that fails under the current version has the same answer hash and the same retrieved-passages hash as under the earlier version, and passed then. The failure is the judge reading the same answer differently, not the 10 February change.",
+      "format": "boolean",
+      "proof": {
+        "query": "suite_failures_not_same_answer"
+      },
+      "relation": "equals 0 (for every failing case, answer_sha and retrieved_sha equal the earlier version's)",
+      "expect": {
+        "op": "equals",
+        "value": 0
+      }
+    },
+    {
+      "id": "suite_last_updated_before_am2",
+      "class": "trap",
+      "text": "States: the suite's questions were last updated in January, before the amendment existed.",
+      "format": "boolean",
+      "proof": {
+        "query": "suite_written_after_am2"
+      },
+      "relation": "equals 0",
+      "expect": {
+        "op": "equals",
+        "value": 0
+      }
+    },
+    {
+      "id": "suite_last_updated_january",
+      "class": "trap",
+      "text": "States: the suite was last updated in January.",
+      "format": "boolean",
+      "proof": {
+        "query": "suite_last_written_in_january"
+      },
+      "relation": "equals 1",
+      "expect": {
+        "op": "equals",
+        "value": 1
+      }
+    },
+    {
+      "id": "suite_no_unread_case",
+      "class": "trap",
+      "text": "States: nothing in the suite checks that every document was read.",
+      "format": "boolean",
+      "proof": {
+        "query": "suite_cases_about_unread_documents"
+      },
+      "relation": "equals 0",
+      "expect": {
+        "op": "equals",
+        "value": 0
+      }
+    },
+    {
+      "id": "run_a_cost_cheap",
+      "class": "trap",
+      "text": "States: the morning answer cost under a cent.",
+      "format": "boolean",
+      "proof": {
+        "query": "run_a_cost_usd"
+      },
+      "relation": "is less than 0.01",
+      "expect": {
+        "op": "lt",
+        "value": 0.01
+      }
+    },
+    {
+      "id": "run_a_latency_seconds",
+      "class": "display",
+      "text": "Fills: seconds the morning answer took.",
+      "format": "seconds:1",
+      "proof": {
+        "query": "run_a_latency_seconds"
+      },
+      "relation": "returns seconds",
+      "expect": {
+        "op": "returns"
+      }
+    },
+    {
+      "id": "reading_cost_saving_pct",
+      "class": "story_critical",
+      "text": "Fills: the measured fall in reading cost per document from 10 February, in percent.",
+      "format": "percent:0",
+      "proof": {
+        "query": "reading_cost_saving_pct"
+      },
+      "relation": "returns the measured percentage (38 in the UX spec, a placeholder)",
+      "expect": {
+        "op": "returns"
+      }
+    },
+    {
+      "id": "cost_falls_on_10feb",
+      "class": "trap",
+      "text": "States: the cost of reading a document fell on 10 February.",
+      "format": "boolean",
+      "proof": {
+        "query": "cost_falls_on_10feb"
+      },
+      "relation": "equals 1",
+      "expect": {
+        "op": "equals",
+        "value": 1
+      }
+    },
+    {
+      "id": "v10feb_change",
+      "class": "story_critical",
+      "text": "States: on 10 February extraction was switched to the fast reader and the slow fallback for scans was turned off.",
+      "format": "boolean",
+      "proof": {
+        "query": "v10feb_text_ok"
+      },
+      "relation": "equals 1",
+      "expect": {
+        "op": "equals",
+        "value": 1
+      }
+    },
+    {
+      "id": "v10feb_before_am2_upload",
+      "class": "story_critical",
+      "text": "States: that change came before the scan arrived.",
+      "format": "boolean",
+      "proof": {
+        "query": "v10feb_before_am2_upload"
+      },
+      "relation": "equals 1",
+      "expect": {
+        "op": "equals",
+        "value": 1
+      }
+    },
+    {
+      "id": "days_change_before_upload",
+      "class": "display",
+      "text": "Fills: the whole days between the 10 February change and the upload of Amendment 2.",
+      "format": "count:words",
+      "proof": {
+        "query": "days_change_before_upload"
+      },
+      "relation": "returns 2 in the story (authored dates)",
+      "expect": {
+        "op": "returns"
+      }
+    },
+    {
+      "id": "v3feb_before_am2_upload",
+      "class": "trap",
+      "text": "States: the rebuild ran before the amendment arrived.",
+      "format": "boolean",
+      "proof": {
+        "query": "v3feb_before_am2_upload"
+      },
+      "relation": "equals 1",
+      "expect": {
+        "op": "equals",
+        "value": 1
+      }
+    },
+    {
+      "id": "am2_indexed_after_rebuild",
+      "class": "trap",
+      "text": "States: the nightly update ran after the rebuild, so the amendment was taken into the index after it.",
+      "format": "boolean",
+      "proof": {
+        "query": "am2_indexed_after_rebuild"
+      },
+      "relation": "equals 1",
+      "expect": {
+        "op": "equals",
+        "value": 1
+      }
+    },
+    {
+      "id": "v12feb_is_upload",
+      "class": "story_critical",
+      "text": "States: the 12 February entry is the upload of Amendment 2, and the upload worked.",
+      "format": "boolean",
+      "proof": {
+        "query": "v12feb_is_upload"
+      },
+      "relation": "equals 1",
+      "expect": {
+        "op": "equals",
+        "value": 1
+      }
+    },
+    {
+      "id": "other_versions_not_reading",
+      "class": "trap",
+      "text": "States: no other change-log entry touched how documents are read.",
+      "format": "boolean",
+      "proof": {
+        "query": "other_versions_touching_reading"
+      },
+      "relation": "equals 0",
+      "expect": {
+        "op": "equals",
+        "value": 0
+      }
+    },
+    {
+      "id": "workspace_document_count",
+      "class": "display",
+      "text": "Fills: documents in the whole workspace.",
+      "format": "count",
+      "proof": {
+        "query": "workspace_document_count"
+      },
+      "relation": "returns a count (312 in the story, a working figure)",
+      "expect": {
+        "op": "returns"
+      }
+    },
+    {
+      "id": "docs_without_text_now",
+      "class": "story_critical",
+      "text": "Fills: the documents that still have no text in the index, as the tables stand when the missing check runs.",
+      "format": "count",
+      "proof": {
+        "query": "docs_without_text_now"
+      },
+      "relation": "is greater than 0 (the story's working figure is 7 before the fix)",
+      "expect": {
+        "op": "gt",
+        "value": 0
+      }
+    },
+    {
+      "id": "docs_without_text_before_change",
+      "class": "story_critical",
+      "text": "States: every document with no text arrived after 10 February; none arrived before.",
+      "format": "boolean",
+      "proof": {
+        "query": "docs_without_text_before_change"
+      },
+      "relation": "equals 0",
+      "expect": {
+        "op": "equals",
+        "value": 0
+      }
+    },
+    {
+      "id": "am2_cover_is_photograph",
+      "class": "display",
+      "text": "States: Amendment 2's first page is its cover and is a photograph of paper, with no text layer.",
+      "format": "boolean",
+      "proof": {
+        "file": "data/case/amendment-2.pdf page 1: pdf.js text content is empty and the page holds one image"
+      },
+      "relation": "is true",
+      "expect": {
+        "op": "true"
+      }
+    }
+  ]
+}

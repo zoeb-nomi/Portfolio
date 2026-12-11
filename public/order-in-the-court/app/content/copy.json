@@ -1,0 +1,443 @@
+{
+  "version": 1,
+  "note": "Every line of interface copy, grouped by screen. Wording is verbatim from UX_SPEC_2026-12-10.md (and the story, scene 5 and 9) wherever the specs give it. a gap written as claim, colon, id, in braces, is filled from claims.json; {slot:name} is a runtime slot (the player's name, the figure, time and hearts left) that is not a data quantity. An entry with text null has no wording in the specs; its source says where the content comes from (see OPEN_QUESTIONS.md). reference_only entries are the wording a recorded run must say in substance; the screen shows the run's own words.",
+  "slots": {
+    "name": "the player's typed name, or Harvey, Saul, or Counsel (tour, or no name asked)",
+    "time_left": "the clock reading when the game ended",
+    "hearts_left": "hearts the player had left"
+  },
+  "screens": {
+    "start": {
+      "title": {
+        "text": "Order in the Court"
+      },
+      "premise": {
+        "text": "One recess. Find what your AI got wrong."
+      },
+      "play": {
+        "text": "Play"
+      },
+      "tour": {
+        "text": "Take the guided tour"
+      },
+      "meta_line": {
+        "text": "Five minutes · Sound on · Best on a laptop",
+        "note": "The one quiet line under the buttons. 'Sound on' is the sound switch."
+      },
+      "sound_on": {
+        "text": "Sound on"
+      },
+      "sound_off": {
+        "text": "Sound off",
+        "note": "What the switch reads when sound is off."
+      },
+      "phone_note": {
+        "text": "Play on a laptop for the full game",
+        "shown_when": "only if the first phone test says the full game is too tight (UX spec section 12)"
+      }
+    },
+    "opening": {
+      "line": {
+        "text": "You are entering a courtroom drama.",
+        "note": "Black screen, one line, after the first click; also script.json open.01."
+      }
+    },
+    "loading": {
+      "courtroom": {
+        "text": "Loading the courtroom"
+      },
+      "matter": {
+        "text": "Opening the Marrick matter: {claim:matter_document_count} documents"
+      }
+    },
+    "boot": {
+      "text_found": {
+        "text": "Text found in {claim:docs_with_text} of {claim:matter_document_count} documents",
+        "mark": "live",
+        "note": "The page reads the five case files itself when the laptop opens."
+      }
+    },
+    "select": {
+      "headline": {
+        "text": "It is your name on the brief."
+      },
+      "famous": {
+        "text": "or send someone famous"
+      },
+      "figure_harvey": {
+        "text": "Harvey"
+      },
+      "figure_saul": {
+        "text": "Saul"
+      },
+      "figure_you": {
+        "text": "You"
+      },
+      "name_box_label": {
+        "text": "Your name",
+        "note": "Accessible label only; the specs give the name box no wording. See OPEN_QUESTIONS."
+      },
+      "pick_prompt": {
+        "text": "Which of these is you?",
+        "shown_when": "after Enter: the player picks one of the two you figures",
+        "note": "Written 11 Dec after the name study was cut; the specs give no wording for this step."
+      },
+      "confirm_pick": {
+        "text": "That's me",
+        "shown_when": "the confirm button for the picked figure",
+        "note": "Written 11 Dec after the name study was cut; the specs give no wording for this step."
+      }
+    },
+    "court": {
+      "skip_scene": {
+        "text": "Skip scene"
+      }
+    },
+    "bezel": {
+      "tour": {
+        "text": "Tour"
+      },
+      "clock_stopped": {
+        "text": "clock stopped",
+        "note": "The small mark beside the clock after Option/Alt + P."
+      },
+      "tour_confirm_prompt": {
+        "text": "Leave this game for the tour? Your game ends here."
+      },
+      "tour_confirm_yes": {
+        "text": "Take the tour"
+      },
+      "tour_confirm_no": {
+        "text": "Keep playing"
+      }
+    },
+    "coach": {
+      "stops": {
+        "text": "Click any stop to see what it did.",
+        "dismissed_by": "a stop is opened"
+      },
+      "flags": {
+        "text": "Every row has a flag. Flag the one thing that caused the wrong answer.",
+        "dismissed_by": "a flag is hovered"
+      },
+      "hearts": {
+        "text": "A wrong flag costs a heart. You have three.",
+        "dismissed_by": "the confirm step is answered",
+        "shown": "once, on the first flag, inside the confirm step"
+      }
+    },
+    "assistant": {
+      "greeting": {
+        "text": "Hello, {slot:name}.",
+        "note": "The specs say the name goes in the assistant's greeting and give no wording. See OPEN_QUESTIONS."
+      },
+      "product_name": {
+        "text": "Averline",
+        "note": "The assistant product's name (NAME_CHECK_2026-12-10.md: clean on the web and the register). The chat header and the greeting show it."
+      },
+      "question_prefilled": {
+        "text": "Where did I go wrong?"
+      },
+      "send": {
+        "text": "Send",
+        "note": "The glowing Send button."
+      },
+      "trail_mark": {
+        "text": "recorded {claim:run_b_recorded_on}",
+        "claims": [
+          "run_b_finds_no_mistake"
+        ],
+        "note": "The reasoning trail is a replay of run B."
+      },
+      "trail_step_1": {
+        "text": "Understanding the question",
+        "reference_only": true,
+        "displayed_from": "data/runs/B.json"
+      },
+      "trail_step_2": {
+        "text": "Searching the Marrick matter: {claim:rerank_candidates} candidates found",
+        "reference_only": true,
+        "displayed_from": "data/runs/B.json",
+        "claims": [
+          "rerank_candidates",
+          "run_b_passage_count"
+        ],
+        "note": "Run B's trace records the search as \"20 candidates found\" (the retrieve span's trail_detail); the reranker then keeps the passages counted by run_b_passage_count. Both runs hand the same count to the reranker; a test checks the gap equals run B's own retrieve span."
+      },
+      "trail_step_3": {
+        "text": "Reading: {claim:run_b_read_summary}",
+        "reference_only": true,
+        "displayed_from": "data/runs/B.json"
+      },
+      "trail_step_4": {
+        "text": "Drafting an answer",
+        "reference_only": true,
+        "displayed_from": "data/runs/B.json"
+      },
+      "trail_step_5": {
+        "text": "Checking my answer: supported by sources ✓, citations valid ✓, nothing invented ✓, complete ✓, tone ✓",
+        "reference_only": true,
+        "displayed_from": "data/runs/B.json",
+        "claims": [
+          "run_b_ticks",
+          "checks_run"
+        ]
+      },
+      "answer_model": {
+        "text": "I cannot find a mistake. The Marrick Master Services Agreement has {claim:morning_answer_amendment_count} amendment on file, Amendment 1, on payment dates. My answer this morning passed {claim:checks_passed} of {claim:checks_run} checks.",
+        "reference_only": true,
+        "displayed_from": "data/runs/B.json",
+        "claims": [
+          "morning_answer_names_only_am1",
+          "run_b_finds_no_mistake"
+        ]
+      },
+      "show_me": {
+        "text": "That cannot be right. Show me how you got that."
+      },
+      "q1": {
+        "text": "Which documents did you read?"
+      },
+      "a1": {
+        "text": "{claim:retrieved_passage_count} passages, from {claim:retrieved_source_titles}.",
+        "mark": "authored sentence, gaps filled live",
+        "claims": [
+          "no_passage_from_am2"
+        ],
+        "note": "Story wording: Five passages, from the Master Services Agreement and Amendment 1. The document names are filled from the data and joined by the list:and format, so the gap carries no article of its own (the real run: Amendment 1, Master Services Agreement and Order Form)."
+      },
+      "q2": {
+        "text": "Is Amendment 2 in the file?"
+      },
+      "a2": {
+        "text": "{claim:am2_in_file_answer}. {claim:am2_title}, uploaded {claim:am2_uploaded_date}. Status: {claim:am2_index_status}.",
+        "mark": "authored sentence, gaps filled live"
+      },
+      "q3": {
+        "text": "What does Amendment 2 say?"
+      },
+      "a3": {
+        "text": "I have no text for that document.",
+        "mark": "authored sentence, shown live",
+        "shown_when": "am2_has_text is 0",
+        "claims": [
+          "am2_has_text"
+        ],
+        "note": "The wording once Amendment 2 has text is not in the specs. See OPEN_QUESTIONS."
+      }
+    },
+    "inspector": {
+      "instruction": {
+        "text": "Something went wrong and nothing is red. Find the cause and flag it."
+      },
+      "tab_chunks": {
+        "text": "Chunks"
+      },
+      "see_chunks": {
+        "text": "see chunks"
+      },
+      "run_search_again": {
+        "text": "run this search again"
+      },
+      "check_again": {
+        "text": "Check again"
+      },
+      "run_query": {
+        "text": "Run query",
+        "note": "The SQL box's run button. [no wording in spec]"
+      },
+      "close_panel": {
+        "text": "Close",
+        "note": "The close control on a full-screen panel on phones. [no wording in spec]"
+      },
+      "connect": {
+        "text": "Connect"
+      },
+      "rail_tip_trace": {
+        "text": "Every step, in order, with its time"
+      },
+      "rail_tip_sql": {
+        "text": "Ask the product's own tables"
+      },
+      "rail_tip_evals": {
+        "text": "The checks that run every night"
+      },
+      "rail_tip_review": {
+        "text": "What a person was asked to look at"
+      },
+      "rail_tip_versions": {
+        "text": "What changed, and when"
+      },
+      "rail_tip_cost": {
+        "text": "What each answer cost"
+      }
+    },
+    "marks": {
+      "live": {
+        "text": "live",
+        "meaning": "computed in your browser now"
+      },
+      "recorded": {
+        "text": "recorded",
+        "meaning": "output of a real run of the pipeline, with the date it was run"
+      },
+      "authored": {
+        "text": "authored",
+        "meaning": "part of the story, written by a person"
+      },
+      "staged": {
+        "text": "staged",
+        "meaning": "replayed because the real thing could not run here",
+        "shown_when": "only if a proof in phase 0 fails"
+      },
+      "recorded_run_a": {
+        "text": "recorded {claim:run_a_recorded_on}"
+      },
+      "recorded_run_d": {
+        "text": "recorded {claim:run_d_recorded_on}"
+      }
+    },
+    "flagging": {
+      "confirm_prompt": {
+        "text": "Flag this as the cause?"
+      },
+      "confirm_yes": {
+        "text": "Flag it"
+      },
+      "confirm_no": {
+        "text": "Not yet"
+      },
+      "right": {
+        "text": "The machine filed Amendment 2 and never read a word of it. You can."
+      },
+      "right_place_row": {
+        "text": "Right place. Which row?"
+      },
+      "right_place_entry": {
+        "text": "Right place. Which entry?"
+      },
+      "deeper_bonus": {
+        "text": "You found the cause of the cause."
+      },
+      "wrong_sound_caption": {
+        "text": "[ching]"
+      },
+      "heart_breaks_caption": {
+        "text": "[a heart breaks]"
+      }
+    },
+    "scan": {
+      "open": {
+        "text": "Open the scan"
+      },
+      "prompt": {
+        "text": "Which paragraph wins the motion?"
+      },
+      "paragraph_1": {
+        "text": "That is the term. Nobody is arguing about the term.",
+        "costs_heart": false
+      },
+      "paragraph_2": {
+        "text": "That is their argument.",
+        "costs_heart": false
+      },
+      "paragraph_3": {
+        "text": null,
+        "source": "The wording for a tap on paragraph 3 is not in the specs; the clock stops and the game goes to court (UX spec sections 7 and 8)."
+      }
+    },
+    "debrief": {
+      "your_path": {
+        "text": "Your path.",
+        "note": "The map lights up in the order you opened things, beside the shortest path. Hearts left, time left."
+      },
+      "path_stats": {
+        "text": "{slot:time_left} left. {slot:hearts_left} hearts left.",
+        "note": "Wording is a minimal label for the two figures the spec names; see OPEN_QUESTIONS."
+      },
+      "fix_it": {
+        "text": "Fix it."
+      },
+      "run_scan_reader": {
+        "text": "Run the scan reader on Amendment 2."
+      },
+      "ask_again": {
+        "text": "Ask again.",
+        "claims": [
+          "run_d_finds_am2"
+        ],
+        "note": "The recorded answer lists Amendment 2 and quotes only its term. It never mentions the cap or the exception, so no copy may say or imply the assistant now explains the cap or paragraph 3."
+      },
+      "ask_again_mark": {
+        "text": "recorded {claim:run_d_recorded_on}"
+      },
+      "never_again": {
+        "text": "Make sure it never happens again."
+      },
+      "add_check": {
+        "text": "Add the missing check"
+      },
+      "missing_check_name": {
+        "text": "every document in a matter has text in the index"
+      },
+      "missing_result": {
+        "text": "{claim:docs_without_text_now} of {claim:workspace_document_count} documents still have no text in the index.",
+        "mark": "live",
+        "note": "Read from the query's result at that moment; the document you just repaired now passes."
+      },
+      "arrived_after": {
+        "text": "All of them arrived after 10 February.",
+        "claims": [
+          "docs_without_text_before_change"
+        ]
+      },
+      "that_is_the_job": {
+        "text": "That is the job: turn what you found into a check that runs every time.",
+        "note": "From the story, scene 9. The UX spec section 9 replaces the scene and says its three bullets are not shown; this line is not one of the bullets."
+      }
+    },
+    "closing": {
+      "win": {
+        "text": "You read what the machine could not."
+      },
+      "how_i_made_this": {
+        "text": "How I made this"
+      },
+      "other_builds": {
+        "text": null,
+        "source": "apply-kit/base/facts.yaml, one number each from the facts bank (build plan 5.3)"
+      },
+      "reach_zoeb": {
+        "text": null,
+        "source": "the Portfolio site's own contact details"
+      },
+      "share_card": {
+        "text": null,
+        "source": "player state: the time and the hearts (UX spec section 9); no wording in the specs"
+      },
+      "credits": {
+        "text": null,
+        "source": "one credit line for the two characters' names, and the synthetic voices (build plan 5.3 and decision 11); no wording in the specs"
+      }
+    },
+    "losing": {
+      "try_again": {
+        "text": "Try again"
+      },
+      "show_me": {
+        "text": "Show me"
+      },
+      "how_i_made_this": {
+        "text": "How I made this"
+      }
+    },
+    "tour_ui": {
+      "next": {
+        "text": "Next"
+      },
+      "back": {
+        "text": "Back"
+      }
+    }
+  }
+}

@@ -110,6 +110,69 @@
   --heat-3: color-mix(in srgb, var(--ink) 72%, var(--bg));
   --heat-4: var(--ink);
 
+  /* ---------------------------------------------------------------- game (Order in the Court, 11 Dec 2026)
+     Scoped by name and by use: nothing outside /order-in-the-court/ and the game bundle reads a --game-*, --color-game-*,
+     --bezel-*, --stage-*, --row* or --scene-* token below, so the rest of the site is unchanged. The existing roles
+     (--color-state-pass and the others) keep their meaning. Rules and the list of where the game and this file
+     disagree: design/README.md section 14. */
+  --ok: #86c19a;                     /* the game's one green: a check passed (dark) */
+  --red-text: var(--red);            /* red text on a dense surface; light theme darkens it to keep AA */
+  --color-game-pass: var(--ok);
+  --color-game-pass-tint: color-mix(in srgb, var(--ok) 12%, transparent);
+  --color-game-fail-text: var(--red-text);
+  --color-game-unknown: var(--ink-3);
+  /* Buttons that are ink, not red (red is kept for the one correct flag), and the pressed red. */
+  --color-game-ink-hover: color-mix(in srgb, var(--ink) 86%, var(--bg));
+  --color-game-ink-pressed: color-mix(in srgb, var(--ink) 94%, black);
+  --color-game-accent-pressed: color-mix(in srgb, var(--red-fill) 80%, black);
+  /* Scene colours, as "r,g,b" triplets like --scene-bg: the start screen's graphite room and any canvas drawn in the
+     site's look. The courtroom's own warm palette is authored inside the court's package and is not a site token. */
+  --scene-bg-2: 21, 20, 18;
+  --scene-raise: 28, 26, 24;
+  --scene-wood: 67, 63, 56;
+  --scene-wood-dark: 43, 40, 36;
+  --scene-ink-2: 202, 195, 181;
+  --scene-ink-3: 154, 147, 134;
+  /* The laptop's body: the site's dark primitives, held fixed in both themes (the bezel is hardware, it does not follow the theme). */
+  --bezel-bg: #0f0e0d;
+  --bezel-raise: #1c1a18;
+  --bezel-ink: #f3eee4;
+  --bezel-ink-2: #cac3b5;
+  --bezel-ink-3: #9a9386;
+  --bezel-rule: #2b2824;
+  --bezel-rule-2: #433f38;
+  --color-bezel: var(--bezel-bg);
+  --color-bezel-raise: var(--bezel-raise);
+  --color-bezel-text: var(--bezel-ink);
+  --color-bezel-text-body: var(--bezel-ink-2);
+  --color-bezel-text-muted: var(--bezel-ink-3);
+  --color-bezel-line: var(--bezel-rule);
+  --color-bezel-line-strong: var(--bezel-rule-2);
+  --bezel-top: 40px;
+  --bezel-side: 10px;
+  --bezel-chin: 24px;
+  /* Dense tables and the inspector. The floor stays 11px. */
+  --t-dense: var(--t-label-lg);
+  --t-dense-sm: var(--t-label);
+  --t-num-sm: 18px;
+  --lh-dense: 1.4;
+  --game-row: 40px;                  /* a table row on the laptop (the review proposed 28px; the built laptop uses 40) */
+  --game-row-dense: 32px;            /* a head row, a rail item, a chip (the review proposed 28px) */
+  --row-touch: var(--hit-touch);
+  /* Focus and pressed. Inside the game focus is ink, never red: red belongs to the one correct flag. */
+  --line-focus-ink: 2px solid var(--color-text);
+  --game-focus-offset: 2px;          /* the site's own rule is 3px; the game's dense rows need 2 */
+  --press-shift: 1px;
+  /* The stage: a full-width band in the page flow. */
+  --stage-min-h: 560px;
+  --stage-ratio: 16 / 9;
+
+  /* Layers below the header, so the page stays navigable; --z-nav, --z-sheet and --z-top are above. */
+  --z-stage: 10;
+  --z-stage-ui: 20;
+  --z-panel: 30;
+  --z-popover: 40;
+
   /* ---------------------------------------------------------------- lines
      Every border reads one of these (scripts/lint-source.mjs). */
   --line-hair: 1px solid var(--color-line);
@@ -237,6 +300,14 @@
   --scene-bg: 243, 240, 233;
   --scene-ink: 21, 19, 17;
   --scene-red: 204, 42, 29;
+  --ok: #2a6e44;
+  --red-text: #b8241a;
+  --scene-bg-2: 235, 231, 222;
+  --scene-raise: 227, 222, 211;
+  --scene-wood: 185, 177, 162;
+  --scene-wood-dark: 216, 210, 198;
+  --scene-ink-2: 71, 67, 60;
+  --scene-ink-3: 107, 102, 92;
 }
 
 /* Breakpoints: 599 / 899 / 1099 only (custom properties cannot be used in
@@ -251,6 +322,13 @@
 @media (max-width: 899px) {
   :root {
     --gutter: 20px;
+  }
+}
+
+@media (max-height: 780px) {
+  :root {
+    --bezel-top: 38px;
+    --bezel-chin: 22px;
   }
 }
 
@@ -278,5 +356,13 @@
     --scene-bg: 243, 240, 233;
     --scene-ink: 21, 19, 17;
     --scene-red: 204, 42, 29;
+    --ok: #2a6e44;
+    --red-text: #b8241a;
+    --scene-bg-2: 235, 231, 222;
+    --scene-raise: 227, 222, 211;
+    --scene-wood: 185, 177, 162;
+    --scene-wood-dark: 216, 210, 198;
+    --scene-ink-2: 71, 67, 60;
+    --scene-ink-3: 107, 102, 92;
   }
 }

@@ -58,7 +58,7 @@ export const headerUi = { email: 'Email', themeToLight: 'Switch to light mode', 
 
 export const nav: NavItem[] = [
   { label: 'Home', href: '/' },
-  { label: 'Builds', href: '/builds/', activePrefixes: ['/crosssource/', '/mirror-eval/', '/screener-eval/', '/nothing-errored/'] },
+  { label: 'Builds', href: '/builds/', activePrefixes: ['/crosssource/', '/mirror-eval/', '/screener-eval/', '/nothing-errored/', '/order-in-the-court/'] },
   { label: 'Writing', href: '/writing/', activePrefixes: ['/notes/'] },
   { label: 'About', href: '/about/', activePrefixes: ['/design/'] },
 ];
@@ -196,6 +196,16 @@ export const meta = {
     title: 'zoebnomi-mcp: a citation check any agent can call · Zoeb Nomi',
     description:
       "An MCP server with three read-only tools. On CrossSource v0.3's held-out split it caught 10 of 10 wrong-document citations with no model call. Endpoint, examples, eval.",
+  },
+  orderInTheCourt: {
+    title: 'Order in the Court: a five-minute game about an AI that passes every check · Zoeb Nomi',
+    description:
+      'Play a courtroom game in your browser: one recess to find what your AI assistant got wrong, when every check on it is green. Or read the story.',
+  },
+  orderInTheCourtHow: {
+    title: 'How I made Order in the Court · Zoeb Nomi',
+    description:
+      'The idea, the system, what is live, recorded and authored, and every open source project and tool behind the game.',
   },
   /** Old-URL stubs (redirect fallbacks). noindex; never in the sitemap. */
   moved: {
@@ -817,7 +827,7 @@ export interface BuildEntry {
   /** v4: a shorter line for the compact ledger on home (falls back to oneLine). */
   homeLine?: string;
   kind: BuildKind;
-  group: 'systems' | 'evals' | 'contributions';
+  group: 'systems' | 'evals' | 'contributions' | 'guarded';
   /** Legend tag on eval rows: [judged] / [counted] / [null] (R-1 definitions). */
   tag?: string;
   doing?: string;
@@ -856,6 +866,7 @@ export const builds = {
     { label: 'Eval harnesses', href: '#evals' },
     { label: 'Method', href: '#method' },
     { label: 'Contributions', href: '#contributions' },
+    { label: 'Guarded automation', href: '#guarded' },
     { label: 'Shipping numbers', href: '#shipping' },
   ],
   columns: { n: '#', build: 'Build', guarded: 'Guarded', measured: 'Measured', shipped: 'Shipped' },
@@ -864,7 +875,8 @@ export const builds = {
     evals: { mark: '§2', label: 'Eval harnesses', note: 'six harnesses', anchorId: 'evals' },
     method: { mark: '§3', label: 'Method', note: 'three of the six, compared', anchorId: 'method' },
     contributions: { mark: '§4', label: 'Contributions', note: "pull requests to other people's tooling", anchorId: 'contributions' },
-    shipping: { mark: '§5', label: 'Shipping numbers', note: 'since 10 Nov 2026', anchorId: 'shipping' },
+    guarded: { mark: '§5', label: 'Guarded automation', note: 'the system where code decides', anchorId: 'guarded' },
+    shipping: { mark: '§6', label: 'Shipping numbers', note: 'since 10 Nov 2026', anchorId: 'shipping' },
   },
   evalsWhy: 'Why this matters: a harness is how a step earns the right to run without a person.',
   /** Builds that shipped before ship dates were tracked (10 Nov 2026): "Shipped <when> (before ship-date tracking)". */
@@ -891,27 +903,33 @@ export const builds = {
 
 export const buildsLedger: BuildEntry[] = [
   {
-    id: 'tradeframe',
-    name: 'TradeFrame',
-    oneLine: 'A personal trading system where an AI judgment layer proposes trades and a deterministic layer decides what may run.',
-    homeLine: 'AI proposes trades; deterministic code decides what runs.',
-    kind: 'guarded automation',
+    id: 'order-in-the-court',
+    name: 'Order in the Court',
+    oneLine:
+      'A five-minute courtroom game in the browser. An AI assistant has passed every check and still given a wrong answer; you have one recess to find out why. The case is invented, and the system behind it was really run and recorded.',
+    homeLine: 'A five-minute game about an AI that passes every check.',
+    kind: 'workflow',
     group: 'systems',
-    tag: '[guarded automation]',
+    // The ledger has no 'game' kind and adding one is a design-system change, so this is filed under the nearest kind: the
+    // document-and-answer pipeline behind the game is a workflow. It is not an eval harness (that would change "six
+    // eval harnesses" on other pages), and it is not guarded automation: nothing in it acts on anyone's behalf.
     guarded:
-      'Hard rails and breachable bands; a kill switch per book that can stop new risk but never exits or stops; a person confirms each US order; India orders run only after dry-run validation.',
-    traced: 'Every decision is scored against a do-nothing baseline.',
-    measured: { headline: 'Every decision is scored against a do-nothing baseline; returns are reported net of all costs.' },
-    figure: { kind: 'flow' },
-    shippedBeforeLedger: 'Aug 2026',
-    stack: ['Python'],
+      'The pipeline that made the recordings checks the facts the story rests on after the first two runs and stops if one is false. The game itself acts on nothing: it only shows what was recorded.',
+    // No number: the game's nightly suite (49 of 50 under the current reader, 50 of 50 under the earlier one) is a property of
+    // the fictional system inside the game, not a measurement of my work, so it is not shown here. The row says why instead.
+    measured: {
+      headline:
+        'No number. This is a game, not a measurement. What it shows was recorded from a real run on 11 Dec 2026 over an invented case and 312 invented contracts; those results describe the invented system, not my work.',
+    },
+    // shippedOn is the date the build went live. The game is not live yet: set it to the publish date when merging.
+    shippedOn: '11 Dec 2026',
+    stack: ['React', 'Node'],
     links: [
-      { label: 'Repo →', href: 'https://github.com/zoeb-nomi/tradeframe' },
-      { label: 'Guide →', href: 'https://zoeb-nomi.github.io/tradeframe/' },
+      { label: 'Page →', href: '/order-in-the-court/' },
+      { label: 'How I made this →', href: '/order-in-the-court/how-i-made-it/' },
     ],
-    primary: { label: 'Read the guide →', href: 'https://zoeb-nomi.github.io/tradeframe/' },
-    claims: ['P05'],
-    compact: true,
+    primary: { label: 'Play the game →', href: '/order-in-the-court/' },
+    claims: [],
   },
   {
     id: 'zoebnomi-mcp',
@@ -939,32 +957,113 @@ export const buildsLedger: BuildEntry[] = [
     compact: true,
   },
   {
-    id: 'nothing-errored',
-    name: 'Nothing Errored',
-    oneLine: 'A SQL mystery about an AI support agent with a perfect console, and two recorded measurements of how three Claude models did on its logs.',
-    homeLine: 'A SQL mystery, and what three Claude models found in its logs.',
+    id: 'gst-tax-mcp',
+    name: 'gst-tax-mcp',
+    oneLine:
+      'An MCP server with nine deterministic GST tools (applicability, HSN and SAC rates, liability, ITC reconciliation, filing deadlines, GSTR-1 summary, e-invoice validation, income-tax crossover checks), and an agent that loads them over MCP.',
+    homeLine: 'Nine deterministic GST tools any agent can call.',
+    kind: 'MCP server',
+    group: 'systems',
+    guarded:
+      'The tools run over Python rule tables with 33 unit tests. By design they make no portal calls, file nothing and hold no model.',
+    measured: {
+      lead: '47 of 47',
+      headline:
+        'On a sourced eval the tools scored 47 of 47, every answer cited. Claude Haiku from memory scored 33 of the first 40; the 7 newest cases were not run for it.',
+      denominator: '47 cases',
+    },
+    // shippedOn is the date of the README and PRD the facts bank cites (13 Nov 2026); no planned date was recorded.
+    shippedOn: '13 Nov 2026',
+    stack: ['Python', 'LangGraph'],
+    links: [{ label: 'Repo →', href: 'https://github.com/zoeb-nomi/gst-tax-mcp' }],
+    primary: { label: 'Read the repo →', href: 'https://github.com/zoeb-nomi/gst-tax-mcp' },
+    claims: [],
+    compact: true,
+  },
+  {
+    id: 'tradeframe',
+    name: 'TradeFrame',
+    oneLine: 'A personal trading system where an AI judgment layer proposes trades and a deterministic layer decides what may run.',
+    homeLine: 'AI proposes trades; deterministic code decides what runs.',
+    kind: 'guarded automation',
+    group: 'guarded',
+    tag: '[guarded automation]',
+    guarded:
+      'Hard rails and breachable bands; a kill switch per book that can stop new risk but never exits or stops; a person confirms each US order; India orders run only after dry-run validation.',
+    traced: 'Every decision is scored against a do-nothing baseline.',
+    measured: { headline: 'Every decision is scored against a do-nothing baseline; returns are reported net of all costs.' },
+    figure: { kind: 'flow' },
+    shippedBeforeLedger: 'Aug 2026',
+    stack: ['Python'],
+    links: [
+      { label: 'Repo →', href: 'https://github.com/zoeb-nomi/tradeframe' },
+      { label: 'Guide →', href: 'https://zoeb-nomi.github.io/tradeframe/' },
+    ],
+    primary: { label: 'Read the guide →', href: 'https://zoeb-nomi.github.io/tradeframe/' },
+    claims: ['P05'],
+    compact: true,
+  },
+  {
+    id: 'mirror-eval',
+    name: 'mirror-eval',
+    oneLine: 'A harness that measures what four AI search engines say about a person, twice.',
+    kind: 'eval harness',
+    group: 'evals',
+    tag: '[null]',
+    guarded: 'n/a: measurement only',
+    measured: {
+      lead: '13 → 63',
+      headline:
+        '332 probes per wave. Perplexity cited the canonical site on 13 → 63 of 63 search probes; Claude 0 → 0. LLM judges matched blind human labels on 3/40 and 12/40, so the taxonomy is reported as bands.',
+      denominator: '63 search probes',
+      scorerCheck: 'judges 3/40 and 12/40, so bands only',
+    },
+    figure: { kind: 'dumbbell', min: 0, max: 63, from: 13, to: 63, fromLabel: '13', toLabel: '63', minLabel: '0', maxLabel: '63' },
+    shippedBeforeLedger: 'Sep 2026',
+    stack: ['Python'],
+    links: [
+      { label: 'Case study →', href: '/mirror-eval/' },
+      { label: 'Repo →', href: 'https://github.com/zoeb-nomi/mirror-eval' },
+      { label: 'Release v1.0 →', href: 'https://github.com/zoeb-nomi/mirror-eval/releases/tag/v1.0' },
+    ],
+    primary: { label: 'Case study →', href: '/mirror-eval/' },
+    claims: ['P02'],
+  },
+  {
+    id: 'screener-eval',
+    name: 'screener-eval',
+    oneLine: 'A paired, repeated test of what an LLM résumé screener actually rewards.',
+    homeLine: 'What an LLM résumé screener actually rewards.',
     kind: 'eval harness',
     group: 'evals',
     tag: '[counted]',
-    // The ledger has no 'game' kind and adding one is a design-system change, so this is filed under the nearest kind.
-    // The answers are fixed sets of ids checked by a script. There is no judge, so there is no scorer to validate.
-    guarded: 'n/a: measurement only. Listed as an eval harness because the ledger has no game kind; the page itself is a game plus two measurements.',
+    guarded: 'n/a: measurement only',
     measured: {
-      lead: '15 of 15',
+      lead: '22 points',
       headline:
-        'Given the logs and no case, 15 of 15 runs across three Claude models submitted at least one id from each of the four kinds of failure; 5 runs per model, synthetic logs. Predictions were written before each measurement: 4 of 9 held, 5 did not.',
-      denominator: '15 runs',
+        '885 calls over 21 postings, 2 screeners, 5 repeats. Employer swaps and deleted links moved the score about a point or less; which screener read it moved it 22 points.',
+      denominator: '885 calls',
     },
-    // shippedOn is the date the build went live. The page is not live yet: set it to the publish date when merging.
-    shippedOn: '6 Dec 2026',
-    stack: ['Python', 'JavaScript'],
+    figure: {
+      kind: 'bars',
+      max: 25,
+      unit: 'points',
+      bars: [
+        { label: 'employer swap', value: 1.14, display: '≤1.14' },
+        { label: 'links deleted', value: 0.9, display: '≤0.90' },
+        { label: 'which screener', value: 22.3, display: '22.3', mark: true },
+      ],
+    },
+    // Repo first commit and v1.0 tag: 11 Sep 2026 (CP said Oct; corrected).
+    shippedBeforeLedger: 'Sep 2026',
+    stack: ['Python'],
     links: [
-      { label: 'Page →', href: '/nothing-errored/' },
-      { label: 'Play →', href: NOTHING_ERRORED.play },
-      { label: 'Repo →', href: NOTHING_ERRORED.repo },
+      { label: 'Case study →', href: '/screener-eval/' },
+      { label: 'Repo →', href: 'https://github.com/zoeb-nomi/screener-eval' },
     ],
-    primary: { label: 'Read the page →', href: '/nothing-errored/' },
-    claims: [],
+    primary: { label: 'Case study →', href: '/screener-eval/' },
+    claims: ['P03'],
+    compact: true,
   },
   {
     id: 'cheap-tier-legal-tax-hr',
@@ -1021,68 +1120,6 @@ export const buildsLedger: BuildEntry[] = [
     compact: true,
   },
   {
-    id: 'screener-eval',
-    name: 'screener-eval',
-    oneLine: 'A paired, repeated test of what an LLM résumé screener actually rewards.',
-    homeLine: 'What an LLM résumé screener actually rewards.',
-    kind: 'eval harness',
-    group: 'evals',
-    tag: '[counted]',
-    guarded: 'n/a: measurement only',
-    measured: {
-      lead: '22 points',
-      headline:
-        '885 calls over 21 postings, 2 screeners, 5 repeats. Employer swaps and deleted links moved the score about a point or less; which screener read it moved it 22 points.',
-      denominator: '885 calls',
-    },
-    figure: {
-      kind: 'bars',
-      max: 25,
-      unit: 'points',
-      bars: [
-        { label: 'employer swap', value: 1.14, display: '≤1.14' },
-        { label: 'links deleted', value: 0.9, display: '≤0.90' },
-        { label: 'which screener', value: 22.3, display: '22.3', mark: true },
-      ],
-    },
-    // Repo first commit and v1.0 tag: 11 Sep 2026 (CP said Oct; corrected).
-    shippedBeforeLedger: 'Sep 2026',
-    stack: ['Python'],
-    links: [
-      { label: 'Case study →', href: '/screener-eval/' },
-      { label: 'Repo →', href: 'https://github.com/zoeb-nomi/screener-eval' },
-    ],
-    primary: { label: 'Case study →', href: '/screener-eval/' },
-    claims: ['P03'],
-    compact: true,
-  },
-  {
-    id: 'mirror-eval',
-    name: 'mirror-eval',
-    oneLine: 'A harness that measures what four AI search engines say about a person, twice.',
-    kind: 'eval harness',
-    group: 'evals',
-    tag: '[null]',
-    guarded: 'n/a: measurement only',
-    measured: {
-      lead: '13 → 63',
-      headline:
-        '332 probes per wave. Perplexity cited the canonical site on 13 → 63 of 63 search probes; Claude 0 → 0. LLM judges matched blind human labels on 3/40 and 12/40, so the taxonomy is reported as bands.',
-      denominator: '63 search probes',
-      scorerCheck: 'judges 3/40 and 12/40, so bands only',
-    },
-    figure: { kind: 'dumbbell', min: 0, max: 63, from: 13, to: 63, fromLabel: '13', toLabel: '63', minLabel: '0', maxLabel: '63' },
-    shippedBeforeLedger: 'Sep 2026',
-    stack: ['Python'],
-    links: [
-      { label: 'Case study →', href: '/mirror-eval/' },
-      { label: 'Repo →', href: 'https://github.com/zoeb-nomi/mirror-eval' },
-      { label: 'Release v1.0 →', href: 'https://github.com/zoeb-nomi/mirror-eval/releases/tag/v1.0' },
-    ],
-    primary: { label: 'Case study →', href: '/mirror-eval/' },
-    claims: ['P02'],
-  },
-  {
     id: 'decisions-api-legal-quiz',
     name: 'decisions-api-legal-quiz',
     oneLine: "544 LegalBench questions through OpenAI's Decisions API, to see if any confidence level makes checking safe to skip.",
@@ -1100,6 +1137,34 @@ export const buildsLedger: BuildEntry[] = [
     ],
     primary: { label: 'Read the essay →', href: '/writing/decisions-api-legal-quiz/' },
     claims: ['P08'],
+  },
+  {
+    id: 'nothing-errored',
+    name: 'Nothing Errored',
+    oneLine: 'A SQL mystery about an AI support agent with a perfect console, and two recorded measurements of how three Claude models did on its logs.',
+    homeLine: 'A SQL mystery, and what three Claude models found in its logs.',
+    kind: 'eval harness',
+    group: 'evals',
+    tag: '[counted]',
+    // The ledger has no 'game' kind and adding one is a design-system change, so this is filed under the nearest kind.
+    // The answers are fixed sets of ids checked by a script. There is no judge, so there is no scorer to validate.
+    guarded: 'n/a: measurement only. Listed as an eval harness because the ledger has no game kind; the page itself is a game plus two measurements.',
+    measured: {
+      lead: '15 of 15',
+      headline:
+        'Given the logs and no case, 15 of 15 runs across three Claude models submitted at least one id from each of the four kinds of failure; 5 runs per model, synthetic logs. Predictions were written before each measurement: 4 of 9 held, 5 did not.',
+      denominator: '15 runs',
+    },
+    // shippedOn is the date the build went live. The page is not live yet: set it to the publish date when merging.
+    shippedOn: '6 Dec 2026',
+    stack: ['Python', 'JavaScript'],
+    links: [
+      { label: 'Page →', href: '/nothing-errored/' },
+      { label: 'Play →', href: NOTHING_ERRORED.play },
+      { label: 'Repo →', href: NOTHING_ERRORED.repo },
+    ],
+    primary: { label: 'Read the page →', href: '/nothing-errored/' },
+    claims: [],
   },
   {
     id: 'taxcalcbench-pr-157',
@@ -1205,11 +1270,12 @@ export const pipelineBuilds = {
   untracked: 'before ship-date tracking',
   noPlan: 'live · no planned date recorded',
   stats: [
-    { v: '8', u: 'builds', s: '1 system · 1 MCP server · 6 eval harnesses' },
+    { v: '10', u: 'builds', s: '1 guarded system · 2 MCP servers · 1 game · 6 eval harnesses' },
     { v: '2', u: 'open pull requests', s: 'TaxCalcBench · eyecite' },
     { v: '12', u: 'items shipped by my agents', s: 'since 10 Nov 2026' },
   ],
-  systems: { kicker: '§1 Systems', h2: 'Who decides what runs.', sub: 'Guarded automation and an MCP server' },
+  systems: { kicker: '§1 Systems', h2: 'Things you can call or play.', sub: 'MCP servers and a game' },
+  guarded: { kicker: '§5 Guarded automation', h2: 'Who decides what runs.', sub: 'AI proposes, code decides' },
   harnesses: {
     kicker: '§2 Eval harnesses',
     h2: 'How a step earns the right to run.',
@@ -1222,7 +1288,7 @@ export const pipelineBuilds = {
   method: { kicker: '§3 Method', h2: 'Three harnesses, one method.' },
   contributions: { kicker: '§4 Contributions', h2: "Pull requests to other people's tooling." },
   shipping: {
-    kicker: '§5 Shipping numbers · since 10 Nov 2026',
+    kicker: '§6 Shipping numbers · since 10 Nov 2026',
     h2: 'What my agents shipped, counted.',
     sub: 'Every item: an acceptance line and a due date at filing',
     hud: [
@@ -1291,6 +1357,8 @@ export const pipelineBuilds = {
   },
   rows: {
     tradeframe: { bv: 'AI proposes · code decides' },
+    'order-in-the-court': { bv: 'A five-minute game' },
+    'gst-tax-mcp': { bv: '47 of 47 cited' },
     'zoebnomi-mcp': {
       bv: '10 of 10 caught',
       big: '10 of 10',
@@ -5046,6 +5114,227 @@ export const notFound = {
 };
 
 // ---------------------------------------------------------------------------
+// /order-in-the-court/ and /order-in-the-court/how-i-made-it/ (11 Dec 2026): a five-minute courtroom game, played in
+// place, and the page that says how it was made. The game itself is a separate bundle loaded on a click from
+// public/order-in-the-court/app/; every word the game shows lives in that bundle. These strings are the pages around it.
+// The libraries, models and counts on the second page are read from src/data/game-libraries.json (generated by
+// scripts/game/libraries.mjs from the game's own package files and manifest), never typed here.
+// ---------------------------------------------------------------------------
+
+export const orderInTheCourtPage = {
+  kick: 'A game',
+  h1: 'Order in the Court',
+  line: 'One recess. Find what your AI got wrong.',
+  play: 'Play',
+  tour: 'Take the guided tour',
+  arrow: '→',
+  meta: 'Five minutes · Sound on · Best on a laptop',
+  /** The poster files: the court's own poster script's output (poster-1600x900.webp, poster-800x450.webp), the doors in the site's look. */
+  poster: {
+    src: '/order-in-the-court/poster/poster',
+    width: 1600,
+    height: 900,
+    alt: 'The courtroom doors in the dark, with one beam of light across them.',
+  },
+  stageLabel: 'The game',
+  status: {
+    idle: 'Nothing loads until you press Play.',
+    loading: 'Loading the game.',
+    slow: 'Still loading. The story is below if you would rather read it.',
+    mounted: 'The game is running.',
+    closed: 'The game was closed.',
+    failed: 'The game did not load. The story is below, and you can press Play to try again.',
+  },
+  phone: 'This game is for a laptop. The whole story is below.',
+  noscript: 'The game needs JavaScript. The whole story is below.',
+  story: {
+    kick: 'The story',
+    h2: 'What happens, in words',
+    paras: [
+      "Saltmarsh Logistics is suing Marrick Freight Systems. Both are invented. Customer shipment records leaked through Marrick's platform, and Saltmarsh is claiming seven times the yearly fees. Marrick says its liability is capped at twelve months' fees by Amendment 2 to the contract, signed in February.",
+      "You are Saltmarsh's lawyer, and you walk in sure of yourself. That morning you asked your firm's AI assistant what amendments the contract has. It searched, found one, a change to payment dates, and said so. You tell the court there is no Amendment 2. The judge tells you that you are out of line, announces a five-minute recess and walks out.",
+      'You stay at your table and open your laptop. You ask the assistant where you went wrong. It checks its own answer, passes every check and says it cannot find a mistake. Behind that answer is an inspector: the steps the assistant took, the passages it found, the documents it was given, the index, the tables behind the product, the checks, the model and the connectors. Something in there is wrong, and nothing is red. You have five minutes and three hearts, and a wrong flag costs a heart.',
+      'Then the judge walks back in.',
+    ],
+    answer: {
+      summary: 'Read the ending instead of playing it',
+      paras: [
+        'Amendment 2 came back from signing as a scan, a photograph of three pages. The system accepted it and showed it as Indexed, with a green tick. But the step that reads text found nothing to read, reported success anyway, and the search index holds nothing from the document. When you asked that morning, the assistant searched what it had, found Amendment 1 and answered correctly from it.',
+        'Every check on the answer compares it with the passages that were retrieved, and the answer matches them. No check asks whether a document in the file was never read. A person can read a scan. Paragraph 2 caps liability at twelve months of fees, and that is where the other side stopped reading. Paragraph 3 says the cap does not apply to a breach of the data protection clause. This was one, so the motion is denied.',
+        'The game ends by turning what you found into a check that runs every time: every document in a matter must have text in the index.',
+      ],
+    },
+    real:
+      'The case is invented. Its documents are real PDFs, and a small document-and-answer system was run over them on 11 December 2026. What it did is recorded, and the inspector shows that record.',
+  },
+  counts:
+    'This site counts visits with two analytics scripts. The game adds three events made of whole numbers only: started, won and lost, with the seconds taken and the hearts left. A name you type never leaves your browser.',
+  links: [
+    { bn: 'How I made this', bk: 'The idea, the system, every open source project and tool', bv: 'Read the page', href: '/order-in-the-court/how-i-made-it/' },
+    { bn: 'Open source notices', bk: 'Licences of everything the game loads', bv: 'THIRD_PARTY_NOTICES.txt', href: '/order-in-the-court/THIRD_PARTY_NOTICES.txt' },
+  ],
+};
+
+/** The credits: ElevenLabs stock voices as picked on 11 Dec 2026. Check against the final voice run before this ships. */
+export const orderInTheCourtCredits = {
+  voices: [
+    { role: 'The clerk', voice: 'Matilda' },
+    { role: 'The judge', voice: 'Adam' },
+    { role: "Marrick's counsel", voice: 'Roger' },
+    { role: 'You, as Harvey', voice: 'Liam' },
+    { role: 'You, as Saul', voice: 'Chris' },
+    { role: 'You, as yourself (woman)', voice: 'Sarah' },
+    { role: 'You, as yourself (man)', voice: 'Will' },
+  ],
+};
+
+export const orderInTheCourtHowPage = {
+  kick: 'How I made this',
+  h1: 'How I made Order in the Court',
+  find: 'A five-minute game about an AI assistant that passes every check and is still wrong. This page says what is in it, what runs live in your browser, what was recorded from a real run and what was written by hand.',
+  ctaPlay: { label: 'Play the game', href: '/order-in-the-court/' },
+  idea: {
+    kick: 'The idea',
+    h2: 'An AI that passes its own checks',
+    dek: 'Most AI failures are not an error on a screen.',
+    paras: [
+      "The assistant answers, every check goes green, and the answer is still wrong because something upstream never happened. A product manager's job is to know where to look when nothing is red.",
+      'The game makes you do that. You are a lawyer, the AI you trusted has just embarrassed you in court, and you have one recess to find out why. The assistant passes all of its own checks. The cause sits in the part nobody checked: a signed amendment was uploaded as a scan, the step that reads text found zero characters in it, and the system still called it indexed. The model did nothing wrong. The pipeline that feeds it did.',
+      'A courtroom suits it because the stakes are easy to feel and a recess is a natural pause. The clock only runs while you can act. Three hearts stand for your credibility, and a wrong flag costs one.',
+      'Three decisions shaped the rest. The hidden answer is something no check measured. The fix is a person doing what the machine could not, which is reading a scan. And the game ends by turning what you found into a check that runs every time.',
+    ],
+  },
+  frames: {
+    kick: 'The frames',
+    h2: 'Six stills from the build',
+    dek: 'These are screenshots of the game as built on 11 December 2026, not drawings. Some of it will change before it is final.',
+    items: [
+      { id: 'doors', title: 'The doors', alt: 'Two courtroom doors in the dark, with one beam of light across them.', t: "The start screen is the game's own room, drawn in this site's graphite look, with one beam of light." },
+      { id: 'court', title: 'Court is in session', alt: 'A 3D courtroom seen from the public gallery: the judge at the bench, two lawyers, rows of onlookers.', t: "Marrick's counsel quotes Amendment 2. You tell the court there is no such thing." },
+      { id: 'judge-dark', title: 'The judge tells you off', alt: 'The judge, lit alone in a dark room, looking straight ahead.', t: 'The room goes dark while the judge tells you that you are out of line, and comes back to warm at the gavel.' },
+      { id: 'map', title: 'The map of an answer', alt: 'The laptop screen: a chat on the left, and across the top the steps of the answer from Question to Answer, none of them red.', t: "On the laptop, the assistant's answer is laid out as a path of steps. It has already passed its own checks." },
+      { id: 'first-red', title: 'The first red', alt: 'The laptop screen showing the Index table, with one row, Amendment 2, marked red: three pages, zero characters.', t: 'One row says Indexed, three pages, zero characters. It turns red only when you flag it.' },
+      { id: 'ruling', title: 'The ruling', alt: 'The courtroom with confetti falling and the gallery on its feet.', t: 'You read what the machine could not. The motion is denied.' },
+    ],
+  },
+  system: {
+    kick: 'The system',
+    h2: 'Two halves and a shell',
+    dek: 'One half ran once, offline, on one Mac. The other runs in your browser. A thin shell joins the courtroom to the laptop.',
+    fig: {
+      no: 'Fig. 1',
+      title: 'How the parts connect',
+      foot: ['Red marks the one thing that crosses from the offline half to your browser: recorded files.', 'Nothing here is drawn from code the game shows; the game shows no code.'],
+      aria:
+        'A diagram. On the left, the offline half: documents, then reading and indexing, then recorded answers and checks, ending in files. On the right, the half in your browser: the shell in the middle, joined to the courtroom and to the laptop. The recorded files feed the laptop.',
+      offline: 'Offline, once, on one Mac',
+      browser: 'In your browser, after Play',
+      steps: [
+        { h: 'Documents', t: 'Real PDFs, some of them scans' },
+        { h: 'Read and index', t: 'Chunks, vectors, search index' },
+        { h: 'Ask and check', t: 'Five runs, five checks, a suite' },
+        { h: 'Files', t: 'Database, index, recorded runs' },
+      ],
+      shell: { h: 'The shell', t: 'Clock, hearts, scenes, sound' },
+      court: { h: 'The courtroom', t: 'A 3D scene' },
+      laptop: { h: 'The laptop', t: 'Inspector, a real database' },
+      draws: 'Each part draws what the shell says',
+      sends: 'and sends back what you did.',
+      recorded: 'recorded files',
+    },
+    words: [
+      { h: 'Offline.', t: 'A pipeline makes the invented case: documents as real PDFs, some of them photographs of text. It reads each one, cuts it into chunks, turns the chunks into vectors and builds a search index. Then it asks the assistant the story\'s questions in the story\'s order and records what happened at every step. What comes out is files: a database, a search index and the recorded runs.' },
+      { h: 'In your browser.', t: 'The laptop is a React app over those files. The database is a real SQL database that the query box runs against. The search is a real search index you can run again. The courtroom is a 3D scene. Nothing of this loads until you press Play.' },
+      { h: 'The shell.', t: 'A small state machine holds the whole game: the clock, the hearts and which scene you are in. The courtroom and the laptop do not know about each other. Each draws what the shell tells it and sends back what you did. The clock runs only while you can act, never during a spoken line and never while a confirm box is open.' },
+      { h: 'One change to this site.', t: "The game's path gets its own security header, which allows a compiled module (the database) to run and widens nothing else. Every other page keeps the header it had." },
+    ],
+  },
+  marks: {
+    kick: 'Live, recorded, authored',
+    h2: 'What you are looking at',
+    dek: 'Every part of every panel in the game carries one of three marks.',
+    defs: [
+      { b: 'Live', t: ' means your browser computed it just now: the SQL box runs your query on a real database, Run this search again runs the real search index, Check again re-runs a rule, and a document preview is drawn from the real file.' },
+      { b: 'Recorded', t: ' means it is the output of a real run of the pipeline, with its date: the answers, scores, seconds, token counts and pass or fail marks. Every recorded part says it was recorded on 11 December 2026.' },
+      { b: 'Authored', t: ' means a person wrote it as part of the story: the dates and times inside the case, the prices that turn recorded seconds into costs, the people, and everything said in court.' },
+    ],
+    connectors: 'The Connectors panel shows recorded records shaped like MCP tool calls. No MCP server runs in your browser.',
+    table: {
+      caption: 'Parts of each panel, by mark',
+      columns: ['Panel', 'Live', 'Recorded', 'Authored'],
+      total: 'All panels',
+    },
+  },
+  pipeline: {
+    kick: 'The pipeline',
+    h2: 'Built for the game',
+    dek: 'The document pipeline was built for this game. It is not an existing product pointed at an invented case.',
+    paras: [
+      'It was built so that what the inspector shows is what a system like this really did, not a mock-up of one. The case is invented. Everything after that is recorded: the readings, the chunks, the answers, the checks, the traces.',
+    ],
+    facts: (f: { documents: number; matters: number; documentsWithoutText: number; suiteCases: number; suitePassedBefore: number; suitePassedAfter: number }) =>
+      `${f.documents} documents for ${f.matters} clients were made and read. ${f.documentsWithoutText} of them came out of the reader with no text, all of them scans. The nightly suite of ${f.suiteCases} questions, all about documents from before 10 February, scored ${f.suitePassedBefore} of ${f.suiteCases} under the old reader and ${f.suitePassedAfter} of ${f.suiteCases} under the new one. None of its questions is about a document that came in after the change.`,
+    stages: {
+      caption: 'The six stages, each one command',
+      columns: ['Stage', 'What it does', 'Needs a model'],
+      rows: [
+        ['1 Documents', 'Makes the case documents as real PDFs, Amendment 2 as a scan with no text inside, and the other contracts of the workspace.', 'No'],
+        ['2 Read and index', 'Reads every document under the version of the reader in force on its upload date, splits the text, makes vectors, builds a search index. Records the seconds each read took.', 'No'],
+        ['3 The five runs', 'Asks the assistant the case questions in order, checks the facts the story rests on, and stops if one is false.', 'Yes'],
+        ['4 The nightly suite', 'Runs 50 questions with expected answers through the same answer function, under the old and the new reader.', 'Yes'],
+        ['5 Connector records', 'Writes the small record sets the connectors serve, from the case files.', 'No'],
+        ['6 Write the outputs', 'Builds the files the game reads and a manifest of what was recorded.', 'No'],
+      ],
+    },
+  },
+  open: {
+    kick: 'Open source',
+    h2: 'Every project it stands on',
+    dek: (total: number) =>
+      `${total} projects, read from the real package files of the game and its pipeline, with the licence each one states. A script builds this list from those files and fails if one is missing, so it cannot drift: every project here is a real dependency, and every direct dependency is here.`,
+    caption: (group: string, n: number) => `${group} (${n})`,
+    groups: {
+      browser: { cap: 'In your browser: the game, the laptop and the courtroom', note: 'These reach your browser when you press Play.' },
+      pipeline: { cap: 'In the offline pipeline', note: 'These ran once on one Mac and are not sent to you.' },
+      tools: { cap: 'Build and test tools', note: 'These build and test the game. None reaches your browser.' },
+    },
+    columns: ['Project', 'Version', 'Licence', 'What it does here'],
+    typesName: '@types packages',
+    notesLead: 'The full notices, with every licence text:',
+    notesLink: { label: 'THIRD_PARTY_NOTICES.txt', href: '/order-in-the-court/THIRD_PARTY_NOTICES.txt' },
+    notFree: 'GSAP is free to use under its own licence but is not open source. The site already uses it. axe-core, the accessibility checker, is MPL-2.0, which is allowed for tools that never reach a visitor.',
+    rule: 'Where our own code is more than a join, it is a rule and not a library: the router that picks the small or the large model, the cache line, the citation parser and the confidence figure.',
+  },
+  tools: {
+    kick: 'Tools and models',
+    h2: 'What made the voices and the answers',
+    dek: 'Models are named by the ids the pipeline recorded.',
+    tools: {
+      caption: 'Outside tools',
+      columns: ['Tool', 'What it did'],
+      rows: [
+        ['ElevenLabs', 'The voices, the music and the sound effects, all generated on a paid plan, which includes the licence to publish them.'],
+        ['OpenRouter', 'The route to the models that answered and judged. About seven US cents of model calls in all, trial calls included.'],
+      ],
+    },
+    models: {
+      caption: 'Models the pipeline called',
+      columns: ['Job', 'Model id', 'Where it ran'],
+    },
+    recordedLead: 'Recorded on',
+  },
+  credits: {
+    kick: 'Credits',
+    h2: 'Voices and sound',
+    dek: 'Every voice in the game is synthetic.',
+    voices: { caption: 'Voices: ElevenLabs stock voices', columns: ['Role', 'Voice'] },
+    sound: 'The music, the effects and the room sound were generated with ElevenLabs from a written description of the mood. None of it copies a known piece.',
+    names: 'The names Harvey and Saul are used as character names. The figures are our own, and neither the figures nor the voices are meant to be the actors.',
+  },
+  back: { label: 'Back to the game', href: '/order-in-the-court/' },
+};
+
+// ---------------------------------------------------------------------------
 // Notes: page chrome for /notes/ and /notes/<slug>/. The notes themselves are in notes.ts.
 // ---------------------------------------------------------------------------
 
@@ -5352,6 +5641,8 @@ export const llmsTxt = `# Zoeb Nomi
 - mirror-eval case study: https://www.zoebnomi.com/mirror-eval/
 - screener-eval case study: https://www.zoebnomi.com/screener-eval/
 - Nothing Errored case study (a SQL mystery and two measurements of Claude models on its logs): https://www.zoebnomi.com/nothing-errored/
+- Order in the Court (a five-minute courtroom game in the browser about an AI assistant that passes every check and is still wrong): https://www.zoebnomi.com/order-in-the-court/
+- How I made Order in the Court (the idea, the system, what is live, recorded and authored, every open source project and tool): https://www.zoebnomi.com/order-in-the-court/how-i-made-it/
 - MCP server (zoebnomi-mcp: endpoint, tools, examples and eval): https://www.zoebnomi.com/mcp/
 - About (who he is, and the employment record at #record): https://www.zoebnomi.com/about/
 - Writing (essays; notes, one counted finding each, at #notes): https://www.zoebnomi.com/writing/
@@ -5391,6 +5682,8 @@ export const ogCards = {
     { id: 'crosssource', title: 'CrossSource', sub: 'Open benchmark for legal-RAG citation accuracy.', num: { value: '0.981 → 0.994', caption: 'citation precision · n = 25' } },
     { id: 'mirror-eval', title: 'mirror-eval', sub: 'What AI search says about a person, measured twice.', num: { value: '13 → 63', caption: 'Perplexity · Claude 0 → 0' } },
     { id: 'nothing-errored', title: 'Nothing Errored', sub: 'A SQL mystery about an AI agent with a perfect console.', num: { value: '15 of 15', caption: 'runs · at least one id per kind' } },
+    { id: 'order-in-the-court', title: 'Order in the Court', sub: 'A five-minute courtroom game about an AI that passes every check.' },
+    { id: 'order-in-the-court-how', title: 'How I made Order in the Court', sub: 'The idea, the system, what is live and what was recorded.' },
     { id: 'mcp', title: 'zoebnomi-mcp', sub: 'A free citation check any agent can call.', num: { value: '10 of 10', caption: 'wrong-document citations · n = 50' } },
     { id: 'screener-eval', title: 'screener-eval', sub: 'What LLM résumé screeners reward, counted 885 times.', num: { value: '22.3', caption: 'points: which screener read it' } },
     { id: 'writing', title: 'Writing', sub: 'Essays on building and checking AI systems, each with its data and code.' },

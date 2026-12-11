@@ -1,0 +1,83 @@
+---
+// The system as a diagram drawn as code (an SVG), in the site's style: the offline pipeline on one side, the game in the
+// browser on the other, the shell between the court and the laptop. Two drawings so the text stays readable: a wide one
+// (900px and up) and a narrow one (under that), swapped by CSS. Labels from `orderInTheCourtHowPage.system.fig` in
+// src/data/copy.ts. One red line: the recorded files that cross from the offline half to the laptop.
+// Colour from roles only (src/styles/order-in-the-court.css). Component notes: design/components/SystemDiagram.md.
+import '../styles/order-in-the-court.css';
+import { orderInTheCourtHowPage as H } from '../data/copy';
+
+const f = H.system.fig;
+const [docs, index, ask, files] = f.steps;
+---
+
+<svg class="oitc-dia wide" viewBox="0 0 900 400" role="img" aria-label={f.aria} xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <marker id="oitc-a1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" class="tip"></path></marker>
+    <marker id="oitc-a2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" class="tip-pen"></path></marker>
+  </defs>
+  <!-- offline half -->
+  <rect class="zone" x="8" y="8" width="404" height="384"></rect>
+  <text class="cap" x="24" y="34" font-size="13">{f.offline}</text>
+  {[docs, index, ask, files].map((s, i) => (
+    <g>
+      <rect class="box" x="28" y={56 + i * 86} width="364" height="66"></rect>
+      <text class="h" x="44" y={84 + i * 86} font-size="16">{s.h}</text>
+      <text x="44" y={106 + i * 86} font-size="14">{s.t}</text>
+      {i < 3 && <path class="arrow" d={`M210 ${122 + i * 86} V${142 + i * 86}`} marker-end="url(#oitc-a1)"></path>}
+    </g>
+  ))}
+  <!-- the one red line: recorded files cross to the laptop -->
+  <path class="pen" d="M392 347 H758 V246" marker-end="url(#oitc-a2)"></path>
+  <text class="penlab" x="440" y="337" font-size="13">{f.recorded}</text>
+  <!-- browser half -->
+  <rect class="zone" x="428" y="8" width="464" height="384"></rect>
+  <text class="cap" x="444" y="34" font-size="13">{f.browser}</text>
+  <rect class="box" x="520" y="56" width="300" height="66"></rect>
+  <text class="h" x="536" y="84" font-size="16">{f.shell.h}</text>
+  <text x="536" y="106" font-size="13">{f.shell.t}</text>
+  <rect class="box" x="444" y="176" width="170" height="66"></rect>
+  <text class="h" x="458" y="204" font-size="16">{f.court.h}</text>
+  <text x="458" y="226" font-size="13">{f.court.t}</text>
+  <rect class="box" x="634" y="176" width="248" height="66"></rect>
+  <text class="h" x="648" y="204" font-size="16">{f.laptop.h}</text>
+  <text x="648" y="226" font-size="13">{f.laptop.t}</text>
+  <path class="arrow" d="M580 122 V150 H529 V176" marker-end="url(#oitc-a1)"></path>
+  <path class="arrow" d="M760 122 V150 H758 V176" marker-end="url(#oitc-a1)"></path>
+  <text x="448" y="276" font-size="13">{f.draws}</text>
+  <text x="448" y="296" font-size="13">{f.sends}</text>
+</svg>
+
+<svg class="oitc-dia narrow" viewBox="0 0 300 800" role="img" aria-label={f.aria} xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <marker id="oitc-b1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" class="tip"></path></marker>
+    <marker id="oitc-b2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" class="tip-pen"></path></marker>
+  </defs>
+  <rect class="zone" x="2" y="2" width="296" height="398"></rect>
+  <text class="cap" x="14" y="26" font-size="13">{f.offline}</text>
+  {[docs, index, ask, files].map((s, i) => (
+    <g>
+      <rect class="box" x="14" y={40 + i * 88} width="272" height="64"></rect>
+      <text class="h" x="26" y={67 + i * 88} font-size="16">{s.h}</text>
+      <text x="26" y={89 + i * 88} font-size="12">{s.t}</text>
+      {i < 3 && <path class="arrow" d={`M150 ${104 + i * 88} V${126 + i * 88}`} marker-end="url(#oitc-b1)"></path>}
+    </g>
+  ))}
+  <path class="pen" d="M150 368 V452" marker-end="url(#oitc-b2)"></path>
+  <text class="penlab" x="162" y="390" font-size="12">{f.recorded}</text>
+  <rect class="zone" x="2" y="412" width="296" height="386"></rect>
+  <text class="cap" x="14" y="438" font-size="13">{f.browser}</text>
+  <rect class="box" x="14" y="456" width="272" height="64"></rect>
+  <text class="h" x="26" y="483" font-size="16">{f.laptop.h}</text>
+  <text x="26" y="505" font-size="12">{f.laptop.t}</text>
+  <path class="arrow" d="M150 520 V560" marker-end="url(#oitc-b1)"></path>
+  <rect class="box" x="14" y="564" width="272" height="64"></rect>
+  <text class="h" x="26" y="591" font-size="16">{f.shell.h}</text>
+  <text x="26" y="613" font-size="12">{f.shell.t}</text>
+  <path class="arrow" d="M150 628 V668" marker-end="url(#oitc-b1)"></path>
+  <rect class="box" x="14" y="672" width="272" height="64"></rect>
+  <text class="h" x="26" y="699" font-size="16">{f.court.h}</text>
+  <text x="26" y="721" font-size="12">{f.court.t}</text>
+  <text x="150" y="764" font-size="12" text-anchor="middle">{f.draws}</text>
+  <text x="150" y="784" font-size="12" text-anchor="middle">{f.sends}</text>
+</svg>

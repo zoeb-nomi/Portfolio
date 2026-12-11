@@ -1,0 +1,101 @@
+/* The Pipeline, /order-in-the-court/ and /order-in-the-court/how-i-made-it/. Imported by those two pages (and by
+   src/components/GameStage.astro and SystemDiagram.astro, which they use). Values from design/tokens.css, colour roles only.
+   The game itself is a separate bundle with its own scoped stylesheet (every rule under .oitc); nothing here styles its inside.
+   Rules for the Game section: design/README.md section 14. */
+
+/* ---------- the head ---------- */
+.oitc-head{border-bottom:0}
+.oitc-ctas{margin-top:clamp(20px,3vh,32px);min-block-size:calc(var(--s-6) * 2)}
+.oitc-ctas[hidden]{display:none}
+.oitc-ctas-how{margin-top:clamp(20px,3vh,32px)}
+.oitc-meta{margin-top:var(--s-5)}
+.oitc-status{margin-top:var(--s-3);min-block-size:calc(var(--t-label-lg) * 1.5)}
+.oitc-note{margin-top:var(--s-5);max-width:var(--measure);font-size:var(--t-small);line-height:var(--lh-body);color:var(--color-text-body)}
+.oitc-phone{display:none}
+
+/* ---------- the stage: a full-width band in the page flow, never fixed (design/README.md section 14, "Stage") ---------- */
+.oitc-stage-sec{padding-top:clamp(24px,4vh,40px);padding-bottom:0}
+.oitc-stage{
+  position:relative;
+  z-index:var(--z-stage);
+  inline-size:100vw;
+  margin-inline:calc(50% - 50vw);
+  aspect-ratio:var(--stage-ratio);
+  min-block-size:var(--stage-min-h);
+  max-block-size:max(var(--stage-min-h), calc(100dvh - var(--header-h)));
+  background:var(--color-surface-sunk);
+  border-block:var(--line-hair);
+  overflow:hidden;
+}
+.oitc-stage:focus{outline:none}
+.oitc-poster,.oitc-poster img{display:block;inline-size:100%;block-size:100%}
+.oitc-poster img{object-fit:cover}
+.oitc-poster[hidden]{display:none}
+.oitc-host{position:absolute;inset:0;z-index:var(--z-stage-ui)}
+.oitc-host:empty{display:none}
+/* With no script the stage is a picture of a button that does nothing: leave it out, and say so. */
+html:not(.js) .oitc-stage-sec,html:not(.js) .oitc-ctas{display:none}
+.oitc-noscript{margin-top:var(--s-5);max-width:var(--measure);color:var(--color-text-body)}
+html.js .oitc-noscript{display:none}
+
+/* ---------- the story and the answer ---------- */
+.oitc-story .cs-body:first-of-type{margin-top:0}
+.oitc-answer{margin-top:clamp(28px,5vh,48px);max-width:var(--measure);border:var(--line-hair);background:var(--color-surface-sunk)}
+.oitc-answer summary{display:block;cursor:pointer;padding:var(--s-4) var(--s-5);font:500 var(--t-label-lg)/var(--lh-label) var(--font-data);letter-spacing:var(--track-caps);text-transform:uppercase;color:var(--color-text);list-style:none}
+.oitc-answer summary::-webkit-details-marker{display:none}
+.oitc-answer summary::before{content:"+";display:inline-block;inline-size:var(--s-5);color:var(--color-accent)}
+.oitc-answer[open] summary::before{content:"\2212"}
+.oitc-answer-body{padding:0 var(--s-5) var(--s-5)}
+.oitc-answer-body .cs-body:first-child{margin-top:0}
+.oitc-links{margin-top:clamp(28px,5vh,48px)}
+
+/* ---------- how I made this ---------- */
+.oitc-frames{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,2.4vw,32px);list-style:none}
+.oitc-frame{margin:0}
+.oitc-frame img{display:block;inline-size:100%;block-size:auto;border:var(--line-hair)}
+.oitc-frame figcaption{margin-top:var(--s-3);font-size:var(--t-small);line-height:var(--lh-body);color:var(--color-text-body)}
+.oitc-frame figcaption b{display:block;margin-bottom:var(--s-1);font:500 var(--t-label-lg)/var(--lh-label) var(--font-data);letter-spacing:var(--track-caps);text-transform:uppercase;color:var(--color-text)}
+.oitc-frame figcaption .fno{color:var(--color-accent);margin-right:var(--s-2)}
+
+.oitc-words{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,3vw,40px) clamp(24px,4vw,56px);margin-top:clamp(28px,5vh,48px)}
+.oitc-words h3{font:500 var(--t-label-lg)/var(--lh-label) var(--font-data);letter-spacing:var(--track-caps);text-transform:uppercase;color:var(--color-text);margin-bottom:var(--s-2)}
+.oitc-words p{max-width:var(--measure);font-size:var(--t-small);line-height:var(--lh-body);color:var(--color-text-body)}
+
+/* The diagram: two drawings, one wide and one narrow, so its text stays readable at every width. */
+.oitc-dia{display:block;inline-size:100%;block-size:auto;margin-inline:auto}
+.oitc-dia.narrow{display:none;max-inline-size:460px}
+.oitc-dia text{font-family:var(--font-data);fill:var(--color-text-body)}
+.oitc-dia .h{font-weight:500;fill:var(--color-text)}
+.oitc-dia .cap{letter-spacing:.12em;text-transform:uppercase;fill:var(--color-text-muted)}
+.oitc-dia .box{fill:var(--color-surface);stroke:var(--color-line-strong);stroke-width:1}
+.oitc-dia .zone{fill:none;stroke:var(--color-line);stroke-width:1;stroke-dasharray:6 5}
+.oitc-dia .arrow{fill:none;stroke:var(--color-line-strong);stroke-width:1.5}
+.oitc-dia .pen{fill:none;stroke:var(--color-accent);stroke-width:2}
+.oitc-dia .tip{fill:var(--color-line-strong)}
+.oitc-dia .tip-pen{fill:var(--color-accent)}
+.oitc-dia .penlab{fill:var(--color-accent-text)}
+
+.oitc-defs{list-style:none;display:grid;gap:var(--s-4);margin-top:clamp(20px,3vh,32px);max-width:var(--measure)}
+.oitc-defs li{font-size:var(--t-small);line-height:var(--lh-body);color:var(--color-text-body)}
+.oitc-defs b{font-weight:normal;color:var(--color-text);font-variation-settings:"wght" 620}
+
+.oitc-lib td:nth-child(2){font-family:var(--font-data);font-size:var(--t-data);color:var(--color-text-muted);white-space:nowrap}
+.oitc-lib td:nth-child(1){font-family:var(--font-data);font-size:var(--t-data);color:var(--color-text)}
+.oitc-lib td:nth-child(3){white-space:nowrap}
+.oitc-lib-note{max-width:var(--measure);margin-top:calc(var(--s-5) * -1);margin-bottom:var(--s-6);font:400 var(--t-note)/var(--lh-snug) var(--font-data);color:var(--color-text-muted)}
+.oitc-mono td:nth-child(2){font-family:var(--font-data);font-size:var(--t-data)}
+.oitc-marks td:not(:first-child),.oitc-marks th:not(:first-child){text-align:right;font-family:var(--font-data);font-size:var(--t-data)}
+.oitc-marks tfoot td{border-top:var(--line-ink);color:var(--color-text);font-weight:500}
+
+@media (max-width:899px){
+  .oitc-dia.wide{display:none}
+  .oitc-dia.narrow{display:block}
+  .oitc-words{grid-template-columns:minmax(0,1fr)}
+}
+
+@media (max-width:599px){
+  /* Phones are not offered the game: the owner cut it. They get the story, prominently, and one line saying why. */
+  .oitc-ctas,.oitc-meta,.oitc-stage-sec,.oitc-status{display:none}
+  .oitc-phone{display:block;margin-top:var(--s-5);max-width:var(--measure);font-size:var(--t-prose);line-height:var(--lh-snug);color:var(--color-text)}
+  .oitc-frames{grid-template-columns:minmax(0,1fr)}
+}

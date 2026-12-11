@@ -1,0 +1,746 @@
+{
+  "version": 1,
+  "madeAt": "2026-12-11T05:35:34.433Z",
+  "madeWith": {
+    "service": "ElevenLabs",
+    "ttsModel": "eleven_v4",
+    "plan": "Starter (paid)",
+    "format": "mp3 44.1 kHz, 80k; voices and effects mono, music stereo",
+    "loudness": "voices -16 LUFS, effects -16, music -20; true peak -1.5 dB; voice files trimmed to 80 ms of silence each end"
+  },
+  "cast": {
+    "judge": {
+      "voice": "adam",
+      "voice_id": "pNInz6obpgDQGcFmaJgB"
+    },
+    "opposing": {
+      "voice": "roger",
+      "voice_id": "CwhRBWXzGAHq8TQ4Fs17"
+    },
+    "clerk": {
+      "voice": "matilda",
+      "voice_id": "XrExE9yKIg1WjnnlVkGX"
+    },
+    "harvey": {
+      "voice": "liam",
+      "voice_id": "TX3LPaxmHKxFdv7VOQHJ"
+    },
+    "saul": {
+      "voice": "chris",
+      "voice_id": "iP95p4xoKVk53GoZ742B"
+    },
+    "you_m": {
+      "voice": "will",
+      "voice_id": "bIHbv24MWmeRgasZH58o"
+    },
+    "you_f": {
+      "voice": "sarah",
+      "voice_id": "EXAVITQu4vr4xnSDxMaL"
+    }
+  },
+  "seeds": {
+    "judge": 1101,
+    "opposing": 1202,
+    "clerk": 1303,
+    "harvey": 1404,
+    "saul": 1505,
+    "you_m": 1606,
+    "you_f": 1707
+  },
+  "voices": {
+    "court.01": {
+      "opposing": {
+        "file": "audio/voice/court.01.opposing.mp3",
+        "ms": 10385,
+        "hash": "fa8cb1b12a",
+        "seed": 1202,
+        "text": "Your Honour, this is simple. Amendment Two, signed in February, caps my client's liability at twelve months' fees. The claim is seven times that.",
+        "voice": "roger",
+        "measured_lufs": -16.5,
+        "true_peak": -1.6
+      }
+    },
+    "court.02": {
+      "harvey": {
+        "file": "audio/voice/court.02.harvey.mp3",
+        "ms": 1749,
+        "hash": "887be79072",
+        "seed": 1404,
+        "text": "There is no Amendment Two.",
+        "voice": "liam",
+        "measured_lufs": -16.6,
+        "true_peak": -1.9
+      },
+      "saul": {
+        "file": "audio/voice/court.02.saul.mp3",
+        "ms": 1719,
+        "hash": "62a98edc55",
+        "seed": 1505,
+        "text": "There is no Amendment Two.",
+        "voice": "chris",
+        "measured_lufs": -16.6,
+        "true_peak": -1.9
+      },
+      "you_m": {
+        "file": "audio/voice/court.02.you_m.mp3",
+        "ms": 1763,
+        "hash": "7d04579986",
+        "seed": 1606,
+        "text": "There is no Amendment Two.",
+        "voice": "will",
+        "measured_lufs": -16.7,
+        "true_peak": -1.6
+      },
+      "you_f": {
+        "file": "audio/voice/court.02.you_f.mp3",
+        "ms": 1957,
+        "hash": "1bee3c74f1",
+        "seed": 1707,
+        "text": "There is no Amendment Two.",
+        "voice": "sarah",
+        "measured_lufs": -16.5,
+        "true_peak": -1.8
+      }
+    },
+    "court.03": {
+      "opposing": {
+        "file": "audio/voice/court.03.opposing.mp3",
+        "ms": 3658,
+        "hash": "3a52846e13",
+        "seed": 1202,
+        "text": "It is Exhibit 7. It is in your own bundle.",
+        "voice": "roger",
+        "measured_lufs": -16.6,
+        "true_peak": -1.6
+      }
+    },
+    "court.04.a": {
+      "harvey": {
+        "file": "audio/voice/court.04.a.harvey.mp3",
+        "ms": 11260,
+        "hash": "8d16a0f438",
+        "seed": 1404,
+        "text": "I asked our system this morning. It has read every contract this company has ever signed. One amendment on file, and it moves a payment date. You are wrong, and so is your exhibit.",
+        "voice": "liam",
+        "measured_lufs": -16.7,
+        "true_peak": -1.7
+      },
+      "saul": {
+        "file": "audio/voice/court.04.a.saul.mp3",
+        "ms": 11184,
+        "hash": "67e959367c",
+        "seed": 1505,
+        "text": "I asked our system this morning. It has read every contract this company has ever signed. One amendment on file, and it moves a payment date. You are wrong, and so is your exhibit.",
+        "voice": "chris",
+        "measured_lufs": -16.7,
+        "true_peak": -1.5
+      },
+      "you_m": {
+        "file": "audio/voice/court.04.a.you_m.mp3",
+        "ms": 11449,
+        "hash": "a9a5e75554",
+        "seed": 1606,
+        "text": "I asked our system this morning. It has read every contract this company has ever signed. One amendment on file, and it moves a payment date. You are wrong, and so is your exhibit.",
+        "voice": "will",
+        "measured_lufs": -16.6,
+        "true_peak": -1.6
+      },
+      "you_f": {
+        "file": "audio/voice/court.04.a.you_f.mp3",
+        "ms": 11587,
+        "hash": "cab51b1fc6",
+        "seed": 1707,
+        "text": "I asked our system this morning. It has read every contract this company has ever signed. One amendment on file, and it moves a payment date. You are wrong, and so is your exhibit.",
+        "voice": "sarah",
+        "measured_lufs": -16.4,
+        "true_peak": -1.8
+      }
+    },
+    "court.04.b": {
+      "harvey": {
+        "file": "audio/voice/court.04.b.harvey.mp3",
+        "ms": 9966,
+        "hash": "d0e6e199c7",
+        "seed": 1404,
+        "text": "Our system has read every contract this company ever signed, counsel. It found one amendment, about a payment date. Whatever you are holding, it is not ours.",
+        "voice": "liam",
+        "measured_lufs": -16.7,
+        "true_peak": -1.5
+      },
+      "saul": {
+        "file": "audio/voice/court.04.b.saul.mp3",
+        "ms": 10390,
+        "hash": "676ff9c761",
+        "seed": 1505,
+        "text": "Our system has read every contract this company ever signed, counsel. It found one amendment, about a payment date. Whatever you are holding, it is not ours.",
+        "voice": "chris",
+        "measured_lufs": -16.7,
+        "true_peak": -1.4
+      },
+      "you_m": {
+        "file": "audio/voice/court.04.b.you_m.mp3",
+        "ms": 10225,
+        "hash": "ff25a3bb80",
+        "seed": 1606,
+        "text": "Our system has read every contract this company ever signed, counsel. It found one amendment, about a payment date. Whatever you are holding, it is not ours.",
+        "voice": "will",
+        "measured_lufs": -16.5,
+        "true_peak": -1.5
+      },
+      "you_f": {
+        "file": "audio/voice/court.04.b.you_f.mp3",
+        "ms": 10379,
+        "hash": "66826cceff",
+        "seed": 1707,
+        "text": "Our system has read every contract this company ever signed, counsel. It found one amendment, about a payment date. Whatever you are holding, it is not ours.",
+        "voice": "sarah",
+        "measured_lufs": -16.4,
+        "true_peak": -1.8
+      }
+    },
+    "court.05": {
+      "judge": {
+        "file": "audio/voice/court.05.judge.mp3",
+        "ms": 6154,
+        "hash": "b2b5c40603",
+        "seed": 1101,
+        "text": "Counsel. You do not tell this court what is on its own record. You are out of line.",
+        "voice": "adam",
+        "measured_lufs": -16.4,
+        "true_peak": -1.7
+      }
+    },
+    "court.06.a": {
+      "harvey": {
+        "file": "audio/voice/court.06.a.harvey.mp3",
+        "ms": 3780,
+        "hash": "039642f0e2",
+        "seed": 1404,
+        "text": "Your Honour, with respect, the system does not miss things.",
+        "voice": "liam",
+        "measured_lufs": -16.6,
+        "true_peak": -1.8
+      },
+      "saul": {
+        "file": "audio/voice/court.06.a.saul.mp3",
+        "ms": 3778,
+        "hash": "f55c39e567",
+        "seed": 1505,
+        "text": "Your Honour, with respect, the system does not miss things.",
+        "voice": "chris",
+        "measured_lufs": -16.5,
+        "true_peak": -1.8
+      },
+      "you_m": {
+        "file": "audio/voice/court.06.a.you_m.mp3",
+        "ms": 3949,
+        "hash": "b4045f2b2b",
+        "seed": 1606,
+        "text": "Your Honour, with respect, the system does not miss things.",
+        "voice": "will",
+        "measured_lufs": -16.4,
+        "true_peak": -1.5
+      },
+      "you_f": {
+        "file": "audio/voice/court.06.a.you_f.mp3",
+        "ms": 4370,
+        "hash": "492fa9edd2",
+        "seed": 1707,
+        "text": "Your Honour, with respect, the system does not miss things.",
+        "voice": "sarah",
+        "measured_lufs": -16.6,
+        "true_peak": -1.9
+      }
+    },
+    "court.06.b": {
+      "harvey": {
+        "file": "audio/voice/court.06.b.harvey.mp3",
+        "ms": 3014,
+        "hash": "7741efead3",
+        "seed": 1404,
+        "text": "Your Honour, I would stake this case on that system.",
+        "voice": "liam",
+        "measured_lufs": -16.5,
+        "true_peak": -1.8
+      },
+      "saul": {
+        "file": "audio/voice/court.06.b.saul.mp3",
+        "ms": 3012,
+        "hash": "124108ce67",
+        "seed": 1505,
+        "text": "Your Honour, I would stake this case on that system.",
+        "voice": "chris",
+        "measured_lufs": -16.4,
+        "true_peak": -1.9
+      },
+      "you_m": {
+        "file": "audio/voice/court.06.b.you_m.mp3",
+        "ms": 3564,
+        "hash": "4b024e77af",
+        "seed": 1606,
+        "text": "Your Honour, I would stake this case on that system.",
+        "voice": "will",
+        "measured_lufs": -16.4,
+        "true_peak": -1.5
+      },
+      "you_f": {
+        "file": "audio/voice/court.06.b.you_f.mp3",
+        "ms": 3222,
+        "hash": "e702575f70",
+        "seed": 1707,
+        "text": "Your Honour, I would stake this case on that system.",
+        "voice": "sarah",
+        "measured_lufs": -16.4,
+        "true_peak": -1.7
+      }
+    },
+    "court.07": {
+      "judge": {
+        "file": "audio/voice/court.07.judge.mp3",
+        "ms": 7398,
+        "hash": "22f9ec6ea1",
+        "seed": 1101,
+        "text": "This court is in recess. Five minutes. Sit down, calm down, and find out what your machine did.",
+        "voice": "adam",
+        "measured_lufs": -16.7,
+        "true_peak": -1.8
+      }
+    },
+    "court.08": {
+      "clerk": {
+        "file": "audio/voice/court.08.clerk.mp3",
+        "ms": 1075,
+        "hash": "662d056e4f",
+        "seed": 1303,
+        "text": "All rise.",
+        "voice": "matilda",
+        "measured_lufs": -16.4,
+        "true_peak": -5.1
+      }
+    },
+    "recess.take_your_time": {
+      "opposing": {
+        "file": "audio/voice/recess.take_your_time.opposing.mp3",
+        "ms": 1056,
+        "hash": "9c2dff5850",
+        "seed": 1202,
+        "text": "Take your time.",
+        "voice": "roger",
+        "measured_lufs": -16.7,
+        "true_peak": -1.9
+      }
+    },
+    "recess.one_minute": {
+      "clerk": {
+        "file": "audio/voice/recess.one_minute.clerk.mp3",
+        "ms": 1557,
+        "hash": "35536d0e07",
+        "seed": 1303,
+        "text": "One minute, counsel.",
+        "voice": "matilda",
+        "measured_lufs": -17,
+        "true_peak": -1.6
+      }
+    },
+    "return.01": {
+      "clerk": {
+        "file": "audio/voice/return.01.clerk.mp3",
+        "ms": 1048,
+        "hash": "662d056e4f",
+        "seed": 1303,
+        "text": "All rise.",
+        "voice": "matilda",
+        "measured_lufs": -16.4,
+        "true_peak": -3
+      }
+    },
+    "return.02": {
+      "judge": {
+        "file": "audio/voice/return.02.judge.mp3",
+        "ms": 2146,
+        "hash": "8bbe97989f",
+        "seed": 1101,
+        "text": "Counsel. Your five minutes.",
+        "voice": "adam",
+        "measured_lufs": -16.5,
+        "true_peak": -1.8,
+        "retaken": true
+      }
+    },
+    "return.03": {
+      "harvey": {
+        "file": "audio/voice/return.03.harvey.mp3",
+        "ms": 9477,
+        "hash": "6e624cd7f2",
+        "seed": 1404,
+        "text": "Your Honour, I owe the court an apology. Amendment Two is real. Our system filed it and never read a word of it. I have now read it myself.",
+        "voice": "liam",
+        "measured_lufs": -16.6,
+        "true_peak": -1.6
+      },
+      "saul": {
+        "file": "audio/voice/return.03.saul.mp3",
+        "ms": 9904,
+        "hash": "8be1fc89bd",
+        "seed": 1505,
+        "text": "Your Honour, I owe the court an apology. Amendment Two is real. Our system filed it and never read a word of it. I have now read it myself.",
+        "voice": "chris",
+        "measured_lufs": -16.5,
+        "true_peak": -1.7
+      },
+      "you_m": {
+        "file": "audio/voice/return.03.you_m.mp3",
+        "ms": 10163,
+        "hash": "08e1eafb51",
+        "seed": 1606,
+        "text": "Your Honour, I owe the court an apology. Amendment Two is real. Our system filed it and never read a word of it. I have now read it myself.",
+        "voice": "will",
+        "measured_lufs": -16.5,
+        "true_peak": -1.7
+      },
+      "you_f": {
+        "file": "audio/voice/return.03.you_f.mp3",
+        "ms": 10960,
+        "hash": "dc0c6ef3bc",
+        "seed": 1707,
+        "text": "Your Honour, I owe the court an apology. Amendment Two is real. Our system filed it and never read a word of it. I have now read it myself.",
+        "voice": "sarah",
+        "measured_lufs": -16.5,
+        "true_peak": -1.9
+      }
+    },
+    "return.04": {
+      "opposing": {
+        "file": "audio/voice/return.04.opposing.mp3",
+        "ms": 2697,
+        "hash": "6182a51585",
+        "seed": 1202,
+        "text": "Then we agree. The cap applies.",
+        "voice": "roger",
+        "measured_lufs": -16.7,
+        "true_peak": -1.5
+      }
+    },
+    "return.05.plain": {
+      "harvey": {
+        "file": "audio/voice/return.05.plain.harvey.mp3",
+        "ms": 10885,
+        "hash": "7b306e117c",
+        "seed": 1404,
+        "text": "Paragraph two caps liability. Counsel stopped reading there. Paragraph three says the cap does not apply to a breach of data protection. This is a data breach.",
+        "voice": "liam",
+        "measured_lufs": -16.7,
+        "true_peak": -1.5
+      },
+      "saul": {
+        "file": "audio/voice/return.05.plain.saul.mp3",
+        "ms": 11068,
+        "hash": "cba6c8cad6",
+        "seed": 1505,
+        "text": "Paragraph two caps liability. Counsel stopped reading there. Paragraph three says the cap does not apply to a breach of data protection. This is a data breach.",
+        "voice": "chris",
+        "measured_lufs": -16.6,
+        "true_peak": -1.4
+      },
+      "you_m": {
+        "file": "audio/voice/return.05.plain.you_m.mp3",
+        "ms": 11874,
+        "hash": "edab0fcd39",
+        "seed": 1606,
+        "text": "Paragraph two caps liability. Counsel stopped reading there. Paragraph three says the cap does not apply to a breach of data protection. This is a data breach.",
+        "voice": "will",
+        "measured_lufs": -16.7,
+        "true_peak": -1.6
+      },
+      "you_f": {
+        "file": "audio/voice/return.05.plain.you_f.mp3",
+        "ms": 11704,
+        "hash": "d473842ab3",
+        "seed": 1707,
+        "text": "Paragraph two caps liability. Counsel stopped reading there. Paragraph three says the cap does not apply to a breach of data protection. This is a data breach.",
+        "voice": "sarah",
+        "measured_lufs": -16.4,
+        "true_peak": -1.8
+      }
+    },
+    "return.05.flourish": {
+      "harvey": {
+        "file": "audio/voice/return.05.flourish.harvey.mp3",
+        "ms": 11884,
+        "hash": "68441a46d2",
+        "seed": 1404,
+        "text": "Counsel read the court paragraph two and sat down. I kept reading. Paragraph three: the cap does not apply to a breach of data protection. And this, Your Honour, is a data breach.",
+        "voice": "liam",
+        "measured_lufs": -16.7,
+        "true_peak": -1.5
+      },
+      "saul": {
+        "file": "audio/voice/return.05.flourish.saul.mp3",
+        "ms": 12327,
+        "hash": "37068768ff",
+        "seed": 1505,
+        "text": "Counsel read the court paragraph two and sat down. I kept reading. Paragraph three: the cap does not apply to a breach of data protection. And this, Your Honour, is a data breach.",
+        "voice": "chris",
+        "measured_lufs": -16.7,
+        "true_peak": -1.6
+      },
+      "you_m": {
+        "file": "audio/voice/return.05.flourish.you_m.mp3",
+        "ms": 12518,
+        "hash": "9f86b346c4",
+        "seed": 1606,
+        "text": "Counsel read the court paragraph two and sat down. I kept reading. Paragraph three: the cap does not apply to a breach of data protection. And this, Your Honour, is a data breach.",
+        "voice": "will",
+        "measured_lufs": -16.7,
+        "true_peak": -1.4
+      },
+      "you_f": {
+        "file": "audio/voice/return.05.flourish.you_f.mp3",
+        "ms": 12670,
+        "hash": "b3fad58be5",
+        "seed": 1707,
+        "text": "Counsel read the court paragraph two and sat down. I kept reading. Paragraph three: the cap does not apply to a breach of data protection. And this, Your Honour, is a data breach.",
+        "voice": "sarah",
+        "measured_lufs": -16.4,
+        "true_peak": -1.8
+      }
+    },
+    "return.06": {
+      "judge": {
+        "file": "audio/voice/return.06.judge.mp3",
+        "ms": 3405,
+        "hash": "0d1f908d59",
+        "seed": 1101,
+        "text": "Counsel for Marrick. Is that what paragraph three says?",
+        "voice": "adam",
+        "measured_lufs": -16.4,
+        "true_peak": -1.6
+      }
+    },
+    "return.07": {
+      "opposing": {
+        "file": "audio/voice/return.07.opposing.mp3",
+        "ms": 1174,
+        "hash": "7e47a049c7",
+        "seed": 1202,
+        "text": "...It is, Your Honour.",
+        "voice": "roger",
+        "measured_lufs": -16.6,
+        "true_peak": -1.9
+      }
+    },
+    "return.08": {
+      "judge": {
+        "file": "audio/voice/return.08.judge.mp3",
+        "ms": 1732,
+        "hash": "894292c91f",
+        "seed": 1101,
+        "text": "The motion is denied.",
+        "voice": "adam",
+        "measured_lufs": -16.4,
+        "true_peak": -2.2
+      }
+    },
+    "losing.01": {
+      "clerk": {
+        "file": "audio/voice/losing.01.clerk.mp3",
+        "ms": 1079,
+        "hash": "662d056e4f",
+        "seed": 1303,
+        "text": "All rise.",
+        "voice": "matilda",
+        "measured_lufs": -16.4,
+        "true_peak": -2.4
+      }
+    },
+    "losing.02": {
+      "judge": {
+        "file": "audio/voice/losing.02.judge.mp3",
+        "ms": 674,
+        "hash": "ffe21c8430",
+        "seed": 2101,
+        "text": "Counsel?",
+        "voice": "adam",
+        "measured_lufs": -16.4,
+        "retaken": true,
+        "true_peak": -2.1
+      }
+    },
+    "losing.03": {
+      "judge": {
+        "file": "audio/voice/losing.03.judge.mp3",
+        "ms": 1510,
+        "hash": "3269798920",
+        "seed": 1101,
+        "text": "The motion is granted.",
+        "voice": "adam",
+        "measured_lufs": -16.6,
+        "true_peak": -1.8
+      }
+    }
+  },
+  "sfx": {
+    "court.cap.gavel": {
+      "file": "audio/sfx/gavel.mp3",
+      "ms": 2000
+    },
+    "return.cap.gavel": {
+      "file": "audio/sfx/gavel.mp3",
+      "ms": 2000
+    },
+    "losing.cap.gavel": {
+      "file": "audio/sfx/gavel.mp3",
+      "ms": 2000
+    },
+    "court.cap.door": {
+      "file": "audio/sfx/door-close.mp3",
+      "ms": 2480
+    },
+    "court.cap.murmur": {
+      "file": "audio/sfx/murmur.mp3",
+      "ms": 12000
+    },
+    "court.cap.stand": {
+      "file": "audio/sfx/all-rise.mp3",
+      "ms": 3000
+    },
+    "return.cap.stand": {
+      "file": "audio/sfx/all-rise.mp3",
+      "ms": 3000
+    },
+    "losing.cap.stand": {
+      "file": "audio/sfx/all-rise.mp3",
+      "ms": 3000
+    },
+    "return.cap.gallery": {
+      "file": "audio/sfx/gallery-gasp.mp3",
+      "ms": 4000
+    },
+    "return.cap.sting": {
+      "file": "audio/sfx/win-sting.mp3",
+      "ms": 3480
+    },
+    "recess.cap.ching": {
+      "file": "audio/sfx/ching.mp3",
+      "ms": 1000
+    },
+    "recess.cap.heart_breaks": {
+      "file": "audio/sfx/heart-break.mp3",
+      "ms": 1480
+    }
+  },
+  "music": {
+    "harvey": {
+      "file": "audio/music/harvey.mp3",
+      "ms": 15047,
+      "source": "samples/sound/music/harvey-1.mp3"
+    },
+    "saul": {
+      "file": "audio/music/saul.mp3",
+      "ms": 15047,
+      "source": "samples/sound/music/saul-1.mp3"
+    },
+    "you": {
+      "file": "audio/music/you.mp3",
+      "ms": 15047,
+      "source": "samples/sound/music/you-1.mp3"
+    },
+    "court": {
+      "file": "audio/music/court.mp3",
+      "ms": 15047,
+      "source": "samples/sound/music/court-1.mp3"
+    },
+    "dark": {
+      "file": "audio/music/dark.mp3",
+      "ms": 15047,
+      "source": "samples/sound/music/dark-1.mp3"
+    }
+  },
+  "sfxFiles": {
+    "gavel": {
+      "file": "audio/sfx/gavel.mp3",
+      "ms": 2000,
+      "source": "samples/sound/sfx/gavel-1.mp3"
+    },
+    "ching": {
+      "file": "audio/sfx/ching.mp3",
+      "ms": 1000,
+      "source": "samples/sound/sfx/ching-1.mp3"
+    },
+    "heart-break": {
+      "file": "audio/sfx/heart-break.mp3",
+      "ms": 1480,
+      "source": "samples/sound/sfx/heart-break.mp3"
+    },
+    "heartbeat": {
+      "file": "audio/sfx/heartbeat.mp3",
+      "ms": 8000,
+      "source": "samples/sound/sfx/heartbeat.mp3"
+    },
+    "murmur": {
+      "file": "audio/sfx/murmur.mp3",
+      "ms": 12000,
+      "source": "samples/sound/sfx/murmur.mp3"
+    },
+    "all-rise": {
+      "file": "audio/sfx/all-rise.mp3",
+      "ms": 3000,
+      "source": "samples/sound/sfx/all-rise.mp3"
+    },
+    "door-close": {
+      "file": "audio/sfx/door-close.mp3",
+      "ms": 2480,
+      "source": "samples/sound/sfx/door-close.mp3"
+    },
+    "gallery-gasp": {
+      "file": "audio/sfx/gallery-gasp.mp3",
+      "ms": 4000,
+      "source": "samples/sound/sfx/gallery-gasp.mp3"
+    },
+    "win-sting": {
+      "file": "audio/sfx/win-sting.mp3",
+      "ms": 3480,
+      "source": "samples/sound/sfx/win-sting.mp3"
+    }
+  },
+  "room": {
+    "file": "audio/sfx/murmur.mp3",
+    "ms": 12000
+  },
+  "heartbeat": {
+    "file": "audio/sfx/heartbeat.mp3",
+    "ms": 8000
+  },
+  "musicOnLine": {
+    "court.music.start": "court",
+    "court.05": "dark",
+    "court.cap.gavel": null
+  },
+  "selectMusic": {
+    "harvey": "select.music.harvey",
+    "saul": "select.music.saul",
+    "you": "select.music.you"
+  },
+  "credits": {
+    "at_start": 9443,
+    "at_end_lagging": 9443,
+    "characters_sent_this_run": 0,
+    "limit": 40000
+  },
+  "retakes": [
+    {
+      "id": "return.02",
+      "voice": "judge",
+      "before_ms": 2698,
+      "after_ms": 2132
+    },
+    {
+      "id": "losing.02",
+      "voice": "judge",
+      "before_ms": 664,
+      "after_ms": 674,
+      "note": "retaken twice, still 1.7x the 150 wpm figure; a one-word line"
+    }
+  ],
+  "failures": []
+}

@@ -12,6 +12,7 @@ import { isExternal } from '../lib/isExternal';
 const systems = buildsLedger.filter((b) => b.group === 'systems');
 const evals = buildsLedger.filter((b) => b.group === 'evals');
 const contribs = buildsLedger.filter((b) => b.group === 'contributions');
+const guarded = buildsLedger.filter((b) => b.group === 'guarded');
 const E = home.evals;
 const pc = (n: number) => `${n}%`;
 
@@ -182,6 +183,15 @@ if (existsSync(velocityPath)) {
           })
         }
       </ol>
+    </div>
+  </section>
+
+  <section class="sec gut" id="guarded">
+    <div class="in">
+      <p class="kick">{PB.guarded.kicker}</p>
+      <h2 class="h2 split">{PB.guarded.h2}</h2>
+      <p class="lab bd-sub">{PB.guarded.sub}</p>
+      <BuildsLedger entries={guarded} />
     </div>
   </section>
 

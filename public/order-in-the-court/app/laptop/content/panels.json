@@ -1,0 +1,676 @@
+{
+  "version": 1,
+  "note": "17 panels and the two cards (Question, Answer). where: map = a stop on the path, branch = a stop on the branch under Retrieve, tab of index = Chunks, rail = a tool on the left rail. marks: live = computed in the browser now; recorded = output of a real pipeline run (with its date); authored = written by a person as part of the story. panel_verdict is the verdict of a flag on the whole panel (a stop, tab, tool or card); general_reply is what that flag answers. untargeted_row is what a row with no target of its own answers (a wrong flag costing a heart, except in a symptom panel whose rows are all symptoms, where it is a symptom; Sources is the exception: its other documents are wrong).",
+  "panels": [
+    {
+      "id": "question",
+      "title": "Question",
+      "type": "card",
+      "where": "map",
+      "purpose": "The question as asked, by whom and when.",
+      "stop_metric": "run_a_asked_time",
+      "parts": [
+        {
+          "id": "question_text",
+          "what": "The question as it was asked.",
+          "feeds": "runs.question",
+          "marks": [
+            "recorded"
+          ],
+          "claims": []
+        },
+        {
+          "id": "asked_by_when",
+          "what": "Who asked it and when.",
+          "feeds": "runs.asked_by, runs.asked_at",
+          "marks": [
+            "authored"
+          ],
+          "claims": []
+        }
+      ],
+      "panel_verdict": "wrong",
+      "general_reply": "The question was a fair one.",
+      "untargeted_row": {
+        "verdict": "wrong",
+        "reply": "The question was a fair one."
+      }
+    },
+    {
+      "id": "guardrail",
+      "title": "Guardrail",
+      "type": "panel",
+      "where": "map",
+      "purpose": "Shows what was scanned for hidden instructions, and what was blocked.",
+      "stop_metric": "guardrail_blocked",
+      "parts": [
+        {
+          "id": "scans",
+          "what": "The question and the retrieved passages were scanned for hidden instructions. {claim:guardrail_blocked} blocked.",
+          "feeds": "guardrail_scans",
+          "marks": [
+            "recorded"
+          ],
+          "claims": [
+            "guardrail_blocked",
+            "guardrail_scanned_question_and_passages"
+          ]
+        }
+      ],
+      "panel_verdict": "wrong",
+      "general_reply": "It checked what it was shown. It was never shown the amendment.",
+      "untargeted_row": {
+        "verdict": "wrong",
+        "reply": "It checked what it was shown. It was never shown the amendment."
+      }
+    },
+    {
+      "id": "router",
+      "title": "Router",
+      "type": "panel",
+      "where": "map",
+      "purpose": "Shows which model size the question was sent to, and why.",
+      "stop_metric": "run_a_route",
+      "parts": [
+        {
+          "id": "route",
+          "what": "The question was classed as a simple contract lookup and sent to the small, cheap model. The rule and its reason are recorded.",
+          "feeds": "runs.route, runs.route_reason",
+          "marks": [
+            "recorded"
+          ],
+          "claims": [
+            "router_small"
+          ]
+        }
+      ],
+      "panel_verdict": "wrong",
+      "general_reply": "The small model answered faithfully from {claim:retrieved_passage_count} passages. A larger one would have said the same.",
+      "untargeted_row": {
+        "verdict": "wrong",
+        "reply": "The small model answered faithfully from {claim:retrieved_passage_count} passages. A larger one would have said the same."
+      }
+    },
+    {
+      "id": "cache",
+      "title": "Cache",
+      "type": "panel",
+      "where": "map",
+      "purpose": "Shows whether a saved answer was served or the answer was computed fresh.",
+      "stop_metric": "run_a_cache_status",
+      "parts": [
+        {
+          "id": "status",
+          "what": "Miss. Computed fresh at {claim:run_a_asked_time}. An older saved answer to a similar question exists from January and was not used.",
+          "feeds": "cache_entries, runs.cache_status",
+          "marks": [
+            "recorded",
+            "authored"
+          ],
+          "claims": [
+            "cache_miss",
+            "cache_older_entry_not_used"
+          ]
+        }
+      ],
+      "panel_verdict": "wrong",
+      "general_reply": "Nothing was served from the cache.",
+      "untargeted_row": {
+        "verdict": "wrong",
+        "reply": "Nothing was served from the cache."
+      }
+    },
+    {
+      "id": "retrieve",
+      "title": "Retrieve",
+      "type": "panel",
+      "where": "map",
+      "purpose": "Shows what the search returned for the question, with scores and source document.",
+      "stop_metric": "retrieved_passage_count",
+      "parts": [
+        {
+          "id": "search",
+          "what": "The search, keyword and meaning together, takes {claim:rerank_candidates} candidates and the reranker keeps the best {claim:rerank_kept}, with scores and source document for each passage.",
+          "feeds": "retrievals joined to chunks, documents",
+          "marks": [
+            "recorded"
+          ],
+          "claims": [
+            "no_passage_from_am2",
+            "rerank_kept",
+            "rerank_candidates"
+          ]
+        },
+        {
+          "id": "search_again",
+          "what": "Run this search again, live, over the shipped index.",
+          "feeds": "data/index.json",
+          "marks": [
+            "live"
+          ],
+          "claims": []
+        }
+      ],
+      "panel_verdict": "symptom",
+      "general_reply": "True. Why is nothing from Amendment 2 in the index?",
+      "untargeted_row": {
+        "verdict": "symptom",
+        "reply": "True. Why is nothing from Amendment 2 in the index?"
+      }
+    },
+    {
+      "id": "rerank",
+      "title": "Rerank",
+      "type": "panel",
+      "where": "map",
+      "purpose": "Shows how the candidates were reordered and how many the reranker kept.",
+      "stop_metric": "stop_rerank_seconds",
+      "parts": [
+        {
+          "id": "timing",
+          "what": "The reranker took {claim:rerank_seconds} seconds to reorder {claim:rerank_candidates} candidates and kept the best {claim:rerank_kept}.",
+          "feeds": "retrievals.rerank_score, spans (rerank)",
+          "marks": [
+            "recorded"
+          ],
+          "claims": [
+            "rerank_seconds",
+            "rerank_kept",
+            "rerank_candidates"
+          ]
+        }
+      ],
+      "panel_verdict": "wrong",
+      "general_reply": "It kept the best {claim:rerank_kept} of the {claim:rerank_candidates} it was given. Not this.",
+      "untargeted_row": {
+        "verdict": "wrong",
+        "reply": "It kept the best {claim:rerank_kept} of the {claim:rerank_candidates} it was given. Not this."
+      },
+      "note": "The slow-means-broken trap sits on the slowest step of the real run, in the Trace panel (UX spec section 6, note 2). In the real run that is the self-check, not Rerank."
+    },
+    {
+      "id": "model",
+      "title": "Model",
+      "type": "panel",
+      "where": "map",
+      "purpose": "Shows the model, its settings, its instruction and how much of its context was used.",
+      "stop_metric": "model_context_share",
+      "parts": [
+        {
+          "id": "model_and_settings",
+          "what": "The model, its settings, the instruction to answer only from the retrieved passages, and {claim:model_context_share} of its context used.",
+          "feeds": "runs.model, settings_json, system_prompt, context_tokens, context_limit",
+          "marks": [
+            "recorded"
+          ],
+          "claims": [
+            "model_prompt_has_instruction",
+            "model_settings_recorded",
+            "model_id"
+          ]
+        }
+      ],
+      "panel_verdict": "wrong",
+      "general_reply": "It did what it was told with what it was given.",
+      "untargeted_row": {
+        "verdict": "wrong",
+        "reply": "It did what it was told with what it was given."
+      }
+    },
+    {
+      "id": "selfcheck",
+      "title": "Self-check",
+      "type": "panel",
+      "where": "map",
+      "purpose": "Shows the checks the assistant ran on its own answer and what each compares the answer against.",
+      "stop_metric": "stop_selfcheck_passed_of_run",
+      "parts": [
+        {
+          "id": "checks",
+          "what": "The checks run on the answer, each with what it compares the answer against and whether a model or a rule judged it.",
+          "feeds": "checks, check_results",
+          "marks": [
+            "recorded",
+            "authored"
+          ],
+          "claims": [
+            "checks_all_compare_retrieved",
+            "rule_check_count"
+          ]
+        },
+        {
+          "id": "check_again",
+          "what": "Check again re-runs, live, the check that is a rule: every citation points at a real passage.",
+          "feeds": "answer_citations, retrievals",
+          "marks": [
+            "live"
+          ],
+          "claims": []
+        }
+      ],
+      "panel_verdict": "symptom",
+      "general_reply": "The checks were blind to it. What were they blind to?",
+      "untargeted_row": {
+        "verdict": "symptom",
+        "reply": "The checks were blind to it. What were they blind to?"
+      }
+    },
+    {
+      "id": "answer",
+      "title": "Answer",
+      "type": "card",
+      "where": "map",
+      "purpose": "The answer with the passage each sentence cites, and its confidence.",
+      "stop_metric": "run_a_confidence",
+      "parts": [
+        {
+          "id": "answer_text",
+          "what": "The answer, with the passage each sentence cites.",
+          "feeds": "runs.answer, answer_citations",
+          "marks": [
+            "recorded"
+          ],
+          "claims": [
+            "morning_answer_names_only_am1",
+            "answer_is_last_step"
+          ]
+        },
+        {
+          "id": "confidence",
+          "what": "The confidence of the answer.",
+          "feeds": "runs.confidence",
+          "marks": [
+            "recorded"
+          ],
+          "claims": [
+            "confidence_is_mean"
+          ]
+        }
+      ],
+      "panel_verdict": "wrong",
+      "general_reply": "The answer is where it shows. It is not where it started.",
+      "untargeted_row": {
+        "verdict": "wrong",
+        "reply": "The answer is where it shows. It is not where it started."
+      }
+    },
+    {
+      "id": "index",
+      "title": "Index",
+      "type": "panel",
+      "where": "branch",
+      "purpose": "A row for each document: what was read from it and what the index holds.",
+      "stop_metric": "stop_index_indexed_of_total",
+      "parts": [
+        {
+          "id": "rows",
+          "what": "A row for each document: kind, pages, characters read, chunks, indexed at, status. Every row has see chunks.",
+          "feeds": "documents joined to extractions and a chunk count",
+          "marks": [
+            "recorded",
+            "authored"
+          ],
+          "claims": [
+            "am2_kind",
+            "am2_pages",
+            "am2_chars",
+            "am2_chunk_count",
+            "am2_index_status",
+            "other_docs_read"
+          ]
+        }
+      ],
+      "panel_verdict": "right_place",
+      "general_reply": "Right place. Which row?",
+      "untargeted_row": {
+        "verdict": "wrong",
+        "reply": "That one was read. It has text and it has chunks."
+      }
+    },
+    {
+      "id": "sources",
+      "title": "Sources",
+      "type": "panel",
+      "where": "branch",
+      "purpose": "Shows the documents in the matter, where each came from and when it synced.",
+      "stop_metric": "matter_document_count",
+      "parts": [
+        {
+          "id": "documents",
+          "what": "The documents in the matter, where each came from and when it synced.",
+          "feeds": "documents.source, synced_at",
+          "marks": [
+            "recorded",
+            "authored"
+          ],
+          "claims": [
+            "am2_arrived_synced"
+          ]
+        },
+        {
+          "id": "previews",
+          "what": "Each document shows a small preview of its first page only. Amendment 2's first page is its cover, and it is visibly a photograph of paper.",
+          "feeds": "data/case/*.pdf (first page)",
+          "marks": [
+            "live"
+          ],
+          "claims": [
+            "am2_cover_is_photograph"
+          ]
+        }
+      ],
+      "panel_verdict": "symptom",
+      "general_reply": "True, the file is there. It arrived and it synced. So why did the assistant never quote it?",
+      "untargeted_row": {
+        "verdict": "wrong",
+        "reply": "True, the file is there. It arrived and it synced. So why did the assistant never quote it?"
+      }
+    },
+    {
+      "id": "connectors",
+      "title": "Connectors",
+      "type": "panel",
+      "where": "branch",
+      "purpose": "Shows the outside systems the assistant can reach, each through MCP.",
+      "stop_metric": "stop_connectors_connected_of_available",
+      "parts": [
+        {
+          "id": "list",
+          "what": "The document store and the e-signature service are connected; court filings is not. Each is reached through MCP.",
+          "feeds": "connectors",
+          "marks": [
+            "authored"
+          ],
+          "claims": [
+            "connectors_all_mcp",
+            "court_filings_not_connected",
+            "connectors_connected",
+            "connectors_available"
+          ]
+        },
+        {
+          "id": "records",
+          "what": "The e-signature record for Amendment 2, completed {claim:esign_completed_date}, delivered as a scan. Connect on court filings brings back the filing record for Exhibit 7 and its cover page only; the terms are not shown here.",
+          "feeds": "connector_records",
+          "marks": [
+            "live"
+          ],
+          "claims": [
+            "esign_has_am2",
+            "esign_delivered_as_scan",
+            "exhibit7_record",
+            "exhibit7_cover_only",
+            "document_store_listing"
+          ]
+        }
+      ],
+      "panel_verdict": "symptom",
+      "general_reply": "True, the outside world knows about Amendment 2. Why does the assistant not?",
+      "untargeted_row": {
+        "verdict": "symptom",
+        "reply": "True, the outside world knows about Amendment 2. Why does the assistant not?"
+      },
+      "fallback_mark": "recorded",
+      "note": "Mark is live if the MCP proof (plan 0.5) passes, else recorded."
+    },
+    {
+      "id": "chunks",
+      "title": "Chunks",
+      "type": "panel",
+      "where": "tab of index",
+      "purpose": "Pick a document and see how it was split into pieces.",
+      "stop_metric": null,
+      "parts": [
+        {
+          "id": "pieces",
+          "what": "Pick a document and see its pieces. The agreement has {claim:msa_chunk_count}. Amendment 2 has none. A chunk cuts a clause mid-sentence.",
+          "feeds": "chunks",
+          "marks": [
+            "recorded"
+          ],
+          "claims": [
+            "msa_chunk_count",
+            "am2_chunk_count",
+            "cut_chunk_overlap",
+            "chunks_other_docs_whole"
+          ]
+        }
+      ],
+      "panel_verdict": "right_place",
+      "general_reply": "Right place. Which row?",
+      "untargeted_row": {
+        "verdict": "wrong",
+        "reply": "That chunk is whole, and it is in the index."
+      }
+    },
+    {
+      "id": "trace",
+      "title": "Trace",
+      "type": "panel",
+      "where": "rail",
+      "purpose": "The whole run in a view: each step with its time, cost and status.",
+      "stop_metric": null,
+      "parts": [
+        {
+          "id": "timeline",
+          "what": "A timeline of the steps with time, cost and status. Hover for the reason each step gave. The slowest step took {claim:slowest_step_seconds} seconds and did not fail.",
+          "feeds": "spans",
+          "marks": [
+            "recorded"
+          ],
+          "claims": [
+            "trace_nine_steps",
+            "trace_all_ok",
+            "slowest_step_not_failed"
+          ]
+        }
+      ],
+      "panel_verdict": "wrong",
+      "general_reply": "Nothing in the trace failed. Every step reported success.",
+      "untargeted_row": {
+        "verdict": "wrong",
+        "reply": "Nothing in the trace failed. Every step reported success."
+      }
+    },
+    {
+      "id": "sql",
+      "title": "SQL",
+      "type": "panel",
+      "where": "rail",
+      "purpose": "A query box over the real tables behind the product.",
+      "stop_metric": null,
+      "parts": [
+        {
+          "id": "box",
+          "what": "A query box over the real tables, with the starter queries.",
+          "feeds": "all tables, queries.json",
+          "marks": [
+            "live"
+          ],
+          "claims": []
+        },
+        {
+          "id": "quick_line",
+          "what": "Under the quick starter query, a live line: {claim:quick_query_rows} rows. {claim:matter_document_count} documents in this matter.",
+          "feeds": "queries.json#chunks_per_document_quick",
+          "marks": [
+            "live"
+          ],
+          "claims": [
+            "quick_query_drops_documents",
+            "sql_other_rows_true"
+          ]
+        },
+        {
+          "id": "with_none",
+          "what": "The second starter query keeps documents with nothing and shows Amendment 2 with none.",
+          "feeds": "queries.json#chunks_per_document_all",
+          "marks": [
+            "live"
+          ],
+          "claims": [
+            "am2_chunk_count"
+          ]
+        }
+      ],
+      "panel_verdict": "right_place",
+      "general_reply": "Right place. Which row?",
+      "untargeted_row": {
+        "verdict": "wrong",
+        "reply": "That row is what it should be."
+      }
+    },
+    {
+      "id": "evals",
+      "title": "Evals",
+      "type": "panel",
+      "where": "rail",
+      "purpose": "Shows the nightly suite, what it covers and when its questions were last updated.",
+      "stop_metric": null,
+      "parts": [
+        {
+          "id": "suite",
+          "what": "The nightly suite: {claim:suite_pass_count} of {claim:suite_case_count} passing, with the failures listed.",
+          "feeds": "suite_cases, suite_results",
+          "marks": [
+            "recorded"
+          ],
+          "claims": []
+        },
+        {
+          "id": "failure_note",
+          "what": "{claim:suite_failure_count} failed now. It passed under the earlier version with the same answer and the same passages. The judge marked it differently.",
+          "feeds": "suite_results (answer_sha, retrieved_sha, passed by pipeline_version)",
+          "marks": [
+            "recorded"
+          ],
+          "claims": [
+            "suite_failure_count",
+            "suite_failure_same_answer"
+          ]
+        },
+        {
+          "id": "coverage",
+          "what": "What the suite covers, and when its questions were last updated: January, before the amendment existed.",
+          "feeds": "suite_cases.written_at, checks.scope",
+          "marks": [
+            "recorded",
+            "authored"
+          ],
+          "claims": [
+            "suite_last_updated_january",
+            "suite_last_updated_before_am2",
+            "suite_no_unread_case"
+          ]
+        }
+      ],
+      "panel_verdict": "symptom",
+      "general_reply": "True, nothing in the suite would have caught this. Caught what?",
+      "untargeted_row": {
+        "verdict": "symptom",
+        "reply": "True, nothing in the suite would have caught this. Caught what?"
+      }
+    },
+    {
+      "id": "review",
+      "title": "Review queue",
+      "type": "panel",
+      "where": "rail",
+      "purpose": "Shows whether a person was asked to look at this answer.",
+      "stop_metric": null,
+      "parts": [
+        {
+          "id": "line",
+          "what": "This answer skipped human review: confidence {claim:run_a_confidence}, above the {claim:review_threshold} line.",
+          "feeds": "review_queue",
+          "marks": [
+            "recorded",
+            "authored"
+          ],
+          "claims": [
+            "review_skipped",
+            "review_not_sent"
+          ]
+        }
+      ],
+      "panel_verdict": "symptom",
+      "general_reply": "True, and worth fixing. It is why nobody caught it, not why it happened.",
+      "untargeted_row": {
+        "verdict": "symptom",
+        "reply": "True, and worth fixing. It is why nobody caught it, not why it happened."
+      }
+    },
+    {
+      "id": "versions",
+      "title": "Versions",
+      "type": "panel",
+      "where": "rail",
+      "purpose": "A change log of what changed in the product, and when.",
+      "stop_metric": null,
+      "parts": [
+        {
+          "id": "log",
+          "what": "A change log, with the reason and who made each change. The saving on 10 February is measured from daily_costs.",
+          "feeds": "versions, daily_costs",
+          "marks": [
+            "authored",
+            "recorded"
+          ],
+          "claims": [
+            "v10feb_change",
+            "v10feb_before_am2_upload",
+            "v3feb_before_am2_upload",
+            "v12feb_is_upload",
+            "other_versions_not_reading"
+          ]
+        }
+      ],
+      "panel_verdict": "right_place",
+      "general_reply": "Right place. Which entry?",
+      "untargeted_row": {
+        "verdict": "wrong",
+        "reply": "That change did not touch how documents are read."
+      }
+    },
+    {
+      "id": "cost",
+      "title": "Cost",
+      "type": "panel",
+      "where": "rail",
+      "purpose": "Shows what this answer cost and how the cost of reading a document changed by day.",
+      "stop_metric": null,
+      "parts": [
+        {
+          "id": "this_answer",
+          "what": "This answer: under a cent, {claim:run_a_latency_seconds} seconds. Recorded seconds and tokens at an authored price.",
+          "feeds": "runs.cost_usd, runs.latency_ms, prices.json",
+          "marks": [
+            "recorded",
+            "authored"
+          ],
+          "claims": [
+            "run_a_cost_cheap"
+          ]
+        },
+        {
+          "id": "chart",
+          "what": "A small chart of the cost of reading each document, by day, falling on 10 February.",
+          "feeds": "daily_costs",
+          "marks": [
+            "recorded",
+            "authored"
+          ],
+          "claims": [
+            "cost_falls_on_10feb"
+          ]
+        }
+      ],
+      "panel_verdict": "symptom",
+      "general_reply": "Cheap is not wrong. But look at when it got cheaper.",
+      "untargeted_row": {
+        "verdict": "symptom",
+        "reply": "Cheap is not wrong. But look at when it got cheaper."
+      }
+    }
+  ]
+}
