@@ -112,7 +112,7 @@ html.js .oitc-noscript{display:none}
 }
 
 @media (max-width:599px){
-  /* Phones are offered the game too (11 Dec 2026): Play and the tour stay; one honest line replaces the meta line (best on a laptop, plays on a phone held sideways, the story is below). */
+  /* Phones are offered the game too (11 Dec 2026): Play and the tour stay; one honest line replaces the meta line (best on a laptop, plays on a phone held either way, the story is below). */
   .oitc-meta{display:none}
   .oitc-phone{display:block;margin-top:var(--s-5);max-width:var(--measure);font-size:var(--t-prose);line-height:var(--lh-snug);color:var(--color-text)}
   .oitc-frames{grid-template-columns:minmax(0,1fr)}

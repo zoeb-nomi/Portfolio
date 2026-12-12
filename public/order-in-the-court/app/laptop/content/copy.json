@@ -38,19 +38,24 @@
         "note": "What the switch reads when sound is off."
       },
       "phone_note": {
-        "text": "Best on a laptop. It also plays on a phone, held sideways.",
-        "shown_when": "on a phone: under Play on the start screen, on the turn card and at the top of the plain reader",
-        "note": "Rewritten 11 Dec 2026 when phones were offered the game (the owner: better enjoyed on a laptop, and playable on a phone)."
+        "text": "Best on a laptop. It plays on a phone too, upright or sideways.",
+        "shown_when": "on a phone: under Play on the start screen and at the top of the plain reader",
+        "note": "Rewritten 12 Dec 2026: a phone plays held either way; nothing asks the player to turn it (the owner: a forced turn is restrictive in itself)."
       },
       "read": {
         "text": "Read it instead",
-        "shown_when": "on a phone: the start screen's third button and the turn card's button; opens the plain reader",
+        "shown_when": "on a phone: the start screen's third button; opens the plain reader",
         "note": "Written 11 Dec 2026; the same words as the failure screen's button."
       },
-      "turn_title": {
-        "text": "Turn your phone sideways",
-        "shown_when": "on a phone held upright, past the start screen; the game waits (clock stopped) until it is turned",
-        "note": "Written 11 Dec 2026."
+      "sideways_hint": {
+        "text": "Best held sideways",
+        "shown_when": "on a phone held upright, in a courtroom scene: a small line at the top of the stage for a few seconds, the first time only; it pauses nothing and can be dismissed",
+        "note": "Written 12 Dec 2026, replacing the turn card."
+      },
+      "sideways_close": {
+        "text": "Hide this hint",
+        "shown_when": "the accessible name of the sideways hint's close mark (not drawn)",
+        "note": "Written 12 Dec 2026."
       }
     },
     "opening": {
