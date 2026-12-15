@@ -9,3 +9,7 @@
 /notes      /writing/#notes      302
 /shipping/  /builds/#shipping    302
 /shipping   /builds/#shipping    302
+
+# Crawlers ask for /sitemap.xml by habit (80 requests in 30 days ended in a 404, Cloudflare AI Crawl Control, 16 Dec 2026).
+# The real index is /sitemap-index.xml, written by @astrojs/sitemap.
+/sitemap.xml  /sitemap-index.xml  301
