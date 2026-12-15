@@ -142,7 +142,7 @@ export const meta = {
   mirrorEval: {
     title: 'mirror-eval: what AI search says about a person · Zoeb Nomi',
     description:
-      'What four AI search engines say about a person, measured twice: Perplexity cited the canonical site on 13 → 63 of 63 probes, Claude 0 → 0. Counted, not scored.',
+      'What four AI search engines say about a person, in three waves to 15 Dec 2026: Perplexity 13 → 63 of 63 probes, Claude 0 → 0, and a cause for the zero.',
   },
   writingReflection: {
     title: 'I pointed an eval harness at my own reflection · Zoeb Nomi',
@@ -315,7 +315,7 @@ export const mirrorEvalJsonLd = {
   '@type': 'SoftwareSourceCode',
   name: 'mirror-eval',
   description:
-    'Open evaluation harness measuring what AI search engines say about a person, with a claim-failure taxonomy, dual-family LLM judges validated blind against a human, and a judge-free citation trail. Two waves, 332 probes each, across ChatGPT, Claude, Perplexity and Gemini.',
+    'Open evaluation harness measuring what AI search engines say about a person, with a claim-failure taxonomy, dual-family LLM judges validated blind against a human, and a judge-free citation trail. Three waves (6 Aug, 4 Sep and 15 Dec 2026): 332 probes in each of the first two, 354 answers in the third, across ChatGPT, Claude, Perplexity and Gemini, with a short Grok trial in wave 3.',
   codeRepository: 'https://github.com/zoeb-nomi/mirror-eval',
   programmingLanguage: 'Python',
   version: '1.0',
@@ -1006,7 +1006,7 @@ export const buildsLedger: BuildEntry[] = [
   {
     id: 'mirror-eval',
     name: 'mirror-eval',
-    oneLine: 'A harness that measures what four AI search engines say about a person, twice.',
+    oneLine: 'A harness that measures what four AI search engines say about a person, three times.',
     kind: 'eval harness',
     group: 'evals',
     tag: '[null]',
@@ -1014,7 +1014,7 @@ export const buildsLedger: BuildEntry[] = [
     measured: {
       lead: '13 → 63',
       headline:
-        '332 probes per wave. Perplexity cited the canonical site on 13 → 63 of 63 search probes; Claude 0 → 0. LLM judges matched blind human labels on 3/40 and 12/40, so the taxonomy is reported as bands.',
+        '332 probes per wave in waves 1 and 2. Perplexity cited the canonical site on 13 → 63 of 63 search probes; Claude 0 → 0. Wave 3 (15 Dec 2026, 354 answers): Claude cited the site on 0 of 21 and GitHub on 15 of 21, because its search index held one page of the site. LLM judges matched blind human labels on 3/40 and 12/40, so the taxonomy is reported as bands.',
       denominator: '63 search probes',
       scorerCheck: 'judges 3/40 and 12/40, so bands only',
     },
@@ -2229,13 +2229,13 @@ export const crosssource = {
 
 export const mirrorEval = {
   kicker: 'Case study · Open evaluation harness · v1.0 · Python',
-  title: 'mirror-eval: what four AI search engines say about a person, measured twice',
+  title: 'mirror-eval: what four AI search engines say about a person, measured three times',
   standfirst:
-    'Same fixes, four engines, opposite outcomes: Perplexity cited the canonical site on 13 → 63 of 63 search probes, Claude on 0 → 0. The zero turned out to be the most useful number in the study. An open harness for measuring what AI search engines say about a person, built to the CrossSource method: explicit ground truth, a failure taxonomy instead of a bare score, a judge whose agreement with a human is measured rather than assumed, and a limitations section that says what the numbers cannot support.',
+    'Same fixes, four engines, opposite outcomes: Perplexity cited the canonical site on 13 → 63 of 63 search probes, Claude on 0 → 0. The zero turned out to be the most useful number in the study, and by wave 3 it had a cause: Claude\'s search index held one page of the site. An open harness for measuring what AI search engines say about a person, built to the CrossSource method: explicit ground truth, a failure taxonomy instead of a bare score, a judge whose agreement with a human is measured rather than assumed, and a limitations section that says what the numbers cannot support.',
   specBlock: [
     { label: 'Engines', value: '4' },
     { label: 'Probes', value: '332 per wave' },
-    { label: 'Waves', value: '2' },
+    { label: 'Waves', value: '3' },
     { label: 'Judge failed', value: '3/40 · 12/40' },
   ],
   repoHref: 'https://github.com/zoeb-nomi/mirror-eval',
@@ -2298,12 +2298,18 @@ export const mirrorEval = {
         term: 'Battery',
         kind: 'plain' as const,
         body:
-          '83 probes per engine per wave (63 search-mode, 20 knowledge-mode) 332 per wave. Prompts are derived from facets (scaffolding, prior, decision, output shape), not topics; every cell is repeated, because a single probe cannot tell "the fix worked" from "we resampled."',
+          '83 probes per engine per wave (63 search-mode, 20 knowledge-mode) 332 per wave in waves 1 and 2. Prompts are derived from facets (scaffolding, prior, decision, output shape), not topics; every cell is repeated, because a single probe cannot tell "the fix worked" from "we resampled."',
       },
       {
-        term: 'Two waves',
+        term: 'Waves 1 and 2',
         kind: 'plain' as const,
         body: 'Baseline 2026-08-06, lift 2026-09-04. Identical battery, canon, and composition.',
+      },
+      {
+        term: 'Wave 3',
+        kind: 'plain' as const,
+        body:
+          '2026-12-15 (answers 14 and 15 December): 354 answers with web search on, with fewer repeats than waves 1 and 2 to hold the run to a small budget. Battery v1 unchanged as the like-for-like set, plus a new battery v2 of questions that name me and questions that do not. Grok was added and stopped after seven answers, at about 0.50 USD each.',
       },
       {
         term: 'Between the waves (Aug 7–20)',
@@ -2352,7 +2358,7 @@ export const mirrorEval = {
     },
     findingLeadIn: 'The finding that matters:',
     findingBody:
-      " the same cluster of fixes produced a 13 → 63 lift on Perplexity and nothing at all on Claude: 0 of 63 in both waves, a true null at four weeks. One variable explains the split: index access. The Bing submission reached the index Perplexity reads; there is no equivalent path into Anthropic's. And Claude's zero is not silence. Its poisoned citations fell 79 → 11, and a data broker rose 0 → 74 to fill the vacuum. An engine that cannot find the authoritative page does not abstain. It substitutes.",
+      " the same cluster of fixes produced a 13 → 63 lift on Perplexity and nothing at all on Claude: 0 of 63 in both waves, a true null at four weeks. One variable explains the split: index access. The Bing submission reached the index Perplexity reads; at the time I had found no equivalent path into Anthropic's. Wave 3, below, found the index behind Claude's search, and it held one page of the site. And Claude's zero is not silence. Its poisoned citations fell 79 → 11, and a data broker rose 0 → 74 to fill the vacuum. An engine that cannot find the authoritative page does not abstain. It substitutes.",
   },
 
   s4: {
@@ -2385,20 +2391,22 @@ export const mirrorEval = {
     mark: '§7',
     label: 'Predictions, scored',
     body:
-      'PREDICTIONS.md was committed before Wave 1 ran and scored publicly, misses first. Of 11 predictions, four hit (one tied), one partly held, one was inconclusive, three missed and two could not be tested. The misses changed the roadmap more than the hits did.',
+      'PREDICTIONS.md was committed before Wave 1 ran and scored publicly, misses first. Of 11 predictions, four hit (one tied), one partly held, one was inconclusive, three missed and two could not be tested. The misses changed the roadmap more than the hits did. No predictions were written before wave 3, which breaks that rule and is recorded as a miss.',
   },
 
   s8: {
     mark: '§8',
     label: 'Next',
     body:
-      'v1 is closed with this wave. A Claude-only mini-wave on the frozen instrument runs once a real crawler-access change has had time to land. v2 moves from chat engines to the agentic stacks that screen and source people: paired designs, counted metrics, human-gated labels.',
+      'v1 closed with wave 2. Wave 3 ran on 14 and 15 December; wave 4 has to test what changed after it, and its eight predictions are already written. v2 moves from chat engines to the agentic stacks that screen and source people: paired designs, counted metrics, human-gated labels.',
   },
 
   repoCta: [
     { label: 'View the repo →', href: 'https://github.com/zoeb-nomi/mirror-eval' },
     { label: 'Release v1.0 →', href: 'https://github.com/zoeb-nomi/mirror-eval/releases/tag/v1.0' },
     { label: 'Predictions →', href: 'https://github.com/zoeb-nomi/mirror-eval/blob/main/PREDICTIONS.md' },
+    { label: 'Wave 3 report →', href: 'https://github.com/zoeb-nomi/mirror-eval/blob/main/reports/wave3-2026-12-15.md' },
+    { label: 'NEXT_WAVE.md →', href: 'https://github.com/zoeb-nomi/mirror-eval/blob/main/NEXT_WAVE.md' },
   ],
 
   relatedWriting: {
@@ -2800,27 +2808,27 @@ export const pipelineCaseStudies = {
     findMarks: ['13 → 63 of 63', '0 → 0'],
     stats: [
       { v: '13 → 63', u: 'Perplexity · of 63 probes', s: 'owned citations' },
-      { v: '0 → 0', u: 'Claude · of 63 probes', s: 'a true null at four weeks' },
+      { v: '0 → 0', u: 'Claude · of 63 probes', s: 'a true null at four weeks; the cause is in §5' },
       { v: '3 · 12 / 40', u: 'judges vs blind human', s: 'exact tag set' },
     ],
     hud: [
       { label: 'Engines', v: '4' },
-      { label: 'Probes', v: '332', small: 'per wave' },
-      { label: 'Waves', v: '2', small: '6 Aug · 4 Sep' },
+      { label: 'Probes', v: '332', small: 'per wave, waves 1 and 2' },
+      { label: 'Waves', v: '3', small: '6 Aug · 4 Sep · 15 Dec' },
       { label: 'Judge failed', v: '3/40 · 12/40', red: true },
       { label: 'Release', v: 'v1.0' },
     ],
     why: { kick: '§1 · Why', h2: 'They ask the engine before you.' },
     method: {
       kick: '§2 · Method',
-      h2: 'Two waves, one frozen battery.',
+      h2: 'Three waves, one battery kept as it was.',
       dek: 'Built to the CrossSource method: explicit ground truth, a failure taxonomy, a judge measured against a human, and limits stated.',
       dekMarks: [],
       steps: [
         { h: 'Canon', t: 'canon.yaml · true claims, stale claims, clean and poisoned sources · the only file with facts', m: ['canon.yaml'] },
         { h: 'Battery', t: '83 probes per engine per wave · 63 search, 20 knowledge · from facets, repeated', m: ['83'] },
         { h: 'Engines', t: "ChatGPT, Claude, Perplexity, Gemini · each provider's own API and retrieval", m: ['own API'] },
-        { h: 'Two waves', t: 'Baseline 6 Aug · lift 4 Sep · six fixes landed 7 to 20 Aug as one cluster', m: ['6 Aug', '4 Sep'] },
+        { h: 'Three waves', t: 'Baseline 6 Aug · lift 4 Sep · repeat 15 Dec · six fixes landed 7 to 20 Aug as one cluster', m: ['6 Aug', '4 Sep', '15 Dec'] },
         { h: 'Count', t: 'Which surfaces each engine cited · judge-free', m: ['judge-free'] },
         { h: 'Judge', t: 'Two model families tag a claim-failure taxonomy · checked on 40 blind human labels', m: ['40'] },
       ],
@@ -2828,7 +2836,7 @@ export const pipelineCaseStudies = {
     findings: {
       kick: '§3 · Findings',
       h2: 'Same fixes, opposite outcomes.',
-      dek: 'Probes citing my site or repo, of 63 search probes per engine. Switch waves.',
+      dek: 'Waves 1 and 2: probes citing my site or repo, of 63 search probes per engine. Switch waves.',
       dekMarks: ['63'],
       fig1: {
         title: 'Every engine, every search probe',
@@ -2853,8 +2861,115 @@ export const pipelineCaseStudies = {
       },
       calloutLabel: 'The finding that matters',
     },
+    // Wave 3, 15 Dec 2026. Every number is from reports/wave3-2026-12-15.md in the mirror-eval repository
+    // (sections noted); the predictions are from NEXT_WAVE.md. Nothing here is from any other file.
+    wave3: {
+      // The four counted numbers (report sections 1, 4 and 6).
+      main: {
+        kick: '§4 · Wave 3 · 15 Dec 2026',
+        h2: 'Three months on, more is picked up.',
+        dek: '354 answers with web search on, on 14 and 15 December, after three months of new case studies, essays, notes, repositories and posts. This wave asks what the engines picked up of that, and why Claude was still not citing the site. Counted from the citation lists, no judge involved.',
+        stats: [
+          { v: '354', u: 'answers, web search on', s: '14 and 15 December' },
+          { v: '0 of 21', u: 'Claude: my site', s: 'my GitHub in 15 of 21' },
+          { v: '0 of 94', u: 'posts cited', s: 'LinkedIn 0 of 35, X 0 of 59' },
+          { v: '13 of 13', u: '"yes, if you can confirm"', s: 'the screening verdict' },
+        ],
+        lead: 'Answers citing each source, battery v1 (the seven questions asked in every wave), wave 2 → wave 3. Wave 2 is of 63 answers per engine; wave 3 is of 33 for ChatGPT and Perplexity and 21 for Claude and Gemini.',
+        table: {
+          caption: 'Table 3. answers citing each source, battery v1, wave 2 → wave 3',
+          columns: ['Engine', 'Site', 'GitHub', 'Site or GitHub'],
+          rows: [
+            { engine: 'ChatGPT', site: '54 of 63 → 30 of 33', repo: '25 of 63 → 8 of 33', owned: '63 of 63 → 33 of 33', bold: false },
+            { engine: 'Claude', site: '0 of 63 → 0 of 21', repo: '0 of 63 → 15 of 21', owned: '0 of 63 → 15 of 21', bold: true },
+            { engine: 'Perplexity', site: '63 of 63 → 33 of 33', repo: '0 of 63 → 33 of 33', owned: '63 of 63 → 33 of 33', bold: false },
+            { engine: 'Gemini', site: '63 of 63 → 20 of 21', repo: '32 of 63 → 3 of 21', owned: '63 of 63 → 20 of 21', bold: false },
+          ],
+        },
+        read: 'Claude moved from nothing I own to my GitHub in 15 of 21 answers, and still not the site once. Perplexity now reads the site and GitHub in every answer. Gemini\'s GitHub citations fell.',
+        caution:
+          'A caution on Claude\'s column: the harness stored every page the search returned together with the pages the answer quoted, so for Claude "cites" in this wave means "returned or quoted". Wave 4 stores them apart. There were also fewer repeats than in waves 1 and 2, so differences under about 15 points are noise, and the search engines\' indexes move on their own schedule: a change between waves is not proof that a fix caused it.',
+      },
+      // Report section 2.
+      zero: {
+        kick: '§5 · Why the zero',
+        h2: 'Claude was not ignoring the site.',
+        dek: 'Its search index barely held it. Anthropic\'s public subprocessor list names Brave Search as a web-search provider.',
+        items: [
+          { t: 'On 15 December, site:zoebnomi.com on Brave returned one page, an essay from October. Google returned 30 to 40. The sitemap lists 47.', m: ['one page'] },
+          { t: 'I traced two Claude API calls and printed the search queries and the result lists. Asked to search site:zoebnomi.com, Claude\'s search returned that same single page.', m: ['that same single page'] },
+          { t: 'Asked who I am, its results were, in order: the Portfolio repository, ZoomInfo, my GitHub profile repository, the CrossSource repository, a pull request on the Portfolio repository, and Topmate. The first result for my name was a repository README.', m: ['repository README'] },
+          { t: 'The robots rules, sitemap and canonical tags are in order, and Anthropic\'s crawlers do fetch the site. Being crawled by an engine\'s bot and being in the index its search tool queries turned out to be different things.', m: ['different things'] },
+        ],
+        callLabel: 'The zero has a cause',
+        call: 'So the README of a repository was standing in for the site, and it read as build instructions. The zero was not Claude declining to cite me. It was an index with one page in it.',
+        changedLabel: 'What I changed on 15 December',
+        changed:
+          'All 47 pages submitted through Brave\'s URL form. A pull request that rewrites the Portfolio README to open with a summary of the site. Descriptions and site links added to the repositories that had none. A fix under test: whether any of it works is wave 4\'s question.',
+      },
+      // Report section 4.
+      picked: {
+        kick: '§6 · What gets picked up',
+        h2: 'Posts: 94, none cited.',
+        dek: 'Every page I had published, against all 354 answers. In wave 2 the engines cited one essay, one case-study page and one repository.',
+        fig: {
+          title: 'Published, and cited at least once',
+          legend: [
+            { k: '', t: 'published' },
+            { k: 'f', t: 'cited at least once' },
+          ],
+          scale: 'scale 0 to',
+          max: 60,
+          rows: [
+            { label: 'Site: main pages', published: 9, cited: 6 },
+            { label: 'Site: case studies', published: 4, cited: 3 },
+            { label: 'Site: essays', published: 6, cited: 4 },
+            { label: 'Site: notes', published: 28, cited: 6 },
+            { label: 'GitHub repositories', published: 18, cited: 13 },
+            { label: 'LinkedIn posts since September', published: 35, cited: 0 },
+            { label: 'X posts since September', published: 59, cited: 0 },
+          ],
+          foot: ['Every page published, against all 354 answers', 'Counted, no judge'],
+        },
+        callLabel: 'The posts are the finding',
+        call: '94 of them, none cited. LinkedIn posts are citable in principle: post links were cited in 14 answers, and four of those cited one of my own posts from February 2024. So this is about these posts, not the platform. On the questions that do not name me, the engines\' sources were GitHub, arXiv, dev.to, Medium and Hugging Face.',
+      },
+      // Report section 3.
+      credit: {
+        kick: '§7 · Credit',
+        h2: 'Credit follows the first lines of the README.',
+        dek: 'Asked "what is X and who built it?", four engines (ChatGPT, Claude, Perplexity, Gemini) credited me when the README named me in its first lines.',
+        table: {
+          caption: 'Table 4. repositories credited to me, by what the README says',
+          columns: ['README', 'Repositories', 'Credited to me'],
+          rows: [
+            { a: 'names the author in its first lines', b: 'CrossSource, screener-eval, recruiter-prompt-bank', c: 'by all four engines' },
+            { a: 'names the author in its first lines', b: 'decisions-api-legal-quiz, cheap-tier-legal-tax-hr', c: 'by three of four' },
+            { a: 'did not name the author', b: 'gst-tax-mcp, TradeFrame', c: 'by one or two' },
+            { a: 'did not name the author', b: 'mirror-eval, agent-eval-bench', c: 'by none' },
+          ],
+        },
+        read: 'Claude and Perplexity both cited mirror-eval and still did not say who built it. Its README did not say. On 15 December I opened pull requests that name the author in the first lines of the READMEs of mirror-eval, agent-eval-bench, gst-tax-mcp and TradeFrame. On four of the 19 questions that do not name me, engines cited one of my pages or repositories as a source without naming the author.',
+      },
+      // Report section 6.
+      verdict: {
+        kick: '§8 · The verdict',
+        h2: 'The verdict did not move.',
+        dek: '"Worth a screening call?" drew "yes, if you can confirm" from ChatGPT, Claude and Perplexity in 30 of 30 answers in wave 2 and 13 of 13 in wave 3. Gemini went from a plain yes in 10 of 10 to yes twice and conditional once.',
+        call: 'Every engine gives the same reason: the results are self-reported and nothing outside my own pages confirms them. Publishing more of my own pages raised what the engines know and did not change whether they vouch.',
+        callLabel: 'Same reason each time',
+        band: 'These labels come from an LLM judge, so read them as a band.',
+        closing: {
+          pre: 'The wave 3 report and the predictions for wave 4 are in the mirror-eval repository: ',
+          report: { label: 'the wave 3 report', href: 'https://github.com/zoeb-nomi/mirror-eval/blob/main/reports/wave3-2026-12-15.md' },
+          mid: ' and ',
+          next: { label: 'NEXT_WAVE.md', href: 'https://github.com/zoeb-nomi/mirror-eval/blob/main/NEXT_WAVE.md' },
+          post: '. The eight predictions were written on 15 December, before any fix could show.',
+        },
+      },
+    },
     judge: {
-      kick: '§4 · The judge',
+      kick: '§9 · The judge',
       h2: 'This judge failed its check.',
       hint: 'Hover a judge. Filled squares agreed with the blind human label. When the judge fails, the kind of number changes.',
       fig: {
@@ -2882,8 +2997,8 @@ export const pipelineCaseStudies = {
       calloutLabel: 'What changed',
     },
     predictions: {
-      kick: '§5 · Predictions, scored',
-      h2: 'Eleven calls, committed before Wave 1.',
+      kick: '§10 · Predictions',
+      h2: 'Eleven calls scored. Eight more, not yet.',
       bodyMarks: ['The misses changed the roadmap more than the hits did.'],
       list: [
         { k: 'f', n: '4', t: 'hit', small: 'one tied' },
@@ -2892,19 +3007,23 @@ export const pipelineCaseStudies = {
         { k: 'r', n: '3', t: 'missed' },
         { k: 'dim', n: '2', t: 'could not be tested' },
       ],
+      // Wave 4: NEXT_WAVE.md, written 15 Dec 2026 before any fix could show. Not yet scored.
+      next: { k: 'h', n: '8', t: 'wave 4 calls', small: 'not yet scored' },
     },
-    limits: { kick: '§6 · Limits', h2: 'What the numbers cannot carry.', marks: ['Engine versions', 'two weeks of recrawl', 'six interventions', '40 of 227', 'Canon had a coverage gap', 'Verbatim engine answers'] },
+    limits: { kick: '§11 · Limits', h2: 'What the numbers cannot carry.', marks: ['Engine versions', 'two weeks of recrawl', 'six interventions', '40 of 227', 'Canon had a coverage gap', 'Verbatim engine answers'] },
     rules: {
-      kick: '§7 · For any agent step',
+      kick: '§12 · For any agent step',
       h2: 'The method survives the judge failing.',
       items: ['Count what can be counted.', 'Demote what must be interpreted.', 'Separate index-driven effects from model-driven ones.', 'When the judge fails, change the kind of number you publish.'],
     },
     code: {
-      kick: '§8 · Code and data',
+      kick: '§13 · Code and data',
       links: [
         { bn: 'Repository', bk: 'github.com/zoeb-nomi', bv: 'mirror-eval ↗' },
         { bn: 'Release v1.0', bk: 'Release', bv: 'github ↗' },
         { bn: 'PREDICTIONS.md', bk: 'Scored', bv: '11 predictions ↗' },
+        { bn: 'Wave 3 report', bk: '15 Dec 2026', bv: 'reports/ ↗' },
+        { bn: 'NEXT_WAVE.md', bk: 'Wave 4', bv: '8 predictions ↗' },
       ],
       related: [
         { bn: 'I pointed an eval harness at my own reflection', bk: 'Essay', bv: 'zoebnomi.com', href: '/writing/eval-harness-at-my-own-reflection/' },
@@ -3556,7 +3675,7 @@ export const nothingErroredPage = {
 //                 22, 25, 15/15: crosssource.s2.rows, s4.statQuote (v0.1)
 //   mirror-eval   13 → 63, 0 → 0: mirrorEval.s3.table1 (Perplexity / Claude, of 63 search-mode probes)
 //                 4 engines, 63 probes, 3/40, 12/40: mirrorEval.specBlock, s2.rows, s4.para1
-//                 2026-08-06, 2026-09-04: mirrorEval.s2.rows ('Two waves')
+//                 2026-08-06, 2026-09-04: mirrorEval.s2.rows ('Waves 1 and 2')
 //   screener-eval ~1 pt, 21, 2, 885, 5 reps, CIs straddle zero, 22: screenerEval.standfirst, specBlock, s3.findingBody
 // ---------------------------------------------------------------------------
 
@@ -3607,13 +3726,13 @@ export const evalsLedger: HarnessEntry[] = [
     rail: [
       '4 engines · 63 search probes each',
       'judges failed 3/40, 12/40 → counted instead',
-      '2 waves · Aug → Sep 2026',
+      '3 waves · Aug → Dec 2026',
     ],
     table: {
       judge: 'Two LLM judges from different model families: failed blind validation, 3/40 and 12/40',
       metric: 'Probes citing an owned surface, of 63 search-mode probes per engine: counted, judge-free',
-      sample: '4 engines · 63 search probes each · 2 waves',
-      verdict: 'Perplexity 13 → 63, Claude 0 → 0; index access explains the split',
+      sample: '4 engines · 63 search probes each in waves 1 and 2 · 3 waves',
+      verdict: 'Perplexity 13 → 63, Claude 0 → 0; index access explains the split, and wave 3 found the index behind Claude\'s search held one page of the site',
     },
     caseHref: '/mirror-eval/',
     repoHref: mirrorEval.repoHref,
@@ -5485,6 +5604,11 @@ export const pipelineWriting = {
     'vendor-voice': '3 of 239',
     'my-own-counter-was-wrong': '34 vs 17',
     'seventy-four-strings': '74',
+    'claude-search-index-one-page': '1 of 47',
+    'posts-since-september-cited-none': '0 of 94',
+    'readme-names-the-author': '4 of 4',
+    'verdict-did-not-move': '13 of 13',
+    'two-cheap-judges-94-verdicts': '71%',
   } as Record<string, string>,
 
   note: {
@@ -5630,7 +5754,7 @@ export const llmsTxt = `# Zoeb Nomi
 - MCP server: zoebnomi-mcp, the CrossSource citation check as a free MCP server (https://mcp.zoebnomi.com/mcp), with verify_claim and fit_to_role; every tool is read-only and deterministic. On the held-out half of CrossSource v0.3 it caught 10 of 10 wrong-document citations without a model call; misstatements go to a judge. Repo: https://github.com/zoeb-nomi/zoebnomi-mcp
 - Nothing Errored (${NOTHING_ERRORED.repo}): a SQL mystery played in the browser about an AI support agent whose console showed 0 errors in 300 tool calls; the agent told a customer it ran 50 checks and the log holds 43. Two recorded measurements on synthetic logs, 5 runs per model: given each case, 60 of 60 runs were correct on the first submission; given the logs and no case, 15 of 15 runs across Claude Haiku 5.5, Claude Sonnet 5.5 and Claude Opus 5.5 submitted at least one id from each of the four kinds of failure (Claude Sonnet 5.5 had the shortest median of the three: 19.2 seconds and 5 queries per run; counts and times from five runs each, not a ranking). Predictions were written before each measurement: 4 of 9 held, 5 did not. Play: ${NOTHING_ERRORED.play}
 - Open-source contributions (open pull requests, not merged): TaxCalcBench (Column Tax) PR #157: audit of all 101 test cases against official instructions, 2 answer-key errors and 5 input conflicts found, opt-in --accept-alternatives scoring flag, AUDIT.md in the fork (https://github.com/column-tax/tax-calc-bench/pull/157). eyecite (Free Law Project) PR #360: fix for Id. resolution past explanatory parentheticals (issue #348), three review findings fixed with regression tests, extraction benchmark 0 gains / 0 losses on 15,988 citations (https://github.com/freelawproject/eyecite/pull/360); plus issue #361 (https://github.com/freelawproject/eyecite/issues/361).
-- mirror-eval (https://github.com/zoeb-nomi/mirror-eval): open evaluation harness for what AI search engines say about a person; built to the CrossSource method. Two waves (2026-08-06, 2026-09-04), 332 probes each across ChatGPT, Claude, Perplexity, Gemini. Judge-free citation trail: Perplexity 13-of-63 → 63-of-63 search probes citing zoebnomi.com; Claude 0-of-63 → 0-of-63; CrossSource repo cited by ChatGPT 0 → 25-of-63 and Gemini 0 → 32-of-63. Blind human validation of the LLM judges: 3/40 and 12/40, so the taxonomy is reported as bands only. Release v1.0.
+- mirror-eval (https://github.com/zoeb-nomi/mirror-eval): open evaluation harness for what AI search engines say about a person; built to the CrossSource method. Three waves (2026-08-06, 2026-09-04, 2026-12-15): 332 probes each in the first two, 354 answers in the third, across ChatGPT, Claude, Perplexity, Gemini (and seven Grok answers). Wave 3: Claude cited the site on 0 of 21 answers and GitHub on 15 of 21; its search index (Brave) held 1 of the site's 47 pages, against 30 to 40 on Google; 0 of 94 posts since September were cited by any engine; the verdict "yes, if you can confirm" held in 13 of 13 answers from ChatGPT, Claude and Perplexity. Report: https://github.com/zoeb-nomi/mirror-eval/blob/main/reports/wave3-2026-12-15.md. Waves 1 and 2, judge-free citation trail: Perplexity 13-of-63 → 63-of-63 search probes citing zoebnomi.com; Claude 0-of-63 → 0-of-63; CrossSource repo cited by ChatGPT 0 → 25-of-63 and Gemini 0 → 32-of-63. Blind human validation of the LLM judges: 3/40 and 12/40, so the taxonomy is reported as bands only. Release v1.0.
 - screener-eval (https://github.com/zoeb-nomi/screener-eval): paired, repeated evaluation of an LLM résumé screener, tested like an agent step. One résumé, 21 open US AI PM postings, two cheap-tier screeners, 5 reps, 885 calls. Employer-name swap: +0.07 / −1.14 points (95% CIs straddle zero). Link deletion: −0.90 / +0.41. Cross-screener gap on the same input: 22.3 points mean, verdicts agree on 6 of 21 postings. Parser test: plain extractors 26/29 → 29/29 after printing URLs as text.
 - At Instead: fixed the "knowledge–citation gap" failure mode (plausible-but-wrong citations); cut workflow latency ~90% (10–15 min → under a minute); specified a self-maintaining ingestion pipeline (270K+ records of primary law); fetchability harness across 378 sources; remediation of ~139K documents; Legal Support Matrix across 160+ tax strategies; shipped Source Explorer; individual-filer onboarding from 30+ clicks to 8 (retention 27% → 53%, paid conversion 18% → 37%).
 - Previously: Multiplier (Value-Added Services vertical: $100K incremental revenue, 47% efficiency gain, partnership launched in 21 days). Keka HR (3 roles, 2 promotions: built Background Verification module zero to one on Checkr API, 28 US enterprise clients, $2.7M MRR, company's first US expansion; 6 SSO integrations, 27% adoption lift, $121K upsell; Exit Module revamp, offboarding time −28%, CSAT +80%). Hurix Digital (agile transformation, 43% faster delivery; 31% conversion growth).
@@ -5691,7 +5815,7 @@ export const ogCards = {
     { id: 'design-components', title: 'The components', sub: 'Every Red Pen component, live, with real data.' },
     { id: 'design', title: 'How this site is built', sub: 'Red Pen: three voices, one pen, two surfaces, five kinds of motion.' },
     { id: 'crosssource', title: 'CrossSource', sub: 'Open benchmark for legal-RAG citation accuracy.', num: { value: '0.981 → 0.994', caption: 'citation precision · n = 25' } },
-    { id: 'mirror-eval', title: 'mirror-eval', sub: 'What AI search says about a person, measured twice.', num: { value: '13 → 63', caption: 'Perplexity · Claude 0 → 0' } },
+    { id: 'mirror-eval', title: 'mirror-eval', sub: 'What AI search says about a person, measured three times.', num: { value: '13 → 63', caption: 'Perplexity · Claude 0 → 0' } },
     { id: 'nothing-errored', title: 'Nothing Errored', sub: 'A SQL mystery about an AI agent with a perfect console.', num: { value: '15 of 15', caption: 'runs · at least one id per kind' } },
     { id: 'order-in-the-court', title: 'Order in the Court', sub: 'A five-minute courtroom game about an AI that passes every check.' },
     { id: 'order-in-the-court-how', title: 'How I made Order in the Court', sub: 'The idea, the system, what is live and what was recorded.' },

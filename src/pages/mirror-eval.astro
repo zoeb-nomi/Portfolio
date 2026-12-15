@@ -24,10 +24,12 @@ const m = mirrorFig();
 const cap = (t: string) => t.charAt(0).toUpperCase() + t.slice(1);
 const range = (n: number) => Array.from({ length: n }, (_, i) => i);
 const tile = (i: number, from: number, to: number) => (i < from ? 'f' : i < to ? 'r' : '');
-const predTiles = x.predictions.list.flatMap((p) => range(Number(p.n)).map(() => p.k));
+const predTiles = [...x.predictions.list, x.predictions.next].flatMap((p) => range(Number(p.n)).map(() => p.k));
+const w3 = x.wave3;
 const j = x.judge.fig;
 const first = m.judges[0];
 const ladder = j.ladder;
+const gapK = (n: number) => (n / w3.picked.fig.max).toFixed(4);
 ---
 
 <Base
@@ -121,6 +123,76 @@ const ladder = j.ladder;
     <CsCall label={me.s3.findingLeadIn.replace(/:$/, '')} long>{cap(me.s3.findingBody.trimStart())}</CsCall>
   </CsSection>
 
+  <CsSection id="wave3" kick={w3.main.kick} h2={w3.main.h2} wide>
+    <Fragment slot="dek">{w3.main.dek}</Fragment>
+    <div class="stats">
+      {w3.main.stats.map((s) => (
+        <div class="ro">
+          <p class="v" data-num>{s.v}</p>
+          <p class="u">{s.u}</p>
+          <p class="s">{s.s}</p>
+        </div>
+      ))}
+    </div>
+
+    <p class="cs-lead">{w3.main.lead}</p>
+    <CsTable
+      caption={w3.main.table.caption}
+      columns={w3.main.table.columns}
+      rows={w3.main.table.rows.map((r) => ({ cells: [r.engine, r.site, r.repo, r.owned], win: [false, false, r.bold, r.bold] }))}
+    />
+    <p class="cs-lead">{w3.main.read}</p>
+    <p class="cs-note">{w3.main.caution}</p>
+  </CsSection>
+
+  <CsSection id="wave3-zero" kick={w3.zero.kick} h2={w3.zero.h2} wide>
+    <Fragment slot="dek">{w3.zero.dek}</Fragment>
+    <CsList kind="lim" items={w3.zero.items.map((i) => rich(i.t, i.m))} />
+    <CsCall label={w3.zero.callLabel} long>{w3.zero.call}</CsCall>
+    <p class="cs-lead"><b>{w3.zero.changedLabel}.</b> {w3.zero.changed}</p>
+  </CsSection>
+
+  <CsSection id="wave3-picked" kick={w3.picked.kick} h2={w3.picked.h2} wide>
+    <Fragment slot="dek">{w3.picked.dek}</Fragment>
+    <CsFig no={`${P.shared.figNo} 4`} title={w3.picked.fig.title} foot={w3.picked.fig.foot}>
+      <CsLegend slot="top" items={w3.picked.fig.legend} />
+      <p class="lab cs-glab">{w3.picked.fig.scale} {w3.picked.fig.max}</p>
+      <div class="cs-bars">
+        {w3.picked.fig.rows.map((r) => (
+          <div class="cs-br">
+            <p class="bl">{r.label}</p>
+            <div class="bt">
+              <i class="ghost" style={`--k:${gapK(r.published)}`}></i>
+              <i class={r.cited === 0 ? 'r' : undefined} style={`--k:${gapK(r.cited)}`}></i>
+            </div>
+            <p class="bv2">{r.cited} of {r.published}</p>
+          </div>
+        ))}
+      </div>
+    </CsFig>
+    <CsCall label={w3.picked.callLabel} long>{w3.picked.call}</CsCall>
+  </CsSection>
+
+  <CsSection id="wave3-credit" kick={w3.credit.kick} h2={w3.credit.h2} wide>
+    <Fragment slot="dek">{w3.credit.dek}</Fragment>
+    <CsTable
+      caption={w3.credit.table.caption}
+      columns={w3.credit.table.columns}
+      textCols={3}
+      rows={w3.credit.table.rows.map((r) => ({ cells: [r.a, r.b, r.c] }))}
+    />
+    <p class="cs-lead">{w3.credit.read}</p>
+  </CsSection>
+
+  <CsSection id="wave3-verdict" kick={w3.verdict.kick} h2={w3.verdict.h2} wide>
+    <Fragment slot="dek">{w3.verdict.dek}</Fragment>
+    <CsCall label={w3.verdict.callLabel} long>{w3.verdict.call}</CsCall>
+    <p class="cs-note">{w3.verdict.band}</p>
+    <p class="cs-lead">
+      {w3.verdict.closing.pre}<a href={w3.verdict.closing.report.href}>{w3.verdict.closing.report.label}</a>{w3.verdict.closing.mid}<a href={w3.verdict.closing.next.href}>{w3.verdict.closing.next.label}</a>{w3.verdict.closing.post}
+    </p>
+  </CsSection>
+
   <CsSection id="judge" kick={x.judge.kick} h2={x.judge.h2} wide>
     <Fragment slot="dek">{me.s4.para1}</Fragment>
 
@@ -184,6 +256,7 @@ const ladder = j.ladder;
         {x.predictions.list.map((p) => (
           <li><i class={p.k || undefined}></i><b>{p.n}</b><span>{p.t}{p.small && <small>{p.small}</small>}</span></li>
         ))}
+        <li><i class={x.predictions.next.k}></i><b>{x.predictions.next.n}</b><span>{x.predictions.next.t}<small>{x.predictions.next.small}</small></span></li>
       </ul>
     </div>
   </CsSection>
