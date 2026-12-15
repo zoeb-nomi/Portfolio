@@ -72,6 +72,42 @@
       }
     },
     {
+      "slug": "mirror-eval",
+      "path": "/mirror-eval/",
+      "title": "mirror-eval: what four AI engines say about a person",
+      "chapterTitles": {
+        "s1": "Why",
+        "s2": "Method",
+        "s3": "Findings",
+        "s4": "Wave 3",
+        "s5": "Why the zero",
+        "s6": "What gets picked up",
+        "s7": "Credit",
+        "s8": "The verdict",
+        "s9": "The judge failed its check",
+        "s10": "Predictions",
+        "s11": "Limits",
+        "s12": "For any agent"
+      },
+      "overrides": {
+        "s0-stats": "The headline numbers. Perplexity, owned citations: 13 to 63, of 63 probes. Claude: 0 to 0, of 63 probes, a true null at four weeks, and the cause is in section 5. The judges against a blind human, on the exact tag set: 3 of 40 for one judge and 12 of 40 for the other.",
+        "s2-list": "Subject. Me. The file canon dot yaml holds the ground truth, which is true claims, stale claims, clean and poisoned sources, and it is the only file with facts in it. Point it at anyone. Engines. ChatGPT, Claude, Perplexity and Gemini, through each provider's own A P I and retrieval stack. Aggregators would bolt a third-party search layer onto the model and measure a system nobody uses. Battery. 83 probes per engine per wave, 63 in search mode and 20 in knowledge mode, which made 332 per wave in waves 1 and 2. Prompts are derived from facets, not topics, and every cell is repeated, because a single probe cannot tell the statement the fix worked from the statement we resampled. Waves 1 and 2. Baseline on 6 August 2026, lift on 4 September 2026. Identical battery, canon and composition. Wave 3. 15 December 2026, with answers on 14 and 15 December: 354 answers with web search on, with fewer repeats than waves 1 and 2 to hold the run to a small budget. Battery version 1 unchanged as the like-for-like set, plus a new battery version 2 of questions that name me and questions that do not. Grok was added and stopped after seven answers, at about 0.50 dollars each. Between the waves, 7 to 20 August: six changes to the surfaces engines read, a Bing Webmaster submission, a homepage link to the CrossSource repo, LinkedIn and profile-page cleanup, a D O I and identifier records, and a new writing page. They landed as a cluster, and are attributed as one. Two judges from different model families tag every answer against a claim-failure taxonomy; then a blind, stratified human-labelled sample of 40 decides whether any judged number can be cited. Two kinds of number. Counted: which surfaces each engine actually cited, with no judge. Judged: taxonomy categories, reported as bands unless validation says otherwise.",
+        "s3-fig1": "Figure 1 shows every engine on every search probe, one square per probe, with a switch between wave 1 and wave 2. In wave 2, ChatGPT is 63 of 63, Claude is 0 of 63, Perplexity is 63 of 63 and Gemini is 63 of 63. In wave 1, ChatGPT was 62 of 63, Claude 0 of 63, Perplexity 13 of 63 and Gemini 61 of 63.",
+        "s3-table1": "Table 1 gives owned-surface citations by engine, wave 1 to wave 2. In the column for my site or repo: ChatGPT went from 62 to 63, Claude from 0 to 0, Perplexity from 13 to 63, and Gemini from 61 to 63. The columns for the site alone and for GitHub alone are on the page.",
+        "s3-fig2": "Figure 2 shows what filled the gap, wave 1 to wave 2, with each group on its own scale. For Claude, on a scale of 0 to 80: citations to four poisoned name-etymology and job-board pages went from 79 to 11, and citations to zoominfo dot com, a data broker, went from 0 to 74. For Perplexity, on a scale of 0 to 240: citations to wrong-person pages, I M D B, nomi dot A I and YouTube, went from 228 to 36.",
+        "s3-table2": "Table 2 gives the same three counts by surface and engine: the four poisoned pages on Claude, 79 to 11; zoominfo dot com on Claude, 0 to 74; and the wrong-person pages on Perplexity, 228 to 36.",
+        "s4-stats": "354 answers, with web search on, on 14 and 15 December. For Claude, 0 of 21 answers cite my site, and my GitHub is cited in 15 of 21. 0 of 94 posts cited: LinkedIn 0 of 35, and X 0 of 59. 13 of 13 gave the screening verdict, yes, if you can confirm.",
+        "s4-table": "Table 3 gives answers citing each source on battery version 1, wave 2 to wave 3. For my site or GitHub: ChatGPT went from 63 of 63 to 33 of 33. Claude went from 0 of 63 to 15 of 21. Perplexity went from 63 of 63 to 33 of 33. Gemini went from 63 of 63 to 20 of 21. For the site alone, Claude went from 0 of 63 to 0 of 21. The other columns are on the page.",
+        "s5-list": "One. On 15 December, a site search for zoebnomi dot com on Brave returned one page, an essay from October. Google returned 30 to 40. The sitemap lists 47. Two. I traced two Claude A P I calls and printed the search queries and the result lists. Asked to search for zoebnomi dot com, Claude's search returned that same single page. Three. Asked who I am, its results were, in order: the Portfolio repository, ZoomInfo, my GitHub profile repository, the CrossSource repository, a pull request on the Portfolio repository, and Topmate. The first result for my name was a repository read me. Four. The robots rules, sitemap and canonical tags are in order, and Anthropic's crawlers do fetch the site. Being crawled by an engine's bot and being in the index its search tool queries turned out to be different things.",
+        "s6-fig": "Figure 4 shows what I published, and how much of it was cited at least once, against all 354 answers, counted with no judge. Site main pages: 6 of 9. Site case studies: 3 of 4. Site essays: 4 of 6. Site notes: 6 of 28. GitHub repositories: 13 of 18. LinkedIn posts since September: 0 of 35. X posts since September: 0 of 59.",
+        "s7-table": "Table 4 shows repositories credited to me, by what the read me says. Where the read me names the author in its first lines: CrossSource, screener eval and recruiter prompt bank were credited to me by all four engines, and decisions A P I legal quiz and cheap tier legal tax H R by three of four. Where the read me did not name the author: G S T tax M C P and TradeFrame were credited by one or two, and mirror eval and agent eval bench by none.",
+        "s9-fig": "Figure 3 sets the judges against a blind human. The Claude judge matched the exact tag set on 3 of 40, 8 percent. The Gemini judge matched on 12 of 40, 30 percent. The CrossSource judge, which was a different test, matched on 15 of 15, 100 percent. The two judges agreed with each other on 117 of 332 answers, 35 percent. Ten repeats of one prompt changed the tag set 86 percent of the time. Counted numbers are the surfaces cited, with no judge, and judged numbers are taxonomy categories, bands only, never rates. One number is computed against canon: poisoned citation, 27 percent to 19 percent.",
+        "s10-list": "The scored predictions: four hit, one of them tied; one partly held; one was inconclusive; three missed; and two could not be tested. Eight more, the wave 4 calls, are not yet scored.",
+        "s11-list": "One. Engine versions are not verifiably frozen between waves. The citation trail is index-driven and robust to that; the taxonomy is not. Two. The last fixes had about two weeks of recrawl, not four. Three. The six interventions were a cluster, not isolated tests. Four. Human validation covers 40 of 227 eligible items, stratified, not a full audit. Five. Canon had a coverage gap: several fabricated numbers were true, published figures missing from canon dot yaml. Six. Verbatim engine answers are withheld because cited surfaces can include other people's public posts.",
+        "s12-list": "One. Count what can be counted. Two. Demote what must be interpreted. Three. Separate index-driven effects from model-driven ones. Four. When the judge fails, change the kind of number you publish."
+      }
+    },
+    {
       "slug": "nothing-errored",
       "path": "/nothing-errored/",
       "title": "Nothing Errored: the agent said 50 checks, the log holds 43",

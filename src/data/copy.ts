@@ -7,6 +7,7 @@
 import audioMisses from './audio/nobody-reports-the-misses.json';
 import audioDecisions from './audio/decisions-api-legal-quiz.json';
 import audioCrosssource from './audio/crosssource.json';
+import audioMirror from './audio/mirror-eval.json';
 
 // Nothing Errored: the two addresses the page, the builds ledger and llms.txt all read. Neither is live at the time
 // of writing; both are to be confirmed at publish. This is the only place they are typed.
@@ -322,9 +323,10 @@ export const mirrorEvalJsonLd = {
   author: { '@type': 'Person', name: 'Zoeb Nomi', url: 'https://www.zoebnomi.com' },
   audio: {
     '@type': 'AudioObject',
-    contentUrl: 'https://www.zoebnomi.com/audio/mirror-eval.mp3',
+    contentUrl: `https://www.zoebnomi.com${audioMirror.src}`,
     encodingFormat: 'audio/mpeg',
-    duration: 'PT7M25S',
+    duration: `PT${Math.floor(audioMirror.duration / 60)}M${audioMirror.duration % 60}S`,
+    caption: `https://www.zoebnomi.com${audioMirror.captions}`,
     name: 'mirror-eval: narration',
   },
 };
@@ -2241,33 +2243,8 @@ export const mirrorEval = {
   repoHref: 'https://github.com/zoeb-nomi/mirror-eval',
   repoLabel: 'github.com/zoeb-nomi/mirror-eval',
 
-  audio: {
-    src: '/audio/mirror-eval.mp3',
-    duration: 445,
-    label: 'Listen to this piece',
-    note: 'Read by a synthetic voice (Kokoro).',
-    chapters: [
-      { id: 's1', title: 'Why this exists', start: 43.9 },
-      { id: 's2', title: 'Method', start: 89.4 },
-      { id: 's3', title: 'Findings', start: 174.0 },
-      { id: 's4', title: 'The judge failed, because I checked the judge', start: 285.8 },
-      { id: 's5', title: 'What this demonstrates', start: 343.1 },
-      { id: 's6', title: 'Limitations', start: 371.3 },
-      { id: 's7', title: 'Predictions, scored', start: 411.0 },
-      { id: 's8', title: 'Next', start: 424.5 },
-    ],
-    cues: [
-      ['s0-title', 0.0, 4.27], ['s0-dek', 4.87, 31.17], ['s0-stats', 31.77, 42.65],
-      ['s1-cue', 43.85, 46.03], ['s1-p0', 46.63, 88.18],
-      ['s2-cue', 89.38, 91.11], ['s2-list', 91.71, 172.76],
-      ['s3-cue', 173.96, 175.81], ['s3-p0', 176.41, 182.66], ['s3-table1', 183.26, 219.62], ['s3-p1', 220.22, 223.63], ['s3-table2', 224.23, 248.17], ['s3-p2', 248.77, 284.56],
-      ['s4-cue', 285.76, 289.26], ['s4-p0', 289.86, 320.97], ['s4-p1', 321.57, 336.9], ['s4-quote', 337.5, 341.9],
-      ['s5-cue', 343.1, 345.45], ['s5-p0', 346.05, 370.07],
-      ['s6-cue', 371.27, 373.27], ['s6-p0', 373.87, 409.82],
-      ['s7-cue', 411.02, 413.32], ['s7-p0', 413.92, 423.33],
-      ['s8-cue', 424.53, 426.3], ['s8-p0', 426.9, 445.46],
-    ] as Cue[],
-  },
+  // Narration from scripts/audio (spoken versions of the tables and figures are in scripts/audio/pages.json).
+  audio: { ...audioMirror, cues: audioMirror.cues as [string, number, number][] },
 
   s1: {
     mark: '§1',
