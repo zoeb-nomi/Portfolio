@@ -102,7 +102,7 @@ export function waveData() {
     return { label: r.engine, from, to };
   });
   const of = Number((/of (\d+) search-mode probes/.exec(me.s3.intro) ?? fail('the search-mode probe count'))[1]);
-  const waves = find(me.s2.rows, (r) => r.term === 'Two waves', 'mirrorEval.s2 "Two waves" row');
+  const waves = find(me.s2.rows, (r) => r.term === 'Waves 1 and 2', 'mirrorEval.s2 "Waves 1 and 2" row');
   const wavesText = 'body' in waves ? (waves.body ?? '') : '';
   const d = /Baseline (\d{4}-\d{2}-\d{2}), lift (\d{4}-\d{2}-\d{2})/.exec(wavesText) ?? fail('the two wave dates');
   const short = (iso: string) => formatDate(iso).split(' ').slice(0, 2).join(' ');
@@ -189,7 +189,7 @@ export function proofData() {
   const meJudge = /(\d+)\/(\d+)/.exec(spec(me.specBlock, 'Judge failed')) ?? fail('the mirror-eval judge value');
   return [
     { value: calls, suffix: '', label: 'scored calls in screener-eval', href: '/screener-eval/' },
-    { value: probes, suffix: '', label: 'probes per wave in mirror-eval, over two waves', href: '/mirror-eval/' },
+    { value: probes, suffix: '', label: 'probes per wave in mirror-eval, in each of its first two waves', href: '/mirror-eval/' },
     { value: Number(csJudge[1]), suffix: ` of ${csJudge[2]}`, label: 'judge verdicts matched a blind human in CrossSource v0.1', href: '/crosssource/' },
     { value: Number(meJudge[1]), suffix: ` of ${meJudge[2]}`, label: "the Claude judge matched a blind human's exact tag set in mirror-eval", href: '/mirror-eval/' },
   ];
