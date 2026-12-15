@@ -7,12 +7,14 @@ interface Props {
   id?: string;
   /** Extra class on the figure, e.g. a top margin. */
   gap?: boolean;
+  /** Read-along anchor (data-narr) for the narration pipeline. */
+  narr?: string;
 }
 
-const { no, title, foot = [], id, gap = false } = Astro.props;
+const { no, title, foot = [], id, gap = false, narr } = Astro.props;
 ---
 
-<figure class:list={['cs-fig', gap && 'gap']} id={id}>
+<figure class:list={['cs-fig', gap && 'gap']} id={id} data-narr={narr}>
   <div class="cs-fig-top">
     <p class="cs-fig-t"><span class="fno">{no}</span>{title}</p>
     <slot name="top" />

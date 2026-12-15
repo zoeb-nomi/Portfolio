@@ -29,6 +29,23 @@
     "OpenAI": "Open A I",
     "claude-opus-4-8": "Claude Opus 4.8",
     "claude-haiku-4-5": "Claude Haiku 4.5",
-    "gpt-5-mini": "G P T 5 mini"
+    "gpt-5-mini": "G P T 5 mini",
+    "ChatGPT": "Chat G P T",
+    "README": "read me",
+    "READMEs": "read mes",
+    "NEXT_WAVE.md": "next wave dot M D",
+    "PREDICTIONS.md": "predictions dot M D",
+    "canon.yaml": "canon dot yaml",
+    "poisoned_citation": "poisoned citation",
+    "recruiter-prompt-bank": "recruiter prompt bank",
+    "cheap-tier-legal-tax-hr": "cheap tier legal tax H R",
+    "gst-tax-mcp": "G S T tax M C P",
+    "agent-eval-bench": "agent eval bench",
+    "USD": "U S dollars",
+    "DOI": "D O I",
+    "arXiv": "archive",
+    "v1": "Version 1",
+    "v2": "Version 2",
+    "v1.0": "Version 1.0"
   }
 }

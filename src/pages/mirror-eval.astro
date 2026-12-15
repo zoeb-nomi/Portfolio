@@ -43,24 +43,24 @@ const gapK = (n: number) => (n / w3.picked.fig.max).toFixed(4);
 
   <CaseTabs current={1} repoHref={me.repoHref} repoLabel={me.repoLabel} />
 
-  <CsHead kick={x.kick} h1={x.h1} find={rich(me.standfirst, x.findMarks)} stats={x.stats} hud={x.hud}>
+  <CsHead kick={x.kick} h1={x.h1} find={rich(me.standfirst, x.findMarks)} stats={x.stats} hud={x.hud} narr>
     {me.audio && <AudioPlayer audio={me.audio} articleId="mirror-eval" />}
   </CsHead>
 
-  <CsSection id="why" kick={x.why.kick} h2={x.why.h2} wide>
+  <CsSection id="why" kick={x.why.kick} h2={x.why.h2} wide narr="s1">
     <Fragment slot="dek">{me.s1.body}</Fragment>
   </CsSection>
 
-  <CsSection id="method" kick={x.method.kick} h2={x.method.h2}>
+  <CsSection id="method" kick={x.method.kick} h2={x.method.h2} narr="s2">
     <Fragment slot="dek"><CsParts parts={rich(x.method.dek, x.method.dekMarks)} /></Fragment>
     <CsStrip steps={x.method.steps} />
-    <CsSpecList label={P.shared.methodDetail} items={me.s2.rows.map((r) => ({ dt: r.term, parts: rowParts(r) }))} />
+    <CsSpecList narr="s2-list" label={P.shared.methodDetail} items={me.s2.rows.map((r) => ({ dt: r.term, parts: rowParts(r) }))} />
   </CsSection>
 
-  <CsSection id="findings" kick={x.findings.kick} h2={x.findings.h2}>
+  <CsSection id="findings" kick={x.findings.kick} h2={x.findings.h2} narr="s3">
     <Fragment slot="dek"><CsParts parts={rich(x.findings.dek, x.findings.dekMarks)} /></Fragment>
 
-    <figure class="cs-fig" id="me-waves">
+    <figure class="cs-fig" id="me-waves" data-narr="s3-fig1">
       <div class="cs-fig-top">
         <p class="cs-fig-t"><span class="fno">{P.shared.figNo} 1</span>{x.findings.fig1.title}</p>
         <div class="cs-seg" role="group" aria-label={x.findings.fig1.toggleLabel}>
@@ -85,15 +85,16 @@ const gapK = (n: number) => (n / w3.picked.fig.max).toFixed(4);
       <figcaption class="cs-fig-foot">{x.findings.fig1.foot.map((t) => <span>{t}</span>)}</figcaption>
     </figure>
 
-    <p class="cs-lead">{me.s3.intro}</p>
+    <p class="cs-lead" data-narr="s3-p1">{me.s3.intro}</p>
     <CsTable
+      narr="s3-table1"
       caption={me.s3.table1.caption}
       columns={me.s3.table1.columns}
       rows={me.s3.table1.rows.map((r) => ({ cells: [r.engine, r.site, r.repo, r.owned], win: [false, false, false, r.bold] }))}
     />
 
-    <p class="cs-lead">{me.s3.table2Intro}</p>
-    <CsFig no={`${P.shared.figNo} 2`} title={x.findings.fig2.title} foot={x.findings.fig2.foot}>
+    <p class="cs-lead" data-narr="s3-p2">{me.s3.table2Intro}</p>
+    <CsFig narr="s3-fig2" no={`${P.shared.figNo} 2`} title={x.findings.fig2.title} foot={x.findings.fig2.foot}>
       <CsLegend slot="top" items={x.findings.fig2.legend} />
       {m.gaps.map((g) => (
         <>
@@ -114,18 +115,19 @@ const gapK = (n: number) => (n / w3.picked.fig.max).toFixed(4);
       ))}
     </CsFig>
     <CsTable
+      narr="s3-table2"
       caption={me.s3.table2.caption}
       columns={me.s3.table2.columns}
       textCols={2}
       rows={me.s3.table2.rows.map((r) => ({ cells: [r.surface, r.engine, r.count] }))}
     />
 
-    <CsCall label={me.s3.findingLeadIn.replace(/:$/, '')} long>{cap(me.s3.findingBody.trimStart())}</CsCall>
+    <CsCall label={me.s3.findingLeadIn.replace(/:$/, '')} long narr="s3-p3">{cap(me.s3.findingBody.trimStart())}</CsCall>
   </CsSection>
 
-  <CsSection id="wave3" kick={w3.main.kick} h2={w3.main.h2} wide>
+  <CsSection id="wave3" kick={w3.main.kick} h2={w3.main.h2} wide narr="s4">
     <Fragment slot="dek">{w3.main.dek}</Fragment>
-    <div class="stats">
+    <div class="stats" data-narr="s4-stats">
       {w3.main.stats.map((s) => (
         <div class="ro">
           <p class="v" data-num>{s.v}</p>
@@ -135,26 +137,27 @@ const gapK = (n: number) => (n / w3.picked.fig.max).toFixed(4);
       ))}
     </div>
 
-    <p class="cs-lead">{w3.main.lead}</p>
+    <p class="cs-lead" data-narr="s4-p1">{w3.main.lead}</p>
     <CsTable
+      narr="s4-table"
       caption={w3.main.table.caption}
       columns={w3.main.table.columns}
       rows={w3.main.table.rows.map((r) => ({ cells: [r.engine, r.site, r.repo, r.owned], win: [false, false, r.bold, r.bold] }))}
     />
-    <p class="cs-lead">{w3.main.read}</p>
-    <p class="cs-note">{w3.main.caution}</p>
+    <p class="cs-lead" data-narr="s4-p2">{w3.main.read}</p>
+    <p class="cs-note" data-narr="s4-p3">{w3.main.caution}</p>
   </CsSection>
 
-  <CsSection id="wave3-zero" kick={w3.zero.kick} h2={w3.zero.h2} wide>
+  <CsSection id="wave3-zero" kick={w3.zero.kick} h2={w3.zero.h2} wide narr="s5">
     <Fragment slot="dek">{w3.zero.dek}</Fragment>
-    <CsList kind="lim" items={w3.zero.items.map((i) => rich(i.t, i.m))} />
-    <CsCall label={w3.zero.callLabel} long>{w3.zero.call}</CsCall>
-    <p class="cs-lead"><b>{w3.zero.changedLabel}.</b> {w3.zero.changed}</p>
+    <CsList kind="lim" items={w3.zero.items.map((i) => rich(i.t, i.m))} narr="s5-list" />
+    <CsCall label={w3.zero.callLabel} long narr="s5-p1">{w3.zero.call}</CsCall>
+    <p class="cs-lead" data-narr="s5-p2"><b>{w3.zero.changedLabel}.</b> {w3.zero.changed}</p>
   </CsSection>
 
-  <CsSection id="wave3-picked" kick={w3.picked.kick} h2={w3.picked.h2} wide>
+  <CsSection id="wave3-picked" kick={w3.picked.kick} h2={w3.picked.h2} wide narr="s6">
     <Fragment slot="dek">{w3.picked.dek}</Fragment>
-    <CsFig no={`${P.shared.figNo} 4`} title={w3.picked.fig.title} foot={w3.picked.fig.foot}>
+    <CsFig narr="s6-fig" no={`${P.shared.figNo} 4`} title={w3.picked.fig.title} foot={w3.picked.fig.foot}>
       <CsLegend slot="top" items={w3.picked.fig.legend} />
       <p class="lab cs-glab">{w3.picked.fig.scale} {w3.picked.fig.max}</p>
       <div class="cs-bars">
@@ -170,33 +173,34 @@ const gapK = (n: number) => (n / w3.picked.fig.max).toFixed(4);
         ))}
       </div>
     </CsFig>
-    <CsCall label={w3.picked.callLabel} long>{w3.picked.call}</CsCall>
+    <CsCall label={w3.picked.callLabel} long narr="s6-p1">{w3.picked.call}</CsCall>
   </CsSection>
 
-  <CsSection id="wave3-credit" kick={w3.credit.kick} h2={w3.credit.h2} wide>
+  <CsSection id="wave3-credit" kick={w3.credit.kick} h2={w3.credit.h2} wide narr="s7">
     <Fragment slot="dek">{w3.credit.dek}</Fragment>
     <CsTable
+      narr="s7-table"
       caption={w3.credit.table.caption}
       columns={w3.credit.table.columns}
       textCols={3}
       rows={w3.credit.table.rows.map((r) => ({ cells: [r.a, r.b, r.c] }))}
     />
-    <p class="cs-lead">{w3.credit.read}</p>
+    <p class="cs-lead" data-narr="s7-p1">{w3.credit.read}</p>
   </CsSection>
 
-  <CsSection id="wave3-verdict" kick={w3.verdict.kick} h2={w3.verdict.h2} wide>
+  <CsSection id="wave3-verdict" kick={w3.verdict.kick} h2={w3.verdict.h2} wide narr="s8">
     <Fragment slot="dek">{w3.verdict.dek}</Fragment>
-    <CsCall label={w3.verdict.callLabel} long>{w3.verdict.call}</CsCall>
-    <p class="cs-note">{w3.verdict.band}</p>
-    <p class="cs-lead">
+    <CsCall label={w3.verdict.callLabel} long narr="s8-p1">{w3.verdict.call}</CsCall>
+    <p class="cs-note" data-narr="s8-p2">{w3.verdict.band}</p>
+    <p class="cs-lead" data-narr="s8-p3">
       {w3.verdict.closing.pre}<a href={w3.verdict.closing.report.href}>{w3.verdict.closing.report.label}</a>{w3.verdict.closing.mid}<a href={w3.verdict.closing.next.href}>{w3.verdict.closing.next.label}</a>{w3.verdict.closing.post}
     </p>
   </CsSection>
 
-  <CsSection id="judge" kick={x.judge.kick} h2={x.judge.h2} wide>
+  <CsSection id="judge" kick={x.judge.kick} h2={x.judge.h2} wide narr="s9">
     <Fragment slot="dek">{me.s4.para1}</Fragment>
 
-    <figure class="cs-fig" id="me-judge">
+    <figure class="cs-fig" id="me-judge" data-narr="s9-fig">
       <div class="cs-fig-top">
         <p class="cs-fig-t"><span class="fno">{P.shared.figNo} 3</span>{j.title}</p>
         <CsLegend items={j.legend} />
@@ -241,14 +245,14 @@ const gapK = (n: number) => (n / w3.picked.fig.max).toFixed(4);
     </figure>
     <p class="cs-note">{x.judge.hint}</p>
 
-    <p class="cs-body">{me.s4.para2Pre}<code>{me.s4.para2Code}</code>{me.s4.para2Post}</p>
+    <p class="cs-body" data-narr="s9-p1">{me.s4.para2Pre}<code>{me.s4.para2Code}</code>{me.s4.para2Post}</p>
 
-    <CsCall label={x.judge.calloutLabel}><code>{me.s4.para2Code}</code> {me.s4.lessonQuote.replace(/^It /, '')}</CsCall>
+    <CsCall label={x.judge.calloutLabel} narr="s9-p2"><code>{me.s4.para2Code}</code> {me.s4.lessonQuote.replace(/^It /, '')}</CsCall>
   </CsSection>
 
-  <CsSection id="predictions" kick={x.predictions.kick} h2={x.predictions.h2} wide>
+  <CsSection id="predictions" kick={x.predictions.kick} h2={x.predictions.h2} wide narr="s10">
     <Fragment slot="dek"><CsParts parts={rich(me.s7.body, x.predictions.bodyMarks)} /></Fragment>
-    <div class="me-pred" id="me-pred">
+    <div class="me-pred" id="me-pred" data-narr="s10-list">
       <div class="cs-tiles me-pt" aria-hidden="true">
         {predTiles.map((k) => <span class={`cs-t ${k}`}></span>)}
       </div>
@@ -261,14 +265,14 @@ const gapK = (n: number) => (n / w3.picked.fig.max).toFixed(4);
     </div>
   </CsSection>
 
-  <CsSection id="limits" kick={x.limits.kick} h2={x.limits.h2}>
-    <CsList kind="lim" items={m.limits.map((s, i) => rich(s, [x.limits.marks[i]]))} />
+  <CsSection id="limits" kick={x.limits.kick} h2={x.limits.h2} narr="s11">
+    <CsList kind="lim" items={m.limits.map((s, i) => rich(s, [x.limits.marks[i]]))} narr="s11-list" />
   </CsSection>
 
-  <CsSection id="any-agent" kick={x.rules.kick} h2={x.rules.h2} wide>
+  <CsSection id="any-agent" kick={x.rules.kick} h2={x.rules.h2} wide narr="s12">
     <Fragment slot="dek">{me.s5.body}</Fragment>
-    <CsList kind="rules" items={x.rules.items.map((t) => [{ text: t }])} />
-    <p class="cs-note cs-next">{me.s8.label}: {me.s8.body}</p>
+    <CsList kind="rules" items={x.rules.items.map((t) => [{ text: t }])} narr="s12-list" />
+    <p class="cs-note cs-next" data-narr="s12-p1">{me.s8.label}: {me.s8.body}</p>
   </CsSection>
 
   <CsSection id="code" kick={x.code.kick} h2={me.ctaSlabBody}>
