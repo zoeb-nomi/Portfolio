@@ -1,10 +1,45 @@
-# zoebnomi.com: portfolio site
+# Zoeb Nomi · zoebnomi.com
 
-Source of [zoebnomi.com](https://zoebnomi.com/?utm_source=github&utm_medium=readme&utm_campaign=portfolio), the personal site of **Zoeb Nomi**, AI Product Manager: agents, workflows and evals.
+This repository is the source of [zoebnomi.com](https://www.zoebnomi.com/?utm_source=github&utm_medium=readme&utm_campaign=portfolio), the site of **Zoeb Nomi**, an AI product manager in Bengaluru who works on agents, multi-step workflows and evals. The question behind most of the work: is the AI's answer right, and how would anyone know?
+
+If you came for the work rather than the code, this page is the short version. Every line links to the long one.
+
+## What is on the site
+
+- **[CrossSource](https://www.zoebnomi.com/crosssource/?utm_source=github&utm_medium=readme&utm_campaign=portfolio)**: an open eval harness for citation accuracy in legal RAG over public US case law. v0.3 (20 Oct 2026) has 150 items over 45 court opinions, a written labelling protocol and two blind model raters (Cohen's kappa 0.98 and 0.84); items are model-drafted and model-checked. In v0.1, on 25 questions, a stricter citation prompt moved precision from 0.981 to 0.994. [Repo](https://github.com/zoeb-nomi/crosssource) · DOI [10.5281/zenodo.23493797](https://doi.org/10.5281/zenodo.23493797) (v0.3), [10.5281/zenodo.21969577](https://doi.org/10.5281/zenodo.21969577) (all versions).
+- **[screener-eval](https://www.zoebnomi.com/screener-eval/?utm_source=github&utm_medium=readme&utm_campaign=portfolio)**: one résumé through two LLM screeners, 885 scored calls across 21 open AI PM postings. Swapping every employer for a fictional one, or deleting every link, moved the fit score by about a point at most. Which screener read it moved the score by 22.3 points on average. [Repo](https://github.com/zoeb-nomi/screener-eval).
+- **[mirror-eval](https://www.zoebnomi.com/mirror-eval/?utm_source=github&utm_medium=readme&utm_campaign=portfolio)**: what AI search engines say about a person, measured in waves across ChatGPT, Claude, Perplexity and Gemini and graded against ground truth. After six source fixes, Perplexity went from citing the site on 13 of 63 search probes to 63 of 63 in four weeks. [Repo](https://github.com/zoeb-nomi/mirror-eval).
+- **[Nothing Errored](https://www.zoebnomi.com/nothing-errored/?utm_source=github&utm_medium=readme&utm_campaign=portfolio)**: a SQL mystery played in the browser about an AI support agent whose console showed 0 errors in 300 tool calls. The agent told a customer it ran 50 checks; the log holds 43.
+- **[Order in the Court](https://www.zoebnomi.com/order-in-the-court/?utm_source=github&utm_medium=readme&utm_campaign=portfolio)**: a five-minute courtroom game about an AI assistant that passes every check and is still wrong.
+- **[zoebnomi-mcp](https://www.zoebnomi.com/mcp/?utm_source=github&utm_medium=readme&utm_campaign=portfolio)**: the CrossSource citation check as a free MCP server. On the held-out half of the v0.3 set it caught 10 of 10 citations pointing at the wrong document, with no model call. [Repo](https://github.com/zoeb-nomi/zoebnomi-mcp).
+- **[Builds](https://www.zoebnomi.com/builds/?utm_source=github&utm_medium=readme&utm_campaign=portfolio)**: every public build with what it does, how it is guarded, what it was measured against, and planned versus actual ship date. That includes [TradeFrame](https://github.com/zoeb-nomi/tradeframe), a personal trading system where the AI proposes, deterministic rules validate, and a person or validated code executes.
+- **[Writing](https://www.zoebnomi.com/writing/?utm_source=github&utm_medium=readme&utm_campaign=portfolio)**: six essays and 28 notes, one counted finding each. Good places to start: [The judge caught a bug I didn't](https://www.zoebnomi.com/writing/the-judge-caught-a-bug/?utm_source=github&utm_medium=readme&utm_campaign=portfolio), [Nobody reports the misses](https://www.zoebnomi.com/writing/nobody-reports-the-misses/?utm_source=github&utm_medium=readme&utm_campaign=portfolio), and [I gave OpenAI's Decisions API a quiz written by lawyers](https://www.zoebnomi.com/writing/decisions-api-legal-quiz/?utm_source=github&utm_medium=readme&utm_campaign=portfolio) (544 yes/no legal questions; no confidence threshold reached 95% accuracy).
+- **[About](https://www.zoebnomi.com/about/?utm_source=github&utm_medium=readme&utm_campaign=portfolio)**: who he is, and the employment record.
+
+## About Zoeb Nomi
+
+Product Manager at Instead, an AI-native tax research and planning platform, since September 2025. He owns output quality there: LLM-as-judge scoring that is checked against human labels, benchmarks across frontier models, and the retrieval corpus the answers cite (270K+ records of primary law). Citation accuracy on the golden eval set is about 95%, and a multi-step tax workflow went from 10 to 15 minutes to under a minute.
+
+Before that:
+
+- **Multiplier**, Product Manager, March to September 2025. Owned the Value-Added Services vertical and turned it into a revenue line: $100K incremental revenue and a 47% efficiency gain from new SOPs.
+- **Keka HR**, December 2022 to March 2025. Three roles and two promotions. Built the Background Verification module; with it and a few other enhancements live, 28 US enterprise clients came on.
+- **Hurix Digital**, Business Analyst, October 2021 to October 2022.
+
+### What others have published
+
+- [Meet Zoeb Nomi: The Rabbit-Hole Explorer and CoreHR Maestro](https://medium.com/keka-product/meet-zoeb-nomi-the-rabbit-hole-explorer-and-corehr-maestro-a252fedbe113), Keka Product blog, January 2025.
+- [Multiplier × Veremark](https://usemultiplier.com/marketplace/partner/veremark), the background-screening partner page from the Value-Added Services work.
+- [Keka Background Verification module](https://www.youtube.com/watch?v=rPYfTCj181w), Keka's product video.
+- Open pull requests upstream, not yet merged: [TaxCalcBench #157](https://github.com/column-tax/tax-calc-bench/pull/157) (an audit of all 101 test cases against the official instructions: 2 answer-key errors and 5 input conflicts) and [eyecite #360](https://github.com/freelawproject/eyecite/pull/360) (a fix for Id. resolution past explanatory parentheticals, with regression tests).
+
+[LinkedIn](https://www.linkedin.com/in/zoebnomi) · [zoebnomi.com](https://www.zoebnomi.com/?utm_source=github&utm_medium=readme&utm_campaign=portfolio) · [GitHub profile](https://github.com/zoeb-nomi)
+
+---
+
+# Working on this repository
 
 Built with Astro 5. All copy, meta, JSON-LD and llms.txt live in `src/data/copy.ts`. `scripts/geo-gate.mjs` gates the site against canon (required and banned strings, em dashes included); run it after every edit. The design system is in [`design/`](design/README.md).
-
-Keystone project: [CrossSource](https://github.com/zoeb-nomi/crosssource), an open benchmark for legal-RAG citation accuracy. [v0.3](https://github.com/zoeb-nomi/crosssource/releases/tag/v0.3) (20 Oct 2026): 150 items over 45 public US court opinions with full provenance, a written labelling protocol, two blind model raters (Cohen's kappa 0.98 / 0.84); items are model-drafted and model-checked. v0.1 (n = 25): citation-discipline prompting lifted precision 0.981 → 0.994. DOI [10.5281/zenodo.23493797](https://doi.org/10.5281/zenodo.23493797) (v0.3), [10.5281/zenodo.21969577](https://doi.org/10.5281/zenodo.21969577) (all versions).
 
 ## Deploy & rollback
 
