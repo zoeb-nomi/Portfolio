@@ -70,10 +70,12 @@ const ogImageURL = new URL(ogImage, Astro.site);
     <meta name="theme-color" content={themeColor} />
     <meta name="theme-color" media="(prefers-color-scheme: light)" content={themeColorLight} />
 
-    <!-- `.js` when scripts run; the saved theme (dark by default) before first paint. -->
+    <!-- `.js` when scripts run, `.motion-ok` when the visitor has not asked for reduced motion (the home scene's live
+         layout keys off it, so it is fixed before first paint), and the saved theme (dark by default). -->
     <script is:inline>
       (function (d) {
         d.classList.add('js');
+        if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) d.classList.add('motion-ok');
         try {
           var t = localStorage.getItem('ds-theme');
           if (t === 'light' || t === 'dark') d.setAttribute('data-theme', t);

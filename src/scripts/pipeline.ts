@@ -753,7 +753,7 @@ function mount() {
   /* =================================================================
      LIVE WIRING (native scroll, ScrollTrigger only)
      ================================================================= */
-  root.classList.add('is-live');
+  root.classList.add('is-live'); // a marker only: the live layout's CSS keys off html.motion-ok, set before first paint (Base.astro)
   document.documentElement.classList.add('pipe-live');
   resize(); camAt(0);
 
