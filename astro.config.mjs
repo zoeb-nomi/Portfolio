@@ -1,27 +1,19 @@
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 import { readFileSync } from 'node:fs';
+import { buildLastmodMap } from './scripts/lib/lastmod.mjs';
 
-// Optional per-route lastmod map (path -> YYYY-MM-DD). Routes not listed get
-// no lastmod at all (never the build date).
-let lastmodMap = {};
-try {
-  lastmodMap = JSON.parse(readFileSync(new URL('./src/data/lastmod.json', import.meta.url), 'utf8'));
-} catch {
-  lastmodMap = {};
-}
-
-// Notes carry their own date in src/data/notes.ts. Use it as the note's lastmod unless
-// lastmod.json names one, so a new note never ships without a date in the sitemap.
-try {
-  const notesSrc = readFileSync(new URL('./src/data/notes.ts', import.meta.url), 'utf8');
-  for (const m of notesSrc.matchAll(/slug:\s*'([a-z0-9-]+)',\s*\n\s*date:\s*'(\d{4}-\d{2}-\d{2})'/g)) {
-    const route = `/notes/${m[1]}/`;
-    if (!lastmodMap[route]) lastmodMap[route] = m[2];
+// Per-route lastmod map (path -> YYYY-MM-DD) from src/data/lastmod.json, with each note's own date
+// from src/data/notes.ts as the fallback. Routes not listed get no lastmod at all (never the build date).
+// scripts/indexnow.mjs reads the same map to decide which pages to announce to search engines.
+const readOrEmpty = (rel) => {
+  try {
+    return readFileSync(new URL(rel, import.meta.url), 'utf8');
+  } catch {
+    return '';
   }
-} catch {
-  // No notes file: the map stays as lastmod.json wrote it.
-}
+};
+const lastmodMap = buildLastmodMap(readOrEmpty('./src/data/lastmod.json'), readOrEmpty('./src/data/notes.ts'));
 
 export default defineConfig({
   site: 'https://www.zoebnomi.com',
