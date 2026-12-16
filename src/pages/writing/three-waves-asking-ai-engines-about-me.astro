@@ -1,0 +1,80 @@
+---
+import Base from '../../layouts/Base.astro';
+import EssayShell from '../../components/EssayShell.astro';
+import EssayHeading from '../../components/EssayHeading.astro';
+import CTASlab from '../../components/CTASlab.astro';
+import { articleJsonLd } from '../../lib/articleJsonLd';
+import { isExternal } from '../../lib/isExternal';
+import { meta, cta, home, writingThreeWaves as w } from '../../data/copy';
+import { jsonLdString } from '../../lib/jsonLdString';
+
+const articleLd = articleJsonLd({
+  slug: 'three-waves-asking-ai-engines-about-me',
+  headline: w.title,
+  description: meta.writingThreeWaves.description,
+  date: w.date,
+  about: 'AI search evaluation, what AI engines say about a person, mirror-eval',
+});
+type Sec = { mark: string; label: string; paras: string[]; links?: { label: string; href: string }[] };
+const sections: Sec[] = [w.s1, w.s2, w.s3, w.s4, w.s5, w.s6];
+const link = (href: string) => ({ target: isExternal(href) ? '_blank' : undefined, rel: isExternal(href) ? 'noopener noreferrer' : undefined });
+---
+
+<Base
+  title={meta.writingThreeWaves.title}
+  description={meta.writingThreeWaves.description}
+  path="/writing/three-waves-asking-ai-engines-about-me/"
+  ogImage="/og/three-waves.png"
+  ogType="article"
+  page="writing"
+>
+  <script type="application/ld+json" set:html={jsonLdString(articleLd)} is:inline />
+
+  <EssayShell
+    slug="three-waves-asking-ai-engines-about-me"
+    kicker={w.kicker}
+    title={w.title}
+    dek={w.dek}
+    date={w.date}
+    readingTime={w.readingTime}
+    articleId="three-waves"
+  >
+    {w.intro.map((p) => <p>{p}</p>)}
+
+    {
+      sections.map((s, i) => (
+        <>
+          <EssayHeading mark={s.mark} label={s.label} narrId={`s${i + 1}-cue`} />
+          {s.paras.map((p) => <p>{p}</p>)}
+          {s.links && (
+            <p class="wr-links">
+              {s.links.map((l, j) => (
+                <>
+                  {j > 0 && <span class="sep" aria-hidden="true"> · </span>}
+                  <a href={l.href}>{l.label}</a>
+                </>
+              ))}
+            </p>
+          )}
+        </>
+      ))
+    }
+    <p class="wr-links">
+      {w.footer.map((l, i) => (
+        <>
+          {i > 0 && <span class="sep" aria-hidden="true"> · </span>}
+          <a href={l.href} {...link(l.href)}>{l.label}</a>
+        </>
+      ))}
+    </p>
+  </EssayShell>
+
+  <CTASlab
+    marginLines={[home.eyebrow.toUpperCase()]}
+    body={home.ctaSlabBody}
+    buttonLabel="View the repo →"
+    buttonHref={w.repoHref}
+    secondaryLabel={cta.bookACall.label}
+    secondaryHref={cta.bookACall.href}
+  />
+</Base>

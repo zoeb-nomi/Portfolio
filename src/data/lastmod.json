@@ -2,9 +2,9 @@
   "/": "2026-12-06",
   "/about/": "2026-12-06",
   "/crosssource/": "2026-10-04",
-  "/mirror-eval/": "2026-12-15",
+  "/mirror-eval/": "2026-12-16",
   "/screener-eval/": "2026-10-05",
-  "/writing/": "2026-12-15",
+  "/writing/": "2026-12-16",
   "/writing/decisions-api-legal-quiz/": "2026-10-08",
   "/writing/eval-harness-at-my-own-reflection/": "2026-10-04",
   "/writing/nobody-reports-the-misses/": "2026-10-04",
@@ -24,5 +24,9 @@
   "/notes/verdict-did-not-move/": "2026-12-15",
   "/notes/two-cheap-judges-94-verdicts/": "2026-12-15",
   "/design/": "2026-11-20",
-  "/design/components/": "2026-11-20"
+  "/design/components/": "2026-11-20",
+  "/writing/three-waves-asking-ai-engines-about-me/": "2026-12-16",
+  "/notes/perplexity-reads-the-repos/": "2026-12-16",
+  "/notes/more-facts-same-verdict/": "2026-12-16",
+  "/notes/asked-without-my-name/": "2026-12-16"
 }

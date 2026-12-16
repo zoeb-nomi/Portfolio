@@ -7,6 +7,7 @@ import {
   writingBusStop,
   writingMisses,
   writingDecisions,
+  writingThreeWaves,
 } from '../data/copy';
 import { notes } from '../data/notes';
 
@@ -18,6 +19,7 @@ const stripSuffix = (t: string) => t.replace(/\s+·\s+Zoeb Nomi$/, '');
 // Essay list is generated from copy.ts so titles appear and it cannot drift.
 // The judge-bug essay has no standalone data object, so it uses its meta entry.
 const essays = [
+  { slug: 'three-waves-asking-ai-engines-about-me', title: writingThreeWaves.title, blurb: writingThreeWaves.dek },
   { slug: 'the-judge-caught-a-bug', title: stripSuffix(meta.writingJudgeBug.title), blurb: meta.writingJudgeBug.description },
   { slug: 'eval-harness-at-my-own-reflection', title: writingReflection.title, blurb: writingReflection.dek },
   { slug: 'two-levers-that-did-not-move', title: writingTwoLevers.title, blurb: writingTwoLevers.dek },
