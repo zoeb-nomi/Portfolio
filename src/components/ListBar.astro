@@ -1,0 +1,252 @@
+---
+// ListBar (The Pipeline): the sticky bar above a long list. Filter chips on the left (one pressed at a time),
+// then an optional find field, a sort menu and a "Showing n of N" count. It holds no logic: the page script
+// reads `[data-listbar]`, the chips (`data-f`), `[data-sort]`, `[data-find]` and the `<b>` in `.lbar-shown`.
+// Variants: with or without the find field. Motion: none of its own; the chip's red square scales in when pressed.
+// Without script the list is already in its default order (latest first) and the bar does nothing.
+// Used on /writing/ and /builds/. Rules: design/components/ListBar.md.
+interface Props {
+  chips: { id: string; label: string; n: number }[];
+  /** Accessible name of the chip group. */
+  filterLabel: string;
+  sort: { label: string; options: { id: string; label: string }[] };
+  find?: { label: string; placeholder: string };
+  /** "Showing" and "of", around the two counts. */
+  showing: string;
+  of: string;
+  total: number;
+}
+
+const { chips, filterLabel, sort, find, showing, of, total } = Astro.props;
+---
+
+<div class="lbar gut" data-listbar>
+  <div class="in">
+    <div class="lbar-chips" role="group" aria-label={filterLabel}>
+      {
+        chips.map((c, i) => (
+          <button class="chip" type="button" data-f={c.id} aria-pressed={i === 0 ? 'true' : 'false'}>
+            {c.label} <span class="lbar-cc">{c.n}</span>
+          </button>
+        ))
+      }
+    </div>
+    <div class="lbar-tools">
+      {
+        find && (
+          <label class="lbar-field lbar-find">
+            <span class="lbar-lab">{find.label}</span>
+            <input type="search" data-find placeholder={find.placeholder} autocomplete="off" spellcheck="false" enterkeyhint="search" />
+          </label>
+        )
+      }
+      <label class="lbar-field">
+        <span class="lbar-lab">{sort.label}</span>
+        <select data-sort>
+          {sort.options.map((o, i) => <option value={o.id} selected={i === 0}>{o.label}</option>)}
+        </select>
+      </label>
+      <p class="lbar-shown" aria-live="polite">{showing} <b>{total}</b> {of} {total}</p>
+    </div>
+  </div>
+</div>
+
+<style>
+  /* Sticky under the header. A solid tint, never a blur (design/README.md section 8, rule 8). */
+  .lbar {
+    position: sticky;
+    top: calc(var(--header-h) + env(safe-area-inset-top, 0px));
+    z-index: 40;
+    background: var(--color-glass-strong);
+    border-bottom: var(--line-hair);
+  }
+
+  .lbar .in {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    min-height: 58px;
+  }
+
+  .lbar-chips {
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    padding-block: 10px;
+    min-width: 0;
+    flex: 1;
+  }
+
+  .lbar-chips::-webkit-scrollbar {
+    display: none;
+  }
+
+  .lbar-chips .chip {
+    flex: none;
+    height: 32px;
+    padding: 0 11px;
+    gap: 8px;
+    letter-spacing: 0.06em;
+  }
+
+  .lbar-chips.fade {
+    -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 48px), transparent);
+    mask-image: linear-gradient(90deg, #000 calc(100% - 48px), transparent);
+  }
+
+  .lbar-chips.fade.end {
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+
+  .lbar-chips .chip::before {
+    transform: scale(0);
+    transition: transform 0.45s var(--ease-out);
+  }
+
+  .lbar-chips .chip[aria-pressed='false']::before {
+    width: 0;
+    margin-right: -8px;
+  }
+
+  .lbar-chips .chip[aria-pressed='true']::before {
+    transform: scale(1);
+  }
+
+  .lbar-cc {
+    font-variant-numeric: tabular-nums;
+    color: var(--color-text-muted);
+  }
+
+  .chip[aria-pressed='true'] .lbar-cc {
+    color: var(--color-accent);
+  }
+
+  .lbar-tools {
+    flex: none;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .lbar-field {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .lbar-lab,
+  .lbar-shown {
+    font: 400 var(--t-label) / 1 var(--font-data);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--color-text-muted);
+    white-space: nowrap;
+  }
+
+  .lbar-field select,
+  .lbar-field input {
+    height: 32px;
+    padding: 0 10px;
+    background: var(--color-chip);
+    border: var(--line-strong);
+    border-radius: 0;
+    color: var(--color-text);
+    font: 500 var(--t-label-lg) / 1 var(--font-data);
+    letter-spacing: 0.04em;
+    appearance: none;
+    transition: border-color 0.3s;
+  }
+
+  .lbar-field select {
+    padding-right: 26px;
+    cursor: pointer;
+    /* The menu arrow: two hairlines drawn in the text colour, so it follows the theme. */
+    background-image:
+      linear-gradient(45deg, transparent 50%, currentColor 50%), linear-gradient(135deg, currentColor 50%, transparent 50%);
+    background-position:
+      calc(100% - 14px) 50%,
+      calc(100% - 9px) 50%;
+    background-size:
+      5px 5px,
+      5px 5px;
+    background-repeat: no-repeat;
+  }
+
+  .lbar-field input {
+    width: 168px;
+  }
+
+  .lbar-field input::placeholder {
+    color: var(--color-text-muted);
+  }
+
+  .lbar-field input::-webkit-search-cancel-button {
+    display: none;
+  }
+
+  .lbar-field select:hover,
+  .lbar-field input:hover,
+  .lbar-field select:focus-visible,
+  .lbar-field input:focus-visible {
+    border-color: var(--color-accent);
+  }
+
+  .lbar-shown b {
+    font-weight: 500;
+    color: var(--color-text);
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* A phone zooms the page when a focused field is under 16px, so fields take the body size there. */
+  @media (pointer: coarse) {
+    .lbar-field select,
+    .lbar-field input {
+      font-size: var(--t-body);
+      letter-spacing: 0;
+    }
+  }
+
+  @media (max-width: 899px) {
+    .lbar .in {
+      flex-wrap: wrap;
+      gap: 0;
+    }
+
+    .lbar-chips {
+      flex: 1 0 100%;
+    }
+
+    .lbar-tools {
+      flex: 1 0 100%;
+      padding-bottom: 10px;
+    }
+
+    .lbar-find {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .lbar-find input {
+      flex: 1;
+      width: auto;
+      min-width: 0;
+    }
+
+    .lbar-shown {
+      display: none;
+    }
+  }
+
+  @media (max-width: 599px) {
+    .lbar-find .lbar-lab {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+  }
+</style>

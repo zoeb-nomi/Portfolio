@@ -5,6 +5,7 @@
 import Base from '../../layouts/Base.astro';
 import Masthead from '../../components/Masthead.astro';
 import CTASlab from '../../components/CTASlab.astro';
+import ListBar from '../../components/ListBar.astro';
 import {
   meta,
   notesPage,
@@ -25,7 +26,8 @@ import { formatDate, formatClock } from '../../lib/formatDate';
 
 const PI = P.index;
 
-// Order is the IA call (SPEC #42): Decisions API, Misses, Judge, Two levers, Reflection. The off-topic essay is last.
+// Essays are listed latest first (Zoeb, 16 Dec 2026); two with the same date keep the order they are written in here.
+// The off-topic essay sits on its own shelf below the notes. The bar's sort menu can turn each list round in the browser.
 const raw = [
   { slug: 'decisions-api-legal-quiz', e: writingDecisions, audio: writingDecisions.audio.duration },
   { slug: 'nobody-reports-the-misses', e: writingMisses, audio: writingMisses.audio.duration },
@@ -34,10 +36,14 @@ const raw = [
   { slug: 'eval-harness-at-my-own-reflection', e: writingReflection, audio: writingReflection.audio?.duration },
   { slug: 'the-bus-stop-nobody-notices', e: writingBusStop, audio: writingBusStop.audio?.duration },
 ];
-const all = raw.map(({ slug, e, audio }, i) => ({
+const shelfIndex = (id: string) => {
+  const i = PI.shelfOrder.indexOf(id);
+  return i < 0 ? PI.shelfOrder.length : i;
+};
+const pad = (n: number) => String(n).padStart(2, '0');
+const built = raw.map(({ slug, e, audio }) => ({
   slug,
   href: `/writing/${slug}/`,
-  no: String(i + 1).padStart(2, '0'),
   shelf: PI.essayShelf[slug],
   title: e.title,
   kicker: e.kicker,
@@ -47,8 +53,12 @@ const all = raw.map(({ slug, e, audio }, i) => ({
   audio,
   num: W.numbers[slug],
 }));
-const essays = all.filter((p) => p.shelf !== 'offtopic');
-const other = all.filter((p) => p.shelf === 'offtopic');
+const latestFirst = <T extends { date: string }>(list: T[]) => list.map((x, i) => ({ x, i })).sort((a, b) => b.x.date.localeCompare(a.x.date) || a.i - b.i).map(({ x }) => x);
+const essays = latestFirst(built.filter((p) => p.shelf !== 'offtopic')).map((p, i) => ({ ...p, no: pad(i + 1) }));
+const other = built.filter((p) => p.shelf === 'offtopic').map((p, i) => ({ ...p, no: pad(essays.length + i + 1) }));
+const all = [...essays, ...other];
+// What the find field searches: the words on the row, lower case.
+const hay = (...parts: (string | undefined)[]) => parts.filter(Boolean).join(' ').toLowerCase();
 
 const sorted = [...notes].sort((a, b) => b.date.localeCompare(a.date) || b.id.localeCompare(a.id));
 const shelfLabel: Record<string, string> = { ...Object.fromEntries(notesPage.groups.map((g) => [g.id, g.label])), offtopic: PI.offTopicLabel };
@@ -71,20 +81,7 @@ const stats = PI.stats.map((s) => ({ v: W.numbers[s.slug].display, u: s.u, s: s.
     </Fragment>
   </Masthead>
 
-  <div class="wr-bar gut">
-    <div class="in">
-      <div class="wr-chips" role="group" aria-label={PI.filter.label}>
-        {
-          chips.map((c) => (
-            <button class="chip" type="button" data-f={c.id} aria-pressed={c.id === 'all' ? 'true' : 'false'}>
-              {c.label} <span class="wr-cc">{c.n}</span>
-            </button>
-          ))
-        }
-      </div>
-      <p class="wr-shown" aria-live="polite">{PI.filter.showing} <b>{total}</b> {PI.filter.of} {total}</p>
-    </div>
-  </div>
+  <ListBar chips={chips} filterLabel={PI.filter.label} sort={PI.sort} find={PI.find} showing={PI.filter.showing} of={PI.filter.of} total={total} />
 
   <section class="wr-sec gut" id={W.essaysLabel.anchorId} aria-labelledby="essays-h">
     <div class="in">
@@ -92,7 +89,7 @@ const stats = PI.stats.map((s) => ({ v: W.numbers[s.slug].display, u: s.u, s: s.
       <ol class="wr-list" id="essays-list">
         {
           essays.map((p) => (
-            <li class="wr-it" data-shelf={p.shelf}>
+            <li class="wr-it" data-shelf={p.shelf} data-order={shelfIndex(p.shelf)} data-date={p.date} data-text={hay(p.title, p.kicker, p.dek, p.num?.display, p.num?.unit)}>
               <a class="wr-row" href={p.href}>
                 <span class="wr-no">{p.no}</span>
                 <span class="wr-main">
@@ -125,7 +122,7 @@ const stats = PI.stats.map((s) => ({ v: W.numbers[s.slug].display, u: s.u, s: s.
       <ol class="wr-ledger" id="notes-list">
         {
           sorted.map((n) => (
-            <li class="wr-it" data-shelf={n.group}>
+            <li class="wr-it" data-shelf={n.group} data-order={shelfIndex(n.group)} data-date={n.date} data-text={hay(n.title, shelfLabel[n.group], P.noteNumbers[n.slug])}>
               <a class="wr-nrow" href={`/notes/${n.slug}/`}>
                 <time class="wr-nd" datetime={n.date}>{formatDate(n.date)}</time>
                 <span class="wr-ns">{shelfLabel[n.group]}</span>
@@ -147,7 +144,7 @@ const stats = PI.stats.map((s) => ({ v: W.numbers[s.slug].display, u: s.u, s: s.
       <ol class="wr-list">
         {
           other.map((p) => (
-            <li class="wr-it" data-shelf={p.shelf}>
+            <li class="wr-it" data-shelf={p.shelf} data-order={shelfIndex(p.shelf)} data-date={p.date} data-text={hay(p.title, p.kicker, p.dek, p.num?.display, p.num?.unit)}>
               <a class="wr-row" href={p.href}>
                 <span class="wr-no">{p.no}</span>
                 <span class="wr-main">
@@ -187,25 +184,33 @@ const stats = PI.stats.map((s) => ({ v: W.numbers[s.slug].display, u: s.u, s: s.
   import { $, $$, swap, motion } from '../../scripts/ds';
   import { gsap } from '../../scripts/gsap';
 
-  // The shelf bar: pick a shelf and the lists show only that shelf. Rows that go leave quickly, rows that stay slide
-  // to their new place, rows that arrive fade in. Under reduced motion the lists just change.
+  // The shelf bar: pick a shelf, type in the find field, or change the sort, and the lists follow. Rows that go leave
+  // quickly, rows that stay slide to their new place, rows that arrive fade in. Under reduced motion the lists just change.
+  // The page is built latest first, so without script nothing is lost: the bar is then only a label.
+  type View = { shelf: string; q: string };
   const items = $$<HTMLElement>('.wr-it');
-  const chips = $$<HTMLButtonElement>('.wr-chips .chip');
-  const shown = $<HTMLElement>('.wr-shown b');
+  const bar = $<HTMLElement>('[data-listbar]');
+  const chips = $$<HTMLButtonElement>('.lbar-chips .chip');
+  const shown = $<HTMLElement>('.lbar-shown b');
+  const sortSel = $<HTMLSelectElement>('[data-sort]');
+  const findIn = $<HTMLInputElement>('[data-find]');
   const emptyEssays = $('#wr-empty-essays');
   const emptyNotes = $('#wr-empty-notes');
   const otherSec = $<HTMLElement>('#other');
-  const essaysList = $('#essays-list');
-  const notesList = $('#notes-list');
-  const strip = $<HTMLElement>('.wr-chips');
+  const essaysList = $<HTMLElement>('#essays-list');
+  const notesList = $<HTMLElement>('#notes-list');
+  const strip = $<HTMLElement>('.lbar-chips');
+  const built = new Map(items.map((el, i) => [el, i]));
   let busy = false;
-  let cur = 'all';
-  let queued: string | null = null;
+  let cur: View = { shelf: 'all', q: '' };
+  let want: View = cur;
+  let queued = false;
 
-  const match = (el: HTMLElement, f: string) => f === 'all' || el.getAttribute('data-shelf') === f;
+  const match = (el: HTMLElement, v: View) => (v.shelf === 'all' || el.dataset.shelf === v.shelf) && (!v.q || (el.dataset.text ?? '').includes(v.q));
+  const same = (a: View, b: View) => a.shelf === b.shelf && a.q === b.q;
   const docTop = (el: HTMLElement) => el.getBoundingClientRect().top + window.scrollY;
 
-  const settle = (f: string) => {
+  const settle = (v: View) => {
     let nE = 0;
     let nN = 0;
     items.forEach((el) => {
@@ -215,25 +220,34 @@ const stats = PI.stats.map((s) => ({ v: W.numbers[s.slug].display, u: s.u, s: s.
     });
     if (emptyEssays) emptyEssays.hidden = nE > 0;
     if (emptyNotes) emptyNotes.hidden = nN > 0;
-    if (otherSec) otherSec.hidden = !(f === 'all' || f === 'offtopic');
-    if (shown) swap(shown, String(items.filter((el) => match(el, f)).length));
+    if (otherSec) otherSec.hidden = !items.some((el) => otherSec.contains(el) && match(el, v));
+    if (shown) swap(shown, String(items.filter((el) => match(el, v)).length));
   };
 
-  const apply = (f: string) => {
-    if (f === cur) return;
+  const next = () => {
+    busy = false;
+    if (queued) {
+      queued = false;
+      apply();
+    }
+  };
+
+  const apply = () => {
+    const v = want;
+    if (same(v, cur)) return;
     if (busy) {
-      queued = f;
+      queued = true;
       return;
     }
-    cur = f;
-    chips.forEach((c) => c.setAttribute('aria-pressed', c.getAttribute('data-f') === f ? 'true' : 'false'));
-    const out = items.filter((el) => !el.hidden && !match(el, f));
-    const inn = items.filter((el) => el.hidden && match(el, f));
-    const stay = items.filter((el) => !el.hidden && match(el, f));
+    cur = v;
+    chips.forEach((c) => c.setAttribute('aria-pressed', c.getAttribute('data-f') === v.shelf ? 'true' : 'false'));
+    const out = items.filter((el) => !el.hidden && !match(el, v));
+    const inn = items.filter((el) => el.hidden && match(el, v));
+    const stay = items.filter((el) => !el.hidden && match(el, v));
     if (!motion()) {
       out.forEach((el) => (el.hidden = true));
       inn.forEach((el) => (el.hidden = false));
-      settle(f);
+      settle(v);
       return;
     }
     busy = true;
@@ -245,10 +259,9 @@ const stats = PI.stats.map((s) => ({ v: W.numbers[s.slug].display, u: s.u, s: s.
         gsap.set(el, { clearProps: 'opacity,visibility,transform' });
       });
       inn.forEach((el) => (el.hidden = false));
-      settle(f);
+      settle(v);
       // Keep the list under the sticky bar if the page got shorter above the reader.
       const anchor = $<HTMLElement>('#essays');
-      const bar = $('.wr-bar');
       if (anchor) {
         const lim = docTop(anchor) - (bar ? bar.getBoundingClientRect().bottom : 0) - 8;
         if (window.scrollY > lim + 4) window.scrollTo(0, Math.max(0, lim));
@@ -258,20 +271,65 @@ const stats = PI.stats.map((s) => ({ v: W.numbers[s.slug].display, u: s.u, s: s.
         if (Math.abs(dy) > 0.5) gsap.fromTo(el, { y: dy }, { y: 0, duration: 0.75, ease: 'expo.out', overwrite: true });
       });
       if (inn.length) gsap.fromTo(inn, { autoAlpha: 0, y: 14 }, { autoAlpha: 1, y: 0, duration: 0.6, ease: 'expo.out', stagger: 0.025, overwrite: true, clearProps: 'transform' });
-      setTimeout(() => {
-        busy = false;
-        if (queued) {
-          const q = queued;
-          queued = null;
-          apply(q);
-        }
-      }, 140);
+      setTimeout(next, 140);
     };
     if (out.length) gsap.to(out, { autoAlpha: 0, y: -6, duration: 0.18, ease: 'power2.in', stagger: { amount: 0.06 }, onComplete: finish, overwrite: true });
     else finish();
   };
 
-  chips.forEach((c) => c.addEventListener('click', () => apply(c.getAttribute('data-f') ?? 'all')));
+  chips.forEach((c) =>
+    c.addEventListener('click', () => {
+      want = { ...want, shelf: c.getAttribute('data-f') ?? 'all' };
+      apply();
+    }),
+  );
+
+  // Find: the words on a row, matched as typed. A short pause, so each letter does not start its own move.
+  let findT = 0;
+  findIn?.addEventListener('input', () => {
+    clearTimeout(findT);
+    findT = window.setTimeout(() => {
+      want = { ...want, q: findIn.value.trim().toLowerCase() };
+      apply();
+    }, 160);
+  });
+
+  // Sort: each list is turned round on its own (essays stay above notes). Essay numbers follow the new order.
+  const date = (el: HTMLElement) => el.dataset.date ?? '';
+  const order = (el: HTMLElement) => Number(el.dataset.order ?? 0);
+  const asBuilt = (a: HTMLElement, b: HTMLElement) => (built.get(a) ?? 0) - (built.get(b) ?? 0);
+  const orders: Record<string, (a: HTMLElement, b: HTMLElement) => number> = {
+    latest: (a, b) => date(b).localeCompare(date(a)) || asBuilt(a, b),
+    oldest: (a, b) => date(a).localeCompare(date(b)) || asBuilt(a, b),
+    shelf: (a, b) => order(a) - order(b) || date(b).localeCompare(date(a)) || asBuilt(a, b),
+  };
+  const sortBy = (mode: string) => {
+    const by = orders[mode] ?? orders.latest;
+    if (busy) {
+      window.setTimeout(() => sortBy(mode), 200);
+      return;
+    }
+    const move = motion();
+    [essaysList, notesList].forEach((list) => {
+      if (!list) return;
+      const rows = Array.from(list.children) as HTMLElement[];
+      const first = new Map<HTMLElement, number>();
+      if (move) rows.forEach((el) => !el.hidden && first.set(el, docTop(el)));
+      rows.sort(by).forEach((el) => list.appendChild(el));
+      rows.forEach((el, i) => {
+        const no = $('.wr-no', el);
+        if (no) no.textContent = String(i + 1).padStart(2, '0');
+      });
+      if (!move) return;
+      rows.forEach((el) => {
+        const was = first.get(el);
+        if (was === undefined) return;
+        const dy = was - docTop(el);
+        if (Math.abs(dy) > 0.5) gsap.fromTo(el, { y: dy }, { y: 0, duration: 0.7, ease: 'expo.out', overwrite: true, clearProps: 'transform' });
+      });
+    });
+  };
+  sortSel?.addEventListener('change', () => sortBy(sortSel.value));
 
   // The chip strip scrolls sideways on a phone; fade its right edge while there is more to see.
   if (strip) {
@@ -284,101 +342,16 @@ const stats = PI.stats.map((s) => ({ v: W.numbers[s.slug].display, u: s.u, s: s.
     window.addEventListener('resize', edge);
     edge();
   }
-  settle('all');
+  // A browser may restore a typed word or a chosen sort when the page comes back from history.
+  if (findIn?.value) {
+    want = { ...want, q: findIn.value.trim().toLowerCase() };
+    apply();
+  }
+  if (sortSel && sortSel.value !== 'latest') sortBy(sortSel.value);
+  settle(cur);
 </script>
 
 <style>
-  /* The shelf bar: sticky under the header. */
-  .wr-bar {
-    position: sticky;
-    top: calc(var(--header-h) + env(safe-area-inset-top, 0px));
-    z-index: 40;
-    background: var(--color-glass-strong);
-    border-bottom: var(--line-hair);
-  }
-
-  .wr-bar .in {
-    display: flex;
-    align-items: center;
-    gap: 14px;
-    min-height: 58px;
-  }
-
-  .wr-chips {
-    display: flex;
-    gap: 6px;
-    overflow-x: auto;
-    scrollbar-width: none;
-    padding-block: 10px;
-    min-width: 0;
-    flex: 1;
-  }
-
-  .wr-chips::-webkit-scrollbar {
-    display: none;
-  }
-
-  .wr-chips .chip {
-    flex: none;
-    height: 32px;
-    padding: 0 11px;
-    gap: 8px;
-    letter-spacing: 0.06em;
-  }
-
-  .wr-chips.fade {
-    -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 48px), transparent);
-    mask-image: linear-gradient(90deg, #000 calc(100% - 48px), transparent);
-  }
-
-  .wr-chips.fade.end {
-    -webkit-mask-image: none;
-    mask-image: none;
-  }
-
-  .wr-chips .chip::before {
-    transform: scale(0);
-    transition: transform 0.45s var(--ease-out);
-  }
-
-  .wr-chips .chip[aria-pressed='false']::before {
-    width: 0;
-    margin-right: -8px;
-  }
-
-  .wr-chips .chip[aria-pressed='true']::before {
-    transform: scale(1);
-  }
-
-  .wr-cc {
-    font-variant-numeric: tabular-nums;
-    color: var(--color-text-muted);
-  }
-
-  .chip[aria-pressed='true'] .wr-cc {
-    color: var(--color-accent);
-  }
-
-  .wr-shown {
-    flex: none;
-    font: 400 var(--t-label) / 1 var(--font-data);
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: var(--color-text-muted);
-  }
-
-  .wr-shown b {
-    font-weight: 500;
-    color: var(--color-text);
-    font-variant-numeric: tabular-nums;
-  }
-
-  @media (max-width: 899px) {
-    .wr-shown {
-      display: none;
-    }
-  }
-
   .wr-it[hidden],
   .wr-empty[hidden],
   .wr-sec[hidden] {

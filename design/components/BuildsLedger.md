@@ -14,6 +14,9 @@ The Builds page list: one row per build, each a button that opens its panel in p
 
 Headline values and figures come from `pipelineBuilds.rows[id]`. A `kind: 'agent'` row needs `guarded`, `measured.scorerCheck`, a repo and a case study.
 
+## Dates and order
+Each `li.bd-item` carries `data-date` (the later of its ship date and the last-changed date of its own page, from `src/data/lastmod.json`), `data-shipped` and `data-name`; the page's `ListBar` sort menu reads them. The row prints one date under its kind (`.bd-when`): "shipped" with the ship date, or "updated" when its page changed later. The page passes `entries` latest update first (`src/lib/buildWhen.ts`).
+
 ## Variants
 Open or closed per row (`.open`). The `eval harness` kind prints its tag next to the label.
 

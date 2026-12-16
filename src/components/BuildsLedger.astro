@@ -5,11 +5,14 @@
 // `buildsLedger`; the headline value and figure are in `pipelineBuilds.rows`. All panels are in the
 // HTML: without script every panel is open and the page is complete. The open / close motion is in
 // the page script (src/pages/builds.astro). The first row can start open.
+// Each row carries the dates and the name the page's sort menu reads (data-date, data-shipped, data-name) and prints
+// one of them under its kind: when it shipped, or when its page last changed if that is later (src/lib/buildWhen.ts).
 import { buildsLedger, builds, pipelineBuilds as PB } from '../data/copy';
 import type { BuildEntry } from '../data/copy';
 import TradeFrameFlow from './TradeFrameFlow.astro';
 import { arrowHtml } from '../lib/arrowHtml';
 import { isExternal } from '../lib/isExternal';
+import { buildWhen } from '../lib/buildWhen';
 
 interface Props {
   entries?: BuildEntry[];
@@ -36,8 +39,9 @@ const pc = (n: number) => `${n}%`;
       const row = lead(b);
       const open = openFirst && i === 0;
       const s = ship(b);
+      const w = buildWhen(b);
       return (
-        <li class:list={['bd-item', { open }]} id={`b-${b.id}`}>
+        <li class:list={['bd-item', { open }]} id={`b-${b.id}`} data-date={w.updated} data-shipped={w.shipped} data-name={b.name.toLowerCase()}>
           <button class="build bd-row" type="button" aria-expanded={open ? 'true' : 'false'} aria-controls={`d-${b.id}`} id={`r-${b.id}`}>
             <span class="bn">{b.name}</span>
             <span class="bk2">
@@ -48,6 +52,7 @@ const pc = (n: number) => `${n}%`;
               ) : (
                 b.kind
               )}
+              {w.text && <span class="bd-when">{w.changed ? PB.bar.updated : PB.bar.shipped} {w.text}</span>}
             </span>
             <span class="bv" set:html={arrowHtml(row.bv)} />
             <span class="ba" aria-hidden="true" />
@@ -145,6 +150,13 @@ const pc = (n: number) => `${n}%`;
     text-align: left;
     cursor: pointer;
     color: var(--color-text);
+  }
+
+  .bd-row .bd-when {
+    display: block;
+    margin-top: 6px;
+    letter-spacing: 0.08em;
+    font-variant-numeric: tabular-nums;
   }
 
   .bd-row .bd-j {

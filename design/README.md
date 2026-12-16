@@ -130,6 +130,7 @@ starts on that same left edge.
 | Figure | `figure.fig > .fig-frame + figcaption (.fno, text, .fsrc)` |
 | Prose | `.article > .prose + aside (.margin-note)` · `.sec-no` in h2 · `sup a` · `.footnotes` |
 | Tags | `.tags > .tag` (`.red`, `.solid`) · `.chip` (a button) |
+| List bar | `ListBar.astro`: `.lbar[data-listbar]` sticky under the header: `.lbar-chips > .chip[data-f]`, an optional find field, a sort menu, `.lbar-shown`. Latest first is the built order |
 | Audio player | `AudioPlayer.astro`: play/pause, red scrubber (`role=slider`, arrows seek 10s), time, speed 1 / 1.25 / 1.5, captions from the cue file |
 
 Astro components wrap these classes; `design/components/<Name>.md` documents each one.
@@ -208,8 +209,8 @@ plus 2 or 3 readouts.
 | page | order |
 |---|---|
 | Home | hero claim and pipeline scene (stations open on click, trace inspector; not pinned) → Shipped before → after panels in a spined section → verbs row → harness band (live) → Builds list → About → contact |
-| Builds | `.page-head` with `.stats` → `.blist` of all builds → a panel per featured build → method (`#method`) |
-| Writing | `.page-head` → essays `.blist` → notes `.blist` (`#notes`) |
+| Builds | `.page-head` with `.stats` → the list bar (kind chips, sort) → `.blist` of all builds, latest update first → a panel per featured build → method (`#method`) |
+| Writing | `.page-head` → the list bar (shelf chips, find, sort) → essays `.blist`, latest first → notes `.blist` (`#notes`), latest first |
 | Essay / note | `.page-head` with `.byline` → audio → `.article` (`.prose` + aside) → `.footnotes` → related `.blist` |
 | Case study | `.page-head` + `.hud` spec strip → headline `.panel` → `.prose` sections with `.tbl` and `.fig` → method verbs → repo CTA |
 | About | `.page-head` with headshot → vertical career track → record (`#record`) → video → CTA |

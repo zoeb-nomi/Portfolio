@@ -1282,6 +1282,32 @@ export const pipelineBuilds = {
   legendLabel: 'How to read each row',
   untracked: 'before ship-date tracking',
   noPlan: 'live · no planned date recorded',
+  /** The bar under the page head: one chip per kind of build, and a sort menu. The first option is the order the page is built in. */
+  bar: {
+    filterLabel: 'Filter by kind',
+    all: 'All',
+    /** Chip order, left to right; ids are the section anchors. */
+    chips: [
+      { id: 'systems', label: 'Systems' },
+      { id: 'evals', label: 'Eval harnesses' },
+      { id: 'contributions', label: 'Contributions' },
+      { id: 'guarded', label: 'Guarded automation' },
+    ],
+    showing: 'Showing',
+    of: 'of',
+    sort: {
+      label: 'Sort',
+      options: [
+        { id: 'latest', label: 'Latest update first' },
+        { id: 'newest', label: 'Newest build first' },
+        { id: 'oldest', label: 'Oldest build first' },
+        { id: 'name', label: 'A to Z' },
+      ],
+    },
+    /** The date on a row: when the build shipped, or when its page last changed if that is later. */
+    shipped: 'shipped',
+    updated: 'updated',
+  },
   stats: [
     { v: '10', u: 'builds', s: '1 guarded system · 2 MCP servers · 1 game · 6 eval harnesses' },
     { v: '2', u: 'open pull requests', s: 'TaxCalcBench · eyecite' },
@@ -5539,6 +5565,16 @@ export const pipelineWriting = {
       { slug: 'the-judge-caught-a-bug', u: 'blind agreement', s: 'CrossSource essay' },
     ],
     filter: { label: 'Filter by shelf', all: 'All', showing: 'Showing', of: 'of' },
+    /** The sort menu on the shelf bar. The first option is the order the page is built in. */
+    sort: {
+      label: 'Sort',
+      options: [
+        { id: 'latest', label: 'Latest first' },
+        { id: 'oldest', label: 'Oldest first' },
+        { id: 'shelf', label: 'By shelf' },
+      ],
+    },
+    find: { label: 'Find', placeholder: 'A title or a number' },
     sub: {
       essays: 'AI systems that have to be right',
       notes: 'one counted finding per note',
