@@ -47,7 +47,7 @@ Hosted on Cloudflare Pages. Build command `npm run build`, output directory `dis
 
 - **Production**: every commit to `main` builds and auto-deploys. There is no staging environment.
 - **Previews**: commits on any other branch get their own preview deployment at a generated URL. Previews send `X-Robots-Tag: noindex`.
-- **Redirects**: `public/_redirects` sends the v2 URLs (/evals/, /work/, /notes/, /shipping/) to their v3 homes as **302** during a two-week bake period after the v3 deploy; then flip all eight lines to 301.
+- **Redirects**: `public/_redirects` sends the v2 URLs (/evals/, /work/, /notes/, /shipping/) to their v3 homes as **301** (permanent since 16 Dec 2026; they were 302 during the bake period after the v3 deploy). Two more rules send the first site's `/work/<module>/` and `/insights/<post>/` pages to `/about/#record` and `/writing/`.
 - **Rollback**: Cloudflare Pages → the project → **Deployments** → find the last good build → **Rollback to this deployment**. This repoints production immediately without a rebuild. Alternatively revert on `main` and let the normal build redeploy. PRs land as merge commits, so use the **Revert** button on the merged PR, or `git revert -m 1 <merge commit>`; each PR reverts on its own.
 - **Which project?** At the time of writing two Cloudflare Pages projects (`zoebnomi` and `portfolio`) are connected to this repo and both post a preview on every PR (`zoebnomi` at `*.zoebnomi.pages.dev`, `portfolio` at `*.portfolio-a5z.pages.dev`). Roll back `zoebnomi` first (verify once in the Cloudflare dashboard; the `portfolio` project is the second connected project).
 

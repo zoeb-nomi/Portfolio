@@ -239,6 +239,17 @@ export const cloudflareBeaconToken = 'f73bbdec2def46e98c0bd8c94edf3bdf';
 // 7 · JSON-LD: pack §7, verbatim
 // ---------------------------------------------------------------------------
 
+// /about/ is this person's profile page. Google reads ProfilePage with a mainEntity for its
+// "Profile page" result; the full Person node (same @id) is printed on every page by Base.astro.
+export const profilePageJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'ProfilePage',
+  '@id': 'https://www.zoebnomi.com/about/#profilepage',
+  url: 'https://www.zoebnomi.com/about/',
+  name: 'About Zoeb Nomi',
+  mainEntity: { '@type': 'Person', '@id': 'https://www.zoebnomi.com/#person', name: 'Zoeb Nomi' },
+};
+
 export const personJsonLd = {
   '@context': 'https://schema.org',
   '@type': 'Person',

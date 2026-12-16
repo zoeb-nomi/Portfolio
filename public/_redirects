@@ -1,14 +1,22 @@
 # v3 IA (DESIGN v3 §i). Old URLs keep working; fragments go to the new section.
-# 302 during the bake period; flip all eight to 301 two weeks after the v3 deploy.
+# Permanent (301) since 16 Dec 2026: v3 went live on 12 Nov and the two-week bake period is over.
+# Google Search Console still listed /notes/ and /work/ as "Page with redirect" while they were 302.
 # src/pages/{evals,work,notes/index,shipping}.astro are the client-side fallbacks.
-/evals/     /builds/#method      302
-/evals      /builds/#method      302
-/work/      /about/#record       302
-/work       /about/#record       302
-/notes/     /writing/#notes      302
-/notes      /writing/#notes      302
-/shipping/  /builds/#shipping    302
-/shipping   /builds/#shipping    302
+/evals/     /builds/#method      301
+/evals      /builds/#method      301
+/work/      /about/#record       301
+/work       /about/#record       301
+/notes/     /writing/#notes      301
+/notes      /writing/#notes      301
+/shipping/  /builds/#shipping    301
+/shipping   /builds/#shipping    301
+
+# Pages from the first version of the site (before Aug 2026). Google still knows 21 of them and gets a 404
+# (Search Console, Page indexing, 16 Dec 2026). Send each family to the page that replaced it.
+# Listed after the exact rules above, so /work/ itself still goes to /about/#record by its own line.
+/work/*      /about/#record   301
+/insights/*  /writing/        301
+/insights    /writing/        301
 
 # Crawlers ask for /sitemap.xml by habit (80 requests in 30 days ended in a 404, Cloudflare AI Crawl Control, 16 Dec 2026).
 # The real index is /sitemap-index.xml, written by @astrojs/sitemap.
