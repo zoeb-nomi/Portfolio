@@ -57,7 +57,8 @@ const p = T.poster;
     >
       <picture class="oitc-poster" data-oitc-poster>
         <source type="image/webp" srcset={`${p.src}-800x450.webp 800w, ${p.src}-1600x900.webp 1600w`} sizes="100vw" />
-        <img src={`${p.src}-1600x900.webp`} width={p.width} height={p.height} alt={p.alt} decoding="async" />
+        {/* The page's largest paint: fetched first and painted as soon as it arrives (no async decode). Both files are WebP, 4 and 11 KB. */}
+        <img src={`${p.src}-1600x900.webp`} width={p.width} height={p.height} alt={p.alt} fetchpriority="high" loading="eager" />
       </picture>
     </div>
   </div>
