@@ -11,6 +11,18 @@ try {
   lastmodMap = {};
 }
 
+// Notes carry their own date in src/data/notes.ts. Use it as the note's lastmod unless
+// lastmod.json names one, so a new note never ships without a date in the sitemap.
+try {
+  const notesSrc = readFileSync(new URL('./src/data/notes.ts', import.meta.url), 'utf8');
+  for (const m of notesSrc.matchAll(/slug:\s*'([a-z0-9-]+)',\s*\n\s*date:\s*'(\d{4}-\d{2}-\d{2})'/g)) {
+    const route = `/notes/${m[1]}/`;
+    if (!lastmodMap[route]) lastmodMap[route] = m[2];
+  }
+} catch {
+  // No notes file: the map stays as lastmod.json wrote it.
+}
+
 export default defineConfig({
   site: 'https://www.zoebnomi.com',
   output: 'static',

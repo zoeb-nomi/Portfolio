@@ -18,3 +18,9 @@
   Cache-Control: public, max-age=604800
 /hex-threads-tested/*
   X-Robots-Tag: noindex, nofollow, noarchive
+# The Cloudflare Pages preview hosts serve a full copy of the site. Keep them out of search indexes
+# (20 visits landed on a preview host in 30 days, Cloudflare Web Analytics, 16 Dec 2026).
+https://zoebnomi.pages.dev/*
+  X-Robots-Tag: noindex
+https://:branch.zoebnomi.pages.dev/*
+  X-Robots-Tag: noindex
