@@ -13,4 +13,29 @@ Allow: /
 User-agent: CCBot
 Allow: /
 
+# Search and answer crawlers, named so that nobody has to infer them from the wildcard.
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: Claude-User
+Allow: /
+
+User-agent: Perplexity-User
+Allow: /
+
+User-agent: DuckAssistBot
+Allow: /
+
+User-agent: meta-webindexer
+Allow: /
+
+User-agent: Applebot
+Allow: /
+
 Sitemap: https://www.zoebnomi.com/sitemap-index.xml
