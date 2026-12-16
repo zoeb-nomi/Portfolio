@@ -7,13 +7,20 @@ import path from 'node:path';
 import Base from '../layouts/Base.astro';
 import BuildsLedger from '../components/BuildsLedger.astro';
 import FeedbackForm from '../components/FeedbackForm.astro';
+import ListBar from '../components/ListBar.astro';
 import { meta, home, cta, builds as B, buildsLedger, evalsLedger, shipping, pipelineBuilds as PB, pipelineAbout } from '../data/copy';
 import { isExternal } from '../lib/isExternal';
+import { buildWhen, latestFirst } from '../lib/buildWhen';
 
-const systems = buildsLedger.filter((b) => b.group === 'systems');
-const evals = buildsLedger.filter((b) => b.group === 'evals');
-const contribs = buildsLedger.filter((b) => b.group === 'contributions');
-const guarded = buildsLedger.filter((b) => b.group === 'guarded');
+// Each list is built latest update first (Zoeb, 16 Dec 2026); the bar's sort menu can turn it round in the browser.
+const group = (g: string) => latestFirst(buildsLedger.filter((b) => b.group === g));
+const systems = group('systems');
+const evals = group('evals');
+const contribs = group('contributions');
+const guarded = group('guarded');
+const inGroup: Record<string, number> = { systems: systems.length, evals: evals.length, contributions: contribs.length, guarded: guarded.length };
+const totalBuilds = Object.values(inGroup).reduce((a, n) => a + n, 0);
+const chips = [{ id: 'all', label: PB.bar.all, n: totalBuilds }, ...PB.bar.chips.filter((c) => inGroup[c.id] > 0).map((c) => ({ ...c, n: inGroup[c.id] }))];
 const E = home.evals;
 const pc = (n: number) => `${n}%`;
 
@@ -62,7 +69,9 @@ if (existsSync(velocityPath)) {
     </div>
   </section>
 
-  <section class="sec gut" id="systems">
+  <ListBar chips={chips} filterLabel={PB.bar.filterLabel} sort={PB.bar.sort} showing={PB.bar.showing} of={PB.bar.of} total={totalBuilds} />
+
+  <section class="sec gut" id="systems" data-kind="systems" data-n={inGroup.systems}>
     <div class="in">
       <p class="kick">{PB.systems.kicker}</p>
       <h2 class="h2 split">{PB.systems.h2}</h2>
@@ -75,7 +84,7 @@ if (existsSync(velocityPath)) {
     </div>
   </section>
 
-  <section class="sec gut" id="evals">
+  <section class="sec gut" id="evals" data-kind="evals" data-n={inGroup.evals}>
     <div class="in">
       <p class="kick">{PB.harnesses.kicker}</p>
       <h2 class="h2 split">{PB.harnesses.h2}</h2>
@@ -156,7 +165,7 @@ if (existsSync(velocityPath)) {
     </div>
   </section>
 
-  <section class="sec gut" id="contributions">
+  <section class="sec gut" id="contributions" data-kind="contributions" data-n={inGroup.contributions}>
     <div class="in">
       <p class="kick">{PB.contributions.kicker}</p>
       <h2 class="h2 split">{PB.contributions.h2}</h2>
@@ -164,8 +173,9 @@ if (existsSync(velocityPath)) {
         {
           contribs.map((c) => {
             const p = PB.prs[c.id];
+            const w = buildWhen(c);
             return (
-              <li class="bd-pr">
+              <li class="bd-pr" data-date={w.updated} data-shipped={w.shipped} data-name={c.name.toLowerCase()}>
                 <a class="pn" href={c.primary.href} target="_blank" rel="noopener noreferrer">
                   {c.name}<span aria-hidden="true">↗</span>
                 </a>
@@ -191,7 +201,7 @@ if (existsSync(velocityPath)) {
     </div>
   </section>
 
-  <section class="sec gut" id="guarded">
+  <section class="sec gut" id="guarded" data-kind="guarded" data-n={inGroup.guarded}>
     <div class="in">
       <p class="kick">{PB.guarded.kicker}</p>
       <h2 class="h2 split">{PB.guarded.h2}</h2>
@@ -261,6 +271,15 @@ if (existsSync(velocityPath)) {
 </Base>
 
 <style>
+  /* A kind the bar has filtered out leaves the page; a section reached by its anchor clears the header and the bar. */
+  section[hidden] {
+    display: none !important;
+  }
+
+  section[id] {
+    scroll-margin-top: calc(var(--header-h) + 64px);
+  }
+
   .bd-legend {
     display: flex;
     flex-wrap: wrap;
@@ -637,7 +656,7 @@ if (existsSync(velocityPath)) {
   /* Builds: ledger rows expand in place (siblings slide, nothing jumps), the red edge and the
      guard / measure / ship chain draw on open, Fig. 2 bars grow once in view. Calm easing only.
      Without motion the toggle is instant. Without script every panel is open. */
-  import { $, $$, motion, revealNumber } from '../scripts/ds';
+  import { $, $$, motion, revealNumber, swap } from '../scripts/ds';
   import { gsap, ScrollTrigger } from '../scripts/gsap';
 
   const M = motion();
@@ -745,6 +764,80 @@ if (existsSync(velocityPath)) {
     }
   };
   $$<HTMLElement>('.bd-item').forEach((item) => $('.bd-row', item)?.addEventListener('click', () => toggle(item)));
+
+  /* The bar: a chip shows one kind of build (the other build sections leave; method, shipping and feedback stay),
+     and the sort menu turns each list round on its own. The page is built latest update first. */
+  const kinds = $$<HTMLElement>('section[data-kind]');
+  const chips = $$<HTMLButtonElement>('.lbar-chips .chip');
+  const shown = $<HTMLElement>('.lbar-shown b');
+  const sortSel = $<HTMLSelectElement>('[data-sort]');
+  const barEl = $<HTMLElement>('[data-listbar]');
+  const strip = $<HTMLElement>('.lbar-chips');
+  const showKind = (f: string) => {
+    chips.forEach((c) => c.setAttribute('aria-pressed', c.getAttribute('data-f') === f ? 'true' : 'false'));
+    let n = 0;
+    kinds.forEach((s) => {
+      const on = f === 'all' || s.dataset.kind === f;
+      s.hidden = !on;
+      if (on) n += Number(s.dataset.n ?? 0);
+    });
+    if (shown) swap(shown, String(n));
+    const firstOn = kinds.find((s) => !s.hidden);
+    if (f !== 'all' && firstOn && barEl) {
+      // If the reader was further down, the page above just got shorter: bring the chosen kind up under the stuck bar.
+      const stuckBottom = (parseFloat(getComputedStyle(barEl).top) || 0) + barEl.offsetHeight;
+      const lim = firstOn.getBoundingClientRect().top + window.scrollY - stuckBottom - 8;
+      if (window.scrollY > lim + 4) window.scrollTo(0, Math.max(0, lim));
+      if (M) gsap.fromTo(firstOn, { autoAlpha: 0, y: 14 }, { autoAlpha: 1, y: 0, duration: 0.6, ease: 'expo.out', clearProps: 'opacity,visibility,transform' });
+    }
+    refresh();
+  };
+  chips.forEach((c) => c.addEventListener('click', () => showKind(c.getAttribute('data-f') ?? 'all')));
+
+  const sortLists = [...lists, ...$$<HTMLElement>('.bd-prs')];
+  const builtAt = new Map<Element, number>();
+  sortLists.forEach((l) => Array.from(l.children).forEach((el, i) => builtAt.set(el, i)));
+  const asBuilt = (a: HTMLElement, b: HTMLElement) => (builtAt.get(a) ?? 0) - (builtAt.get(b) ?? 0);
+  const at = (el: HTMLElement, k: 'date' | 'shipped' | 'name') => el.dataset[k] ?? '';
+  const orders: Record<string, (a: HTMLElement, b: HTMLElement) => number> = {
+    latest: (a, b) => at(b, 'date').localeCompare(at(a, 'date')) || asBuilt(a, b),
+    newest: (a, b) => at(b, 'shipped').localeCompare(at(a, 'shipped')) || asBuilt(a, b),
+    oldest: (a, b) => at(a, 'shipped').localeCompare(at(b, 'shipped')) || asBuilt(a, b),
+    name: (a, b) => at(a, 'name').localeCompare(at(b, 'name')) || asBuilt(a, b),
+  };
+  const sortBy = (mode: string) => {
+    if (busy) {
+      window.setTimeout(() => sortBy(mode), 200);
+      return;
+    }
+    const by = orders[mode] ?? orders.latest;
+    sortLists.forEach((list) => {
+      const rows = Array.from(list.children) as HTMLElement[];
+      const was = new Map(rows.map((el) => [el, el.getBoundingClientRect().top]));
+      rows.sort(by).forEach((el) => list.appendChild(el));
+      if (!M) return;
+      rows.forEach((el) => {
+        const dy = (was.get(el) ?? 0) - el.getBoundingClientRect().top;
+        if (Math.abs(dy) > 0.5) gsap.fromTo(el, { y: dy }, { y: 0, duration: 0.7, ease: 'expo.out', clearProps: 'transform' });
+      });
+    });
+    refresh();
+  };
+  sortSel?.addEventListener('change', () => sortBy(sortSel.value));
+  // A browser may restore the chosen sort when the page comes back from history.
+  if (sortSel && sortSel.value !== 'latest') sortBy(sortSel.value);
+
+  // The chip strip scrolls sideways on a phone; fade its right edge while there is more to see.
+  if (strip) {
+    const edge = () => {
+      const over = strip.scrollWidth > strip.clientWidth + 2;
+      strip.classList.toggle('fade', over);
+      strip.classList.toggle('end', !over || strip.scrollLeft + strip.clientWidth >= strip.scrollWidth - 4);
+    };
+    strip.addEventListener('scroll', edge, { passive: true });
+    window.addEventListener('resize', edge);
+    edge();
+  }
 
   /* The row that starts open draws on first view. */
   const first = $<HTMLElement>('.bd-item.open .bd-detail');
