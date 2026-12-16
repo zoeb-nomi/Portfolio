@@ -1,0 +1,46 @@
+name: IndexNow
+# After a push to main that changes a page's last-changed date, tell IndexNow (Bing and the engines
+# that read from it) which pages changed. See scripts/indexnow.mjs. Sends nothing when no date moved.
+on:
+  push:
+    branches: [main]
+    paths:
+      - src/data/lastmod.json
+      - src/data/notes.ts
+  workflow_dispatch:
+    inputs:
+      all:
+        description: Announce every page in the live sitemap (first run, or after a long gap)
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: indexnow
+  cancel-in-progress: false
+
+jobs:
+  announce:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # the script reads the dates as they were before this push
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+      - name: Announce changed pages
+        env:
+          BEFORE: ${{ github.event.before }}
+          ALL: ${{ inputs.all }}
+        run: |
+          if [ "$ALL" = "true" ]; then
+            node scripts/indexnow.mjs --all
+          elif [ -n "$BEFORE" ] && [ "$BEFORE" != "0000000000000000000000000000000000000000" ]; then
+            node scripts/indexnow.mjs --before "$BEFORE"
+          else
+            echo "No earlier commit to compare with; run this workflow by hand with 'all' ticked to announce every page."
+          fi
