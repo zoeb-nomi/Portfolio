@@ -4,7 +4,8 @@
 // /work/ redirects to /about/#record. Copy: pipelineAbout in src/data/copy.ts.
 import Base from '../layouts/Base.astro';
 import VideoEmbed from '../components/VideoEmbed.astro';
-import { meta, about, work, cta, pipelineAbout as A } from '../data/copy';
+import { meta, about, work, cta, pipelineAbout as A, profilePageJsonLd } from '../data/copy';
+import { jsonLdString } from '../lib/jsonLdString';
 import { arrowHtml } from '../lib/arrowHtml';
 import { isExternal } from '../lib/isExternal';
 
@@ -18,6 +19,8 @@ const shotSizes = '(max-width: 599px) 132px, 208px';
 ---
 
 <Base title={meta.about.title} description={meta.about.description} path="/about/" ogImage="/og/about.png" page="about">
+  <script type="application/ld+json" set:html={jsonLdString(profilePageJsonLd)} is:inline />
+
   <section class="page-head ab-head gut">
     <div class="in">
       <div>
