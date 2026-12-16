@@ -26,6 +26,7 @@ const range = (n: number) => Array.from({ length: n }, (_, i) => i);
 const tile = (i: number, from: number, to: number) => (i < from ? 'f' : i < to ? 'r' : '');
 const predTiles = [...x.predictions.list, x.predictions.next].flatMap((p) => range(Number(p.n)).map(() => p.k));
 const w3 = x.wave3;
+const g = x.glance;
 const j = x.judge.fig;
 const first = m.judges[0];
 const ladder = j.ladder;
@@ -51,78 +52,51 @@ const gapK = (n: number) => (n / w3.picked.fig.max).toFixed(4);
     <Fragment slot="dek">{me.s1.body}</Fragment>
   </CsSection>
 
-  <CsSection id="method" kick={x.method.kick} h2={x.method.h2} narr="s2">
-    <Fragment slot="dek"><CsParts parts={rich(x.method.dek, x.method.dekMarks)} /></Fragment>
-    <CsStrip steps={x.method.steps} />
-    <CsSpecList narr="s2-list" label={P.shared.methodDetail} items={me.s2.rows.map((r) => ({ dt: r.term, parts: rowParts(r) }))} />
-  </CsSection>
+  <CsSection id="at-a-glance" kick={g.kick} h2={g.h2} wide narr="s13">
+    <Fragment slot="dek">{g.dek}</Fragment>
 
-  <CsSection id="findings" kick={x.findings.kick} h2={x.findings.h2} narr="s3">
-    <Fragment slot="dek"><CsParts parts={rich(x.findings.dek, x.findings.dekMarks)} /></Fragment>
-
-    <figure class="cs-fig" id="me-waves" data-narr="s3-fig1">
-      <div class="cs-fig-top">
-        <p class="cs-fig-t"><span class="fno">{P.shared.figNo} 1</span>{x.findings.fig1.title}</p>
-        <div class="cs-seg" role="group" aria-label={x.findings.fig1.toggleLabel}>
-          <button type="button" data-v="w1" aria-pressed="false">{x.findings.fig1.w1}</button>
-          <button type="button" data-v="w2" aria-pressed="true">{x.findings.fig1.w2}</button>
-        </div>
-      </div>
-      <div class="cs-fig-body">
-        <div class="me-eng" id="me-eng">
-          {m.engines.map((e) => (
-            <div class="me-row" data-w1={e.from} data-w2={e.to}>
-              <p class="me-n">{e.label}</p>
-              <div class="cs-tiles me-tl" aria-hidden="true">
-                {range(m.of).map((i) => <span class={`cs-t ${tile(i, e.from, e.to)}`}></span>)}
-              </div>
-              <p class:list={['me-v', e.to === 0 && 'r']}><b>{e.to}</b> / {m.of}</p>
-            </div>
-          ))}
-        </div>
-        <CsLegend items={x.findings.fig1.legend} below />
-      </div>
-      <figcaption class="cs-fig-foot">{x.findings.fig1.foot.map((t) => <span>{t}</span>)}</figcaption>
-    </figure>
-
-    <p class="cs-lead" data-narr="s3-p1">{me.s3.intro}</p>
-    <CsTable
-      narr="s3-table1"
-      caption={me.s3.table1.caption}
-      columns={me.s3.table1.columns}
-      rows={me.s3.table1.rows.map((r) => ({ cells: [r.engine, r.site, r.repo, r.owned], win: [false, false, false, r.bold] }))}
-    />
-
-    <p class="cs-lead" data-narr="s3-p2">{me.s3.table2Intro}</p>
-    <CsFig narr="s3-fig2" no={`${P.shared.figNo} 2`} title={x.findings.fig2.title} foot={x.findings.fig2.foot}>
-      <CsLegend slot="top" items={x.findings.fig2.legend} />
-      {m.gaps.map((g) => (
-        <>
-          <p class="lab cs-glab">{g.heading.replace(', ', ' · ')} · {x.findings.fig2.scale} {g.max}</p>
-          <div class="cs-bars me-gap">
-            {g.rows.map((r) => (
-              <div class="cs-br">
-                <p class="bl">{r.label}<small>{r.sub}</small></p>
-                <div class="bt">
-                  <i class="ghost" data-a={r.from} data-m={g.max} style={`--k:${(r.from / g.max).toFixed(4)}`}></i>
-                  <i class={r.to > r.from ? 'r' : undefined} data-b={r.to} data-m={g.max} style={`--k:${(r.to / g.max).toFixed(4)}`}></i>
-                </div>
-                <p class="bv2"><s>{r.from}</s> {P.shared.arrow} {r.to}</p>
+    <div class="me-waves3" role="group" aria-label={g.cardsLabel} data-narr="s13-cards">
+      {g.waves.map((w, i) => (
+        <article class="card me-wc" data-reveal>
+          <div class="card-top"><span class="no">{w.no}</span><span>{w.date}{i === g.waves.length - 1 && <> · {g.latest}</>}</span></div>
+          <h3>{w.h}</h3>
+          <dl class="me-wd">
+            <div><dt>{g.rowLabels.asked}</dt><dd>{w.asked}</dd></div>
+            <div><dt>{g.rowLabels.before}</dt><dd>{w.before}</dd></div>
+          </dl>
+          <p class="lab">{g.countLabel}</p>
+          <div class="ros n2">
+            {w.counts.map((c) => (
+              <div class="ro">
+                <p class="v">{c.v}</p>
+                <p class="u">{c.u}</p>
+                <p class="s">{c.s}</p>
               </div>
             ))}
           </div>
-        </>
+          <dl class="me-wd me-show"><div><dt>{g.rowLabels.showed}</dt><dd>{w.showed}</dd></div></dl>
+        </article>
       ))}
-    </CsFig>
-    <CsTable
-      narr="s3-table2"
-      caption={me.s3.table2.caption}
-      columns={me.s3.table2.columns}
-      textCols={2}
-      rows={me.s3.table2.rows.map((r) => ({ cells: [r.surface, r.engine, r.count] }))}
-    />
+    </div>
 
-    <CsCall label={me.s3.findingLeadIn.replace(/:$/, '')} long narr="s3-p3">{cap(me.s3.findingBody.trimStart())}</CsCall>
+    <div class="tbl-wrap me-stages" data-narr="s13-table">
+      <table class="tbl">
+        <caption>{g.stages.label}</caption>
+        <thead><tr>{g.stages.columns.map((c) => <th>{c}</th>)}</tr></thead>
+        <tbody>
+          {g.stages.rows.map((r) => (
+            <tr>
+              <td>{r.stage}</td>
+              <td>{r.q}</td>
+              <td>{r.now}</td>
+              <td>{r.link ? <a href={r.link.href}>{r.link.label}</a> : g.stages.none}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+
+    <p class="cs-note me-howto" data-narr="s13-p1"><b>{g.howto.label}.</b> {g.howto.lead} {g.howto.links.map((l, i) => (<>{i > 0 && ', '}<a href={l.href}>{l.label}</a></>))}.</p>
   </CsSection>
 
   <CsSection id="wave3" kick={w3.main.kick} h2={w3.main.h2} wide narr="s4">
@@ -145,6 +119,7 @@ const gapK = (n: number) => (n / w3.picked.fig.max).toFixed(4);
       rows={w3.main.table.rows.map((r) => ({ cells: [r.engine, r.site, r.repo, r.owned], win: [false, false, r.bold, r.bold] }))}
     />
     <p class="cs-lead" data-narr="s4-p2">{w3.main.read}</p>
+    <p class="cs-lead" data-narr="s4-p4">{w3.main.facts}</p>
     <p class="cs-note" data-narr="s4-p3">{w3.main.caution}</p>
   </CsSection>
 
@@ -157,7 +132,7 @@ const gapK = (n: number) => (n / w3.picked.fig.max).toFixed(4);
 
   <CsSection id="wave3-picked" kick={w3.picked.kick} h2={w3.picked.h2} wide narr="s6">
     <Fragment slot="dek">{w3.picked.dek}</Fragment>
-    <CsFig narr="s6-fig" no={`${P.shared.figNo} 4`} title={w3.picked.fig.title} foot={w3.picked.fig.foot}>
+    <CsFig narr="s6-fig" no={`${P.shared.figNo} 1`} title={w3.picked.fig.title} foot={w3.picked.fig.foot}>
       <CsLegend slot="top" items={w3.picked.fig.legend} />
       <p class="lab cs-glab">{w3.picked.fig.scale} {w3.picked.fig.max}</p>
       <div class="cs-bars">
@@ -197,12 +172,86 @@ const gapK = (n: number) => (n / w3.picked.fig.max).toFixed(4);
     </p>
   </CsSection>
 
+  <CsSection id="findings" kick={x.findings.kick} h2={x.findings.h2} narr="s3">
+    <Fragment slot="dek"><CsParts parts={rich(x.findings.dek, x.findings.dekMarks)} /></Fragment>
+
+    <figure class="cs-fig" id="me-waves" data-narr="s3-fig1">
+      <div class="cs-fig-top">
+        <p class="cs-fig-t"><span class="fno">{P.shared.figNo} 2</span>{x.findings.fig1.title}</p>
+        <div class="cs-seg" role="group" aria-label={x.findings.fig1.toggleLabel}>
+          <button type="button" data-v="w1" aria-pressed="false">{x.findings.fig1.w1}</button>
+          <button type="button" data-v="w2" aria-pressed="true">{x.findings.fig1.w2}</button>
+        </div>
+      </div>
+      <div class="cs-fig-body">
+        <div class="me-eng" id="me-eng">
+          {m.engines.map((e) => (
+            <div class="me-row" data-w1={e.from} data-w2={e.to}>
+              <p class="me-n">{e.label}</p>
+              <div class="cs-tiles me-tl" aria-hidden="true">
+                {range(m.of).map((i) => <span class={`cs-t ${tile(i, e.from, e.to)}`}></span>)}
+              </div>
+              <p class:list={['me-v', e.to === 0 && 'r']}><b>{e.to}</b> / {m.of}</p>
+            </div>
+          ))}
+        </div>
+        <CsLegend items={x.findings.fig1.legend} below />
+      </div>
+      <figcaption class="cs-fig-foot">{x.findings.fig1.foot.map((t) => <span>{t}</span>)}</figcaption>
+    </figure>
+
+    <p class="cs-lead" data-narr="s3-p1">{me.s3.intro}</p>
+    <CsTable
+      narr="s3-table1"
+      caption={me.s3.table1.caption}
+      columns={me.s3.table1.columns}
+      rows={me.s3.table1.rows.map((r) => ({ cells: [r.engine, r.site, r.repo, r.owned], win: [false, false, false, r.bold] }))}
+    />
+
+    <p class="cs-lead" data-narr="s3-p2">{me.s3.table2Intro}</p>
+    <CsFig narr="s3-fig2" no={`${P.shared.figNo} 3`} title={x.findings.fig2.title} foot={x.findings.fig2.foot}>
+      <CsLegend slot="top" items={x.findings.fig2.legend} />
+      {m.gaps.map((g) => (
+        <>
+          <p class="lab cs-glab">{g.heading.replace(', ', ' · ')} · {x.findings.fig2.scale} {g.max}</p>
+          <div class="cs-bars me-gap">
+            {g.rows.map((r) => (
+              <div class="cs-br">
+                <p class="bl">{r.label}<small>{r.sub}</small></p>
+                <div class="bt">
+                  <i class="ghost" data-a={r.from} data-m={g.max} style={`--k:${(r.from / g.max).toFixed(4)}`}></i>
+                  <i class={r.to > r.from ? 'r' : undefined} data-b={r.to} data-m={g.max} style={`--k:${(r.to / g.max).toFixed(4)}`}></i>
+                </div>
+                <p class="bv2"><s>{r.from}</s> {P.shared.arrow} {r.to}</p>
+              </div>
+            ))}
+          </div>
+        </>
+      ))}
+    </CsFig>
+    <CsTable
+      narr="s3-table2"
+      caption={me.s3.table2.caption}
+      columns={me.s3.table2.columns}
+      textCols={2}
+      rows={me.s3.table2.rows.map((r) => ({ cells: [r.surface, r.engine, r.count] }))}
+    />
+
+    <CsCall label={me.s3.findingLeadIn.replace(/:$/, '')} long narr="s3-p3">{cap(me.s3.findingBody.trimStart())}</CsCall>
+  </CsSection>
+
+  <CsSection id="method" kick={x.method.kick} h2={x.method.h2} narr="s2">
+    <Fragment slot="dek"><CsParts parts={rich(x.method.dek, x.method.dekMarks)} /></Fragment>
+    <CsStrip steps={x.method.steps} />
+    <CsSpecList narr="s2-list" label={P.shared.methodDetail} items={me.s2.rows.map((r) => ({ dt: r.term, parts: rowParts(r) }))} />
+  </CsSection>
+
   <CsSection id="judge" kick={x.judge.kick} h2={x.judge.h2} wide narr="s9">
     <Fragment slot="dek">{me.s4.para1}</Fragment>
 
     <figure class="cs-fig" id="me-judge" data-narr="s9-fig">
       <div class="cs-fig-top">
-        <p class="cs-fig-t"><span class="fno">{P.shared.figNo} 3</span>{j.title}</p>
+        <p class="cs-fig-t"><span class="fno">{P.shared.figNo} 4</span>{j.title}</p>
         <CsLegend items={j.legend} />
       </div>
       <div class="cs-fig-body">
@@ -246,6 +295,8 @@ const gapK = (n: number) => (n / w3.picked.fig.max).toFixed(4);
     <p class="cs-note">{x.judge.hint}</p>
 
     <p class="cs-body" data-narr="s9-p1">{me.s4.para2Pre}<code>{me.s4.para2Code}</code>{me.s4.para2Post}</p>
+
+    <p class="cs-body" data-narr="s9-p3">{me.s4.para3}</p>
 
     <CsCall label={x.judge.calloutLabel} narr="s9-p2"><code>{me.s4.para2Code}</code> {me.s4.lessonQuote.replace(/^It /, '')}</CsCall>
   </CsSection>

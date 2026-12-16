@@ -1,7 +1,8 @@
 // The essays, in the order /writing/ lists them, for the related rows at the foot of each essay page.
-import { writingIndex, writingDecisions, writingMisses, writingJudgeBug, writingTwoLevers, writingReflection } from '../data/copy';
+import { writingIndex, writingDecisions, writingMisses, writingJudgeBug, writingTwoLevers, writingReflection, writingThreeWaves } from '../data/copy';
 
 const all = [
+  { slug: 'three-waves-asking-ai-engines-about-me', e: writingThreeWaves },
   { slug: 'decisions-api-legal-quiz', e: writingDecisions },
   { slug: 'nobody-reports-the-misses', e: writingMisses },
   { slug: 'the-judge-caught-a-bug', e: writingJudgeBug },

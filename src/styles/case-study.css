@@ -373,3 +373,22 @@
 @media (max-width:599px){.cs-head .stats .ro{flex:1 1 100%;margin-right:0;padding-right:0;padding-bottom:14px;border-right:0;border-bottom:var(--line-hair)}.cs-head .stats .ro:last-child{border-bottom:0}}
 /* phones: the gauge SVG scales down with its column, so its labels start larger to stay at or above 11px rendered */
 @media (max-width:599px){.xs-ticks text,.xs-axl,.xs-mark text{font-size:13px}}
+
+/* mirror-eval "at a glance": three wave cards and the stage table */
+.me-waves3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:clamp(24px,4vh,40px)}
+.me-wc{display:flex;flex-direction:column}
+.me-wc h3{margin-bottom:4px}
+.me-wd{margin-top:14px;display:grid;gap:12px}
+.me-wd dt{font:500 11px/1.4 var(--font-data);letter-spacing:var(--track-caps);text-transform:uppercase;color:var(--color-text-muted)}
+.me-wd dd{margin-top:3px;font-size:var(--t-small);line-height:var(--lh-body);color:var(--color-text-body)}
+.me-wc .lab{margin-top:16px}
+.me-wc .ros{margin-top:8px}
+.me-wc .me-show{margin-top:auto;padding-top:14px;border-top:var(--line-hair)}
+.me-wc .me-show dd{color:var(--color-text)}
+.me-stages{margin-top:clamp(28px,5vh,48px)}
+.me-stages .tbl td:first-child{font-family:var(--font-data);font-size:var(--t-label-lg);letter-spacing:var(--track-caps);text-transform:uppercase;color:var(--color-text);white-space:nowrap}
+.me-stages .tbl td{vertical-align:top}
+.me-stages .tbl{min-width:760px}
+.me-howto{margin-top:20px}
+.me-howto a{color:var(--color-text);text-decoration:underline;text-decoration-color:var(--color-accent);text-underline-offset:var(--underline-offset)}
+@media (max-width:899px){.me-waves3{grid-template-columns:minmax(0,1fr)}}
