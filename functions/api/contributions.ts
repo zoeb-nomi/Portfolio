@@ -76,6 +76,8 @@ async function buildResponse(): Promise<Response> {
       headers: {
         'Content-Type': 'application/json; charset=utf-8',
         'Cache-Control': LIVE_CACHE_CONTROL,
+        // A data endpoint, not a page: keep it out of search indexes (Google listed it as crawled, not indexed).
+        'X-Robots-Tag': 'noindex',
       },
     });
   } catch (err) {
@@ -85,6 +87,8 @@ async function buildResponse(): Promise<Response> {
       headers: {
         'Content-Type': 'application/json; charset=utf-8',
         'Cache-Control': UNAVAILABLE_CACHE_CONTROL,
+        // A data endpoint, not a page: keep it out of search indexes (Google listed it as crawled, not indexed).
+        'X-Robots-Tag': 'noindex',
       },
     });
   }
