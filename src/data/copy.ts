@@ -119,7 +119,8 @@ export const meta = {
   home: {
     title: 'Zoeb Nomi · AI Product Manager for agents and LLM workflows',
     description:
-      'AI product manager at Instead, in Bengaluru. I ship multi-step AI workflows with the checks built in: evals, traces and guardrails. Public builds: TradeFrame and six eval harnesses.',
+      // 159 characters: Bing Webmaster Tools flags meta descriptions over about 160 (20 Dec 2026).
+      'AI product manager at Instead, Bengaluru. I ship multi-step AI workflows with evals, traces and guardrails built in. Builds: TradeFrame and six eval harnesses.',
   },
   builds: {
     title: 'Builds · Zoeb Nomi',
