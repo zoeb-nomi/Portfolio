@@ -1,6 +1,7 @@
 ---
 // The three-harness switcher at the top of each case study.
 import { evalsSwitcher, pipelineCaseStudies as P } from '../data/copy';
+import { track } from '../lib/track';
 
 interface Props {
   current: number;
@@ -17,7 +18,7 @@ const { current, repoHref, repoLabel } = Astro.props;
       {evalsSwitcher.map((e, i) => (
         <a href={e.href} aria-current={i === current ? 'page' : undefined}><i>{String(i + 1).padStart(2, '0')}</i>{e.name}</a>
       ))}
-      <a class="cs-repo" href={repoHref} target="_blank" rel="noopener noreferrer">{repoLabel} <span aria-hidden="true">{P.shared.ext}</span></a>
+      <a class="cs-repo" href={repoHref} {...track(repoHref, 'case-study-code', true)} target="_blank" rel="noopener noreferrer">{repoLabel} <span aria-hidden="true">{P.shared.ext}</span></a>
     </nav>
   </div>
 </div>

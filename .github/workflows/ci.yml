@@ -27,6 +27,7 @@ jobs:
       - run: npm run gate
       - run: npm run check
       - run: npm run lint
+      - run: npm run golinks -- --check
       - run: npx playwright install --with-deps chromium
       - name: Preview + QA sweep
         run: |

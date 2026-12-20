@@ -4,6 +4,7 @@
 // /work/ redirects to /about/#record. Copy: pipelineAbout in src/data/copy.ts.
 import Base from '../layouts/Base.astro';
 import VideoEmbed from '../components/VideoEmbed.astro';
+import { track } from '../lib/track';
 import { meta, about, work, cta, pipelineAbout as A, profilePageJsonLd } from '../data/copy';
 import { jsonLdString } from '../lib/jsonLdString';
 import { arrowHtml } from '../lib/arrowHtml';
@@ -196,7 +197,7 @@ const shotSizes = '(max-width: 599px) 132px, 208px';
         {
           A.builds.rows.map((r) => (
             <li>
-              <a class="build" href={r.href} {...ext(r.href)}>
+              <a class="build" href={r.href} {...track(r.href, 'about', true)} {...ext(r.href)}>
                 <span class="bn">{r.name}</span>
                 <span class="bk2">{r.kind}</span>
                 <span class="bv" set:html={arrowHtml(r.value)} />
@@ -214,7 +215,7 @@ const shotSizes = '(max-width: 599px) 132px, 208px';
             {
               A.builds.contributions.map((r) => (
                 <li>
-                  <a class="build" href={r.href} {...ext(r.href)}>
+                  <a class="build" href={r.href} {...track(r.href, 'about', true)} {...ext(r.href)}>
                     <span class="bn">{r.name}</span>
                     <span class="bk2">{r.kind}</span>
                     <span class="bv">{r.value}</span>
@@ -232,7 +233,7 @@ const shotSizes = '(max-width: 599px) 132px, 208px';
             {
               A.builds.record.map((r) => (
                 <li>
-                  <a class="build" href={r.href} {...ext(r.href)}>
+                  <a class="build" href={r.href} {...track(r.href, 'about', true)} {...ext(r.href)}>
                     <span class="bn">{r.name}</span>
                     <span class="bk2">{r.kind}</span>
                     <span class="bv">{r.value}</span>
@@ -253,10 +254,10 @@ const shotSizes = '(max-width: 599px) 132px, 208px';
       <p class="kick">{A.cta.kicker}</p>
       <h2 class="h2 split">{A.cta.h2}</h2>
       <div class="ctas" style="margin-top:32px">
-        <a class="btn" href={cta.email.href}>
+        <a class="btn" href={cta.email.href} {...track(cta.email.href, 'about')}>
           <span class="mi">{A.cta.email}</span><span class="ar" aria-hidden="true">→</span>
         </a>
-        {links.map((l) => <a class="tl" href={l.href} {...ext(l.href)}>{l.label}</a>)}
+        {links.map((l) => <a class="tl" href={l.href} {...track(l.href, 'about')} {...ext(l.href)}>{l.label}</a>)}
       </div>
       <div class="ab-site" id="site">
         <span class="lab">{A.cta.site.label}</span>

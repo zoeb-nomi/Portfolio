@@ -132,6 +132,7 @@ starts on that same left edge.
 | Tags | `.tags > .tag` (`.red`, `.solid`) · `.chip` (a button) |
 | List bar | `ListBar.astro`: `.lbar[data-listbar]` sticky under the header: `.lbar-chips > .chip[data-f]`, an optional find field, a sort menu, `.lbar-shown`. Latest first is the built order |
 | Audio player | `AudioPlayer.astro`: play/pause, red scrubber (`role=slider`, arrows seek 10s), time, speed 1 / 1.25 / 1.5, captions from the cue file |
+| Tracked links | `src/lib/track.ts`: `{...track(href, location, repos?)}` on an `<a>` adds `data-umami-event` (and `-location`, `-repo`) for email, booking, profile and repository links; no markup or style change. Used by `SiteHeader`, `SiteFooter`, `Button`/`CTASlab`, `CsContact`, `CsLinks`, `BuildsLedger` and the closing contact blocks of Home, About and Builds |
 
 Astro components wrap these classes; `design/components/<Name>.md` documents each one.
 **Figure grammar:** a figure sits on `--color-surface-sunk`, opens with its red number

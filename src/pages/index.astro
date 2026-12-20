@@ -11,6 +11,7 @@ import Base from '../layouts/Base.astro';
 import PipelineScene from '../components/home/PipelineScene.astro';
 import Shipped from '../components/home/Shipped.astro';
 import HarnessPanel from '../components/HarnessPanel.astro';
+import { track } from '../lib/track';
 import { meta, home, pipelineHome as P, cta, site, buildsLedger } from '../data/copy';
 
 const v = home.v4;
@@ -96,14 +97,14 @@ const rows = P.builds.rows.map((r) => ({ ...r, build: buildsLedger.find((b) => b
       <p class="kick">{P.contactKick}</p>
       <h2 class="h2" data-split id="h-contact">{home.ctaSlabBody}</h2>
       <div class="ctas">
-        <a class="btn" href={cta.bookACall.href} target="_blank" rel="noopener"><span class="mi">{cta.bookACall.label}</span><span class="ar" aria-hidden="true">→</span></a>
-        <a class="tl" href={cta.email.href}>{v.emailLink}</a>
+        <a class="btn" href={cta.bookACall.href} target="_blank" rel="noopener" {...track(cta.bookACall.href, 'home')}><span class="mi">{cta.bookACall.label}</span><span class="ar" aria-hidden="true">→</span></a>
+        <a class="tl" href={cta.email.href} {...track(cta.email.href, 'home')}>{v.emailLink}</a>
         <span class="lab">{cta.bookACallNote}</span>
       </div>
       <div class="soc">
-        <a class="tl" href={cta.linkedin.href} target="_blank" rel="noopener">{cta.linkedin.label}</a>
-        <a class="tl" href={cta.github.href} target="_blank" rel="noopener">{cta.github.label}</a>
-        <a class="tl" href={cta.x.href} target="_blank" rel="noopener">{cta.x.label}</a>
+        <a class="tl" href={cta.linkedin.href} target="_blank" rel="noopener" {...track(cta.linkedin.href, 'home')}>{cta.linkedin.label}</a>
+        <a class="tl" href={cta.github.href} target="_blank" rel="noopener" {...track(cta.github.href, 'home')}>{cta.github.label}</a>
+        <a class="tl" href={cta.x.href} target="_blank" rel="noopener" {...track(cta.x.href, 'home')}>{cta.x.label}</a>
       </div>
     </div>
   </section>

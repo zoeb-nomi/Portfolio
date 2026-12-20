@@ -3,6 +3,7 @@
 // `secondary` the outlined `.btn.ghost`, `link` (and the old `inverse`) the underlined mono `.tl`. A trailing → or ↗
 // in the label is replaced by the button's own arrow. External hrefs open in a new tab.
 import { isExternal } from '../lib/isExternal';
+import { track, type TrackLocation } from '../lib/track';
 
 interface Props {
   href: string;
@@ -10,9 +11,11 @@ interface Props {
   class?: string;
   /** Show the arrow on `.btn` buttons. */
   arrow?: boolean;
+  /** Where on the page the button sits; goes to the Umami event for email, booking and profile links. */
+  location?: TrackLocation;
 }
 
-const { href, variant = 'secondary', class: className = '', arrow = true } = Astro.props;
+const { href, variant = 'secondary', class: className = '', arrow = true, location } = Astro.props;
 const external = isExternal(href);
 const raw = await Astro.slots.render('default');
 const label = raw.replace(/\s*(?:→|↗|&rarr;)\s*$/, '').trim();
@@ -21,6 +24,6 @@ const classes = isLink ? 'tl' : variant === 'primary' ? 'btn' : 'btn ghost';
 const glyph = external ? '↗' : '→';
 ---
 
-<a href={href} class:list={[classes, className]} target={external ? '_blank' : undefined} rel={external ? 'noopener noreferrer' : undefined}>
+<a href={href} {...track(href, location)} class:list={[classes, className]} target={external ? '_blank' : undefined} rel={external ? 'noopener noreferrer' : undefined}>
   {isLink ? <Fragment set:html={raw} /> : <><span class="mi" set:html={label} />{arrow && <span class="ar" aria-hidden="true">{glyph}</span>}</>}
 </a>

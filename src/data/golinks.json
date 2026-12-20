@@ -1,0 +1,134 @@
+[
+  {
+    "slug": "topmate",
+    "target": "/",
+    "source": "topmate",
+    "medium": "profile",
+    "campaign": "surface-correction",
+    "placement": "Site link in the About text of the Topmate profile (topmate.io). The live link is the direct URL with these three UTM values and no utm_content; this entry is the go-link to use if the profile is edited again.",
+    "placed_on": null,
+    "status": "placed",
+    "note": "Link read back on the Topmate page 15 Dec 2026 (run 2026-12-14-mirror-eval-wave3, linkedin_queue_and_profiles.md). Date it went live not recorded."
+  },
+  {
+    "slug": "devto",
+    "target": "/",
+    "source": "devto",
+    "medium": "profile",
+    "campaign": "surface-correction",
+    "placement": "Website field of the dev.to profile (dev.to/zoebnomi). The live link is the direct URL with these three UTM values and no utm_content.",
+    "placed_on": null,
+    "status": "placed",
+    "note": "UTM values read from the public dev.to page on 20 Dec 2026. The account was set up on 16 Dec 2026 (run STATE.md); the date this link was saved is not recorded."
+  },
+  {
+    "slug": "huggingface-crosssource",
+    "target": "/crosssource/",
+    "source": "huggingface",
+    "medium": "dataset",
+    "campaign": "crosssource",
+    "placement": "Link to the CrossSource case study in the Hugging Face dataset card (huggingface.co/datasets/zoeb-nomi-hf/crosssource). The live link is the direct URL with these three UTM values and no utm_content.",
+    "placed_on": null,
+    "status": "placed",
+    "note": "UTM values read from the dataset card README on 20 Dec 2026. Dataset went live 20 Dec 2026 (run STATE.md)."
+  },
+  {
+    "slug": "a02-article",
+    "target": "/design/",
+    "source": "linkedin",
+    "medium": "article",
+    "campaign": "design-system-evolution",
+    "placement": "Link at the end of the LinkedIn article 'Five design systems in 16 weeks' (piece a02). The article text carries the direct URL with these three UTM values and no utm_content.",
+    "placed_on": null,
+    "status": "placed",
+    "note": "Scheduled for 20 Dec 2026 10:00 IST in content-engine/articles/PLAN.md. Not read back on LinkedIn, so no placed_on date."
+  },
+  {
+    "slug": "a06-article",
+    "target": "/writing/three-waves-asking-ai-engines-about-me/",
+    "source": "linkedin",
+    "medium": "article",
+    "campaign": "ai-crawler-report",
+    "placement": "Link inside the LinkedIn article 'What an AI crawler report really contains' (piece a06).",
+    "placed_on": null,
+    "status": "planned",
+    "note": "Scheduled 22 Dec 2026 10:00 IST per PLAN.md. The article text has no site link yet. Check the target is the page you want before placing."
+  },
+  {
+    "slug": "a06-post",
+    "target": "/writing/three-waves-asking-ai-engines-about-me/",
+    "source": "linkedin",
+    "medium": "social",
+    "campaign": "ai-crawler-report",
+    "placement": "First comment under the a06 LinkedIn feed post (22 Dec 2026, evening).",
+    "placed_on": null,
+    "status": "planned",
+    "note": "A scheduled article has no address until it is live, so the link goes in a comment on the day."
+  },
+  {
+    "slug": "a04-article",
+    "target": "/order-in-the-court/",
+    "source": "linkedin",
+    "medium": "article",
+    "campaign": "oitc-build",
+    "placement": "Link inside the LinkedIn article about how the courtroom game was built (piece a04).",
+    "placed_on": null,
+    "status": "planned",
+    "note": "Scheduled 28 Dec 2026 10:00 IST per PLAN.md. The article text currently holds the direct URL with utm_medium=article and no utm_content; swap it for this go-link."
+  },
+  {
+    "slug": "a04-post",
+    "target": "/order-in-the-court/",
+    "source": "linkedin",
+    "medium": "social",
+    "campaign": "oitc-build",
+    "placement": "First comment under the a04 LinkedIn video post (28 Dec 2026, evening).",
+    "placed_on": null,
+    "status": "planned",
+    "note": "The post text currently holds the direct URL with utm_content=video; swap it for this go-link."
+  },
+  {
+    "slug": "email-signature",
+    "target": "/",
+    "source": "email",
+    "medium": "signature",
+    "campaign": "profile-links",
+    "placement": "Site link in the email signature.",
+    "placed_on": null,
+    "status": "planned",
+    "note": ""
+  },
+  {
+    "slug": "linkedin-featured",
+    "target": "/",
+    "source": "linkedin",
+    "medium": "profile",
+    "campaign": "profile-links",
+    "placement": "Featured link on the LinkedIn profile (linkedin.com/in/zoebnomi).",
+    "placed_on": null,
+    "status": "planned",
+    "note": ""
+  },
+  {
+    "slug": "x-bio",
+    "target": "/",
+    "source": "x",
+    "medium": "profile",
+    "campaign": "profile-links",
+    "placement": "Website link in the X bio (x.com/zoeb_nomi).",
+    "placed_on": null,
+    "status": "planned",
+    "note": ""
+  },
+  {
+    "slug": "github-profile",
+    "target": "/",
+    "source": "github",
+    "medium": "profile",
+    "campaign": "profile-links",
+    "placement": "Site link in the GitHub profile README (the zoeb-nomi/zoeb-nomi repository).",
+    "placed_on": null,
+    "status": "planned",
+    "note": ""
+  }
+]
