@@ -2,6 +2,7 @@
 // /design/components/ (The Pipeline): the kit, rendered. Every class from src/styles/ds.css, once,
 // with the class names beside it. The same markup the pages use. Copy: pipelineKit in copy.ts.
 import Base from '../../layouts/Base.astro';
+import { track } from '../../lib/track';
 import { meta, cta, pipelineKit as K } from '../../data/copy';
 import { arrowHtml } from '../../lib/arrowHtml';
 import { isExternal } from '../../lib/isExternal';
@@ -199,8 +200,8 @@ const L = K.longform;
       <p class="kick">{K.cta.kicker}</p>
       <h2 class="h2">{K.cta.h2}</h2>
       <div class="ctas" style="margin-top:32px">
-        <a class="btn" href={cta.email.href}><span class="mi">{t.primary}</span><span class="ar" aria-hidden="true">→</span></a>
-        {links.map((l) => <a class="tl" href={l.href} {...(isExternal(l.href) ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>{l.label}</a>)}
+        <a class="btn" href={cta.email.href} {...track(cta.email.href, 'cta-slab')}><span class="mi">{t.primary}</span><span class="ar" aria-hidden="true">→</span></a>
+        {links.map((l) => <a class="tl" href={l.href} {...track(l.href, 'cta-slab')} {...(isExternal(l.href) ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>{l.label}</a>)}
       </div>
     </div>
   </section>

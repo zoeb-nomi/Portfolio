@@ -8,6 +8,7 @@ import Base from '../layouts/Base.astro';
 import BuildsLedger from '../components/BuildsLedger.astro';
 import FeedbackForm from '../components/FeedbackForm.astro';
 import ListBar from '../components/ListBar.astro';
+import { track } from '../lib/track';
 import { meta, home, cta, builds as B, buildsLedger, evalsLedger, shipping, pipelineBuilds as PB, pipelineAbout } from '../data/copy';
 import { isExternal } from '../lib/isExternal';
 import { buildWhen, latestFirst } from '../lib/buildWhen';
@@ -176,7 +177,7 @@ if (existsSync(velocityPath)) {
             const w = buildWhen(c);
             return (
               <li class="bd-pr" data-date={w.updated} data-shipped={w.shipped} data-name={c.name.toLowerCase()}>
-                <a class="pn" href={c.primary.href} target="_blank" rel="noopener noreferrer">
+                <a class="pn" href={c.primary.href} {...track(c.primary.href, 'builds-ledger', true)} target="_blank" rel="noopener noreferrer">
                   {c.name}<span aria-hidden="true">↗</span>
                 </a>
                 <div>
@@ -263,8 +264,8 @@ if (existsSync(velocityPath)) {
       <h2 class="h2">{pipelineAbout.cta.h2}</h2>
       <p class="id" style="margin-top:18px">{pipelineAbout.cta.id}</p>
       <div class="ctas" style="margin-top:32px">
-        <a class="btn" href={cta.email.href}><span class="mi">{pipelineAbout.cta.email}</span><span class="ar" aria-hidden="true">→</span></a>
-        {[cta.bookACall, cta.linkedin, cta.github, cta.x].map((l) => <a class="tl" href={l.href} {...(isExternal(l.href) ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>{l.label}</a>)}
+        <a class="btn" href={cta.email.href} {...track(cta.email.href, 'builds')}><span class="mi">{pipelineAbout.cta.email}</span><span class="ar" aria-hidden="true">→</span></a>
+        {[cta.bookACall, cta.linkedin, cta.github, cta.x].map((l) => <a class="tl" href={l.href} {...track(l.href, 'builds')} {...(isExternal(l.href) ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>{l.label}</a>)}
       </div>
     </div>
   </section>

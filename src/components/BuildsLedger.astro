@@ -12,6 +12,7 @@ import type { BuildEntry } from '../data/copy';
 import TradeFrameFlow from './TradeFrameFlow.astro';
 import { arrowHtml } from '../lib/arrowHtml';
 import { isExternal } from '../lib/isExternal';
+import { track } from '../lib/track';
 import { buildWhen } from '../lib/buildWhen';
 
 interface Props {
@@ -115,7 +116,7 @@ const pc = (n: number) => `${n}%`;
                 )}
                 <div class:list={['bd-links', { 'bd-res': !row.fig }]}>
                   {b.links.map((l) => (
-                    <a class="tl" href={l.href} {...(isExternal(l.href) ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>
+                    <a class="tl" href={l.href} {...track(l.href, 'builds-ledger', true)} {...(isExternal(l.href) ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>
                       {plain(l.label)}
                       {isExternal(l.href) && <small>↗</small>}
                     </a>

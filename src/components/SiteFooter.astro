@@ -3,6 +3,7 @@
 // Design system, Email, LinkedIn, GitHub, X and llms.txt on the right. Styles: ds.css (.foot).
 import { cta, designLink, llmsLink, writingLink, footerId } from '../data/copy';
 import { isExternal } from '../lib/isExternal';
+import { track } from '../lib/track';
 
 const links = [writingLink, designLink, cta.email, cta.linkedin, cta.github, cta.x, llmsLink];
 ---
@@ -15,6 +16,7 @@ const links = [writingLink, designLink, cta.email, cta.linkedin, cta.github, cta
         links.map((l) => (
           <a
             href={l.href}
+            {...track(l.href, 'footer')}
             target={isExternal(l.href) ? '_blank' : undefined}
             rel={isExternal(l.href) ? 'noopener noreferrer' : undefined}
           >

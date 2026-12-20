@@ -10,6 +10,7 @@
 // Copy: pipelineHome (scene, trace, stations, audit) and home in src/data/copy.ts. Counts per audit group come
 // from src/data/fig0-cells.ts and are checked against pipelineHome.totals at build time.
 import { pipelineHome as P, home, cta } from '../../data/copy';
+import { track } from '../../lib/track';
 import { groups, total, failed as failedTotal } from '../../data/fig0-cells';
 
 const fill = (t: string, v: Record<string, string | number>) => t.replace(/\{(\w+)\}/g, (_, k) => String(v[k] ?? ''));
@@ -47,8 +48,8 @@ const data = { audit, totals: T, stations: P.stations, scene: sc, trace: P.trace
       <p class="hsub">{home.v4.lede}</p>
     </div>
     <div class="ctas">
-      <a class="btn" href={cta.bookACall.href} target="_blank" rel="noopener"><span class="mi">{cta.bookACall.label}</span><span class="ar" aria-hidden="true">→</span></a>
-      <a class="tl" href={cta.email.href}>{home.v4.emailLink}</a>
+      <a class="btn" href={cta.bookACall.href} target="_blank" rel="noopener" {...track(cta.bookACall.href, 'home')}><span class="mi">{cta.bookACall.label}</span><span class="ar" aria-hidden="true">→</span></a>
+      <a class="tl" href={cta.email.href} {...track(cta.email.href, 'home')}>{home.v4.emailLink}</a>
       <span class="lab">{cta.bookACallNote}</span>
     </div>
   </div>

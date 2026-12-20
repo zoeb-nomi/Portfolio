@@ -2,6 +2,7 @@
 // Site header (The Pipeline, design/README.md §6): brand, the four nav items, the
 // theme toggle and an Email action, on a sticky glass bar. Phones drop Home (the brand
 // links home) and Email (it is in the footer). Styles live in src/styles/ds.css (.site).
+import { track } from '../lib/track';
 import { site, nav, isNavCurrent, cta, headerUi } from '../data/copy';
 
 interface Props {
@@ -33,6 +34,6 @@ const pageKey = (href: string) => (href === '/' ? 'home' : href.replace(/\//g, '
       <svg class="sun" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="8" cy="8" r="3"></circle><path d="M8 1v2M8 13v2M1 8h2M13 8h2M3 3l1.4 1.4M11.6 11.6L13 13M3 13l1.4-1.4M11.6 4.4L13 3"></path></svg>
       <svg class="moon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M13.5 9.5A5.5 5.5 0 0 1 6.5 2.5a5.5 5.5 0 1 0 7 7z"></path></svg>
     </button>
-    <a class="hcta" href={cta.email.href}>{headerUi.email}</a>
+    <a class="hcta" href={cta.email.href} {...track(cta.email.href, 'header')}>{headerUi.email}</a>
   </div>
 </header>

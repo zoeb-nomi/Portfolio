@@ -168,3 +168,30 @@ Both the Function and the prebuild script share one parser: `functions/_lib/pars
 **Known risk**: this endpoint is public but **undocumented and unversioned**: GitHub can change the contribution-calendar markup at any time with no notice. If the parser starts throwing (both the Function's 503 rate and `npm test` failing are the signal), the fix is in `functions/_lib/parse-contributions.mjs`: re-capture `tests/fixtures/contributions.html` from a real page load and update the regexes to match the new shape.
 
 **Auth note**: the endpoint's contribution count differs by viewer: an authenticated request (e.g. viewing your own profile logged in) includes private contributions; this Function's anonymous, cookie-free fetch only ever sees public ones, and that's the number the graph shows. Don't be surprised if it's lower than what you see logged into github.com yourself.
+
+## Traffic tracing
+
+Two things let a visit be traced to the link that produced it: go-links for traffic arriving, and click events for what visitors then do.
+
+**Go-links.** A go-link is a short address on this site, `/go/<slug>`, that redirects (302) to a page with UTM values added: `utm_source`, `utm_medium`, `utm_campaign` and `utm_content` (always the slug). Put one in every link placed outside the site (LinkedIn posts, articles and comments, carousel PDFs, profiles, READMEs, DMs, email signature). The visit is then attributed even when the app strips the referrer or the visitor blocks the analytics script, because the redirect itself is a request that Cloudflare counts.
+
+To add one:
+
+1. Add an entry to `src/data/golinks.json`: `slug` (kebab-case), `target` (a site path such as `/crosssource/`, or an https URL on zoebnomi.com), `source`, `medium`, `campaign` (lower-case), `placement` (where it goes, in plain words), `placed_on` (a date, or `null` until it is placed; never guess), `status` (`planned`, `placed` or `retired`) and `note`.
+2. Run `npm run golinks`. It writes two lines per entry (`/go/<slug>` and `/go/<slug>/`) into `public/_redirects` between the `# go-links` markers, after the older rules. Never edit that block by hand.
+3. Commit both files. CI runs `npm run golinks -- --check`, which fails when the file is out of sync or an entry is invalid (unknown key, duplicate slug, slug not kebab-case, target off the site or carrying `utm_`, missing UTM field, bad date or status). `npm run links` checks every target exists.
+
+Keep retired entries in the register with status `retired` so old links keep working. Cloudflare Pages allows 2,000 static redirects; the check refuses a register that would come near it.
+
+**Click events** (Umami, `data-umami-event` attributes added by `src/lib/track.ts`; nothing changes visually):
+
+| event | what was clicked |
+|---|---|
+| `cta-email` | any `mailto:` link |
+| `cta-book-call` | the Google Calendar booking link |
+| `profile-linkedin`, `profile-github`, `profile-x` | the LinkedIn, GitHub and X profile links |
+| `outbound-repo` | a link to one of Zoeb's repositories or packages on a case-study or build page; property `repo` is the repository or package name |
+
+Each event also has a `location` property: `header`, `footer`, `cta-slab`, `case-study-code`, `builds-ledger`, `about`, `home` or `builds`. No event carries personal data. The game, audio and bus-stop events (`game-*`, audio, `outbound-click`, `watch-click`) are separate and unchanged.
+
+**Where the counts are read.** Requests per go-link: Cloudflare analytics, filtered by path `/go/<slug>` (a count that does not depend on the visitor's browser). What visitors did after landing: Umami, by UTM source, medium, campaign and content (the slug), and by the events above.

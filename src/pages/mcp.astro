@@ -16,6 +16,7 @@ import CsList from '../components/CsList.astro';
 import CsLinks from '../components/CsLinks.astro';
 import CsContact from '../components/CsContact.astro';
 import CsParts from '../components/CsParts.astro';
+import { track } from '../lib/track';
 import { meta, mcpPage as M, mcpJsonLd, pipelineCaseStudies as P } from '../data/copy';
 import { jsonLdString } from '../lib/jsonLdString';
 import { rich } from '../lib/caseStudy';
@@ -34,7 +35,7 @@ const ext = { target: '_blank', rel: 'noopener noreferrer' };
   <CsHead kick={M.kick} h1={M.h1} find={rich(M.find, M.findMarks)} stats={M.stats} hud={M.hud}>
     <div class="ctas mc-ctas">
       <a class="btn" href={M.ctaConnect.href}><span class="mi">{M.ctaConnect.label}</span><span class="ar" aria-hidden="true">{P.shared.arrow}</span></a>
-      <a class="tl" href={M.ctaRepo.href} {...ext}>{M.ctaRepo.label} <span aria-hidden="true">{P.shared.ext}</span></a>
+      <a class="tl" href={M.ctaRepo.href} {...track(M.ctaRepo.href, 'case-study-code', true)} {...ext}>{M.ctaRepo.label} <span aria-hidden="true">{P.shared.ext}</span></a>
     </div>
     <div class="mc-snip mc-end">
       <pre tabindex="0" aria-label={M.endpointLabel}><code>{M.url}</code></pre>
@@ -165,7 +166,7 @@ const ext = { target: '_blank', rel: 'noopener noreferrer' };
               </button>
             )}
           </div>
-          {c.link && <a class="tl mc-link" href={c.link.href} {...ext}>{c.link.label} <span aria-hidden="true">{P.shared.ext}</span></a>}
+          {c.link && <a class="tl mc-link" href={c.link.href} {...track(c.link.href, 'case-study-code', true)} {...ext}>{c.link.label} <span aria-hidden="true">{P.shared.ext}</span></a>}
         </li>
       ))}
     </ul>

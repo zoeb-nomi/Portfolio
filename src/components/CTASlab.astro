@@ -31,9 +31,9 @@ const buttonNote =
     <p class="kick">{kicker}</p>
     <h2 class="h2">{body}</h2>
     <div class="ctas cta-row">
-      <Button href={buttonHref} variant="primary">{buttonLabel}</Button>
-      {secondaryLabel && secondaryHref && <Button href={secondaryHref} variant="link">{secondaryLabel}</Button>}
-      {links.map((l) => <Button href={l.href} variant="link">{l.label}</Button>)}
+      <Button href={buttonHref} variant="primary" location="cta-slab">{buttonLabel}</Button>
+      {secondaryLabel && secondaryHref && <Button href={secondaryHref} variant="link" location="cta-slab">{secondaryLabel}</Button>}
+      {links.map((l) => <Button href={l.href} variant="link" location="cta-slab">{l.label}</Button>)}
     </div>
     {buttonNote && <p class="lab cta-note">{buttonNote}</p>}
   </div>

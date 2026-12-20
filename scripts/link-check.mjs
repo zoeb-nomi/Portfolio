@@ -77,7 +77,9 @@ let redirectN = 0;
 if (existsSync(redirectsFile)) {
   for (const line of readFileSync(redirectsFile, 'utf8').split('\n')) {
     if (!line.trim() || line.startsWith('#')) continue;
-    const [, to] = line.trim().split(/\s+/);
+    let [, to] = line.trim().split(/\s+/);
+    // go-links may point at a full zoebnomi.com URL: check it as a site path.
+    to = to.replace(/^https:\/\/(www\.)?zoebnomi\.com(?=\/)/, '');
     redirectN++;
     checkInternal(redirectsFile, to);
   }

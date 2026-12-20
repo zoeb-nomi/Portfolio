@@ -21,6 +21,7 @@ import CsList from '../components/CsList.astro';
 import CsLinks from '../components/CsLinks.astro';
 import CsContact from '../components/CsContact.astro';
 import CsParts from '../components/CsParts.astro';
+import { track } from '../lib/track';
 import { meta, nothingErroredPage as N, nothingErroredJsonLd, pipelineCaseStudies as P } from '../data/copy';
 import { jsonLdString } from '../lib/jsonLdString';
 import { rich } from '../lib/caseStudy';
@@ -40,7 +41,7 @@ const shot = (src: string, type: string) => `${src}-640.${type} 640w, ${src}-124
     </div>
     <div slot="cta" class="ctas ne-ctas">
       <a class="btn" href={N.ctaPlay.href} {...ext}><span class="mi">{N.ctaPlay.label}</span><span class="ar" aria-hidden="true">{P.shared.ext}</span></a>
-      <a class="tl" href={N.ctaRepo.href} {...ext}>{N.ctaRepo.label} <span aria-hidden="true">{P.shared.ext}</span></a>
+      <a class="tl" href={N.ctaRepo.href} {...track(N.ctaRepo.href, 'case-study-code', true)} {...ext}>{N.ctaRepo.label} <span aria-hidden="true">{P.shared.ext}</span></a>
     </div>
   </CsHead>
 

@@ -1,5 +1,6 @@
 ---
 // The closing contact block every page ends with.
+import { track } from '../lib/track';
 import { home, cta, pipelineCaseStudies as P } from '../data/copy';
 
 const links = [cta.bookACall, cta.linkedin, cta.github, cta.x];
@@ -10,8 +11,8 @@ const links = [cta.bookACall, cta.linkedin, cta.github, cta.x];
     <p class="kick">{P.shared.contactKick}</p>
     <h2 class="h2">{home.ctaSlabBody}</h2>
     <div class="ctas cs-ctas">
-      <a class="btn" href={cta.email.href}><span class="mi">{P.shared.emailMe}</span><span class="ar" aria-hidden="true">{P.shared.arrow}</span></a>
-      {links.map((l) => <a class="tl" href={l.href} target="_blank" rel="noopener noreferrer">{l.label}</a>)}
+      <a class="btn" href={cta.email.href} {...track(cta.email.href, 'cta-slab')}><span class="mi">{P.shared.emailMe}</span><span class="ar" aria-hidden="true">{P.shared.arrow}</span></a>
+      {links.map((l) => <a class="tl" href={l.href} target="_blank" rel="noopener noreferrer" {...track(l.href, 'cta-slab')}>{l.label}</a>)}
     </div>
   </div>
 </section>
