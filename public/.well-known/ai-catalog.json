@@ -1,0 +1,20 @@
+{
+  "specVersion": "0.9",
+  "host": {
+    "displayName": "Zoeb Nomi",
+    "identifier": "did:web:www.zoebnomi.com"
+  },
+  "entries": [
+    {
+      "identifier": "urn:air:www.zoebnomi.com:zoebnomi:mcp",
+      "displayName": "zoebnomi MCP server",
+      "type": "application/mcp-server-card+json",
+      "url": "https://www.zoebnomi.com/mcp/server-card.json",
+      "representativeQueries": [
+        "check whether these citations support the answer",
+        "verify a claim about Zoeb Nomi",
+        "map this job description to Zoeb Nomi's public work"
+      ]
+    }
+  ]
+}
