@@ -24,3 +24,18 @@ https://zoebnomi.pages.dev/*
   X-Robots-Tag: noindex
 https://:branch.zoebnomi.pages.dev/*
   X-Robots-Tag: noindex
+# Agent discovery (16 to 21 Dec 2026, Cloudflare Agent Readiness): the homepage points agents to the API catalog,
+# the AI catalog (which lists the MCP server card) and llms.txt; each discovery file is served with its media type.
+/
+  Link: </.well-known/api-catalog>; rel="api-catalog", </.well-known/ai-catalog.json>; rel="ai-catalog", </llms.txt>; rel="describedby"; type="text/plain"
+/.well-known/api-catalog
+  Content-Type: application/linkset+json
+  Access-Control-Allow-Origin: *
+/.well-known/ai-catalog.json
+  Content-Type: application/ai-catalog+json
+  Access-Control-Allow-Origin: *
+  Cache-Control: public, max-age=3600
+/mcp/server-card.json
+  Content-Type: application/mcp-server-card+json
+  Access-Control-Allow-Origin: *
+  Cache-Control: public, max-age=3600

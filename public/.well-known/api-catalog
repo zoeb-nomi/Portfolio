@@ -1,0 +1,19 @@
+{
+  "linkset": [
+    {
+      "anchor": "https://mcp.zoebnomi.com/mcp",
+      "service-doc": [
+        {
+          "href": "https://www.zoebnomi.com/mcp/",
+          "type": "text/html"
+        }
+      ],
+      "status": [
+        {
+          "href": "https://mcp.zoebnomi.com/health",
+          "type": "application/json"
+        }
+      ]
+    }
+  ]
+}
