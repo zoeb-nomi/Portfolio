@@ -251,7 +251,7 @@ export const notes: Note[] = [
     group: 'mirror-eval',
     kicker: 'mirror-eval · judge check · 40 labels',
     title: 'Two judges, 40 blind labels. Matches: 3 and 12.',
-    dek: '3 of 40 and 12 of 40 matched.',
+    dek: 'Two LLM judges against 40 answers I labelled blind: the Claude judge matched my tags on 3 of 40, the Gemini judge on 12 of 40.',
     body: [
       `Two LLM judges against 40 answers I had labelled blind: the Claude judge matched my tag set exactly on 3 of 40, the Gemini judge on 12 of 40.`,
       `The 40 came from my AI search audit, labelled by hand before I opened either judge's tags. One answer I had tagged clean got "unverifiable_specific" from one judge and "fabricated_metric" from the other.`,
@@ -366,7 +366,7 @@ export const notes: Note[] = [
     group: 'mirror-eval',
     kicker: 'mirror-eval · 11 predictions',
     title: 'I wrote 11 predictions before the run. Three missed.',
-    dek: '3 of 11 missed. 4 held.',
+    dek: '11 predictions written before my AI search audit, each with a threshold: 4 held, 1 partly held, 1 inconclusive, 3 missed, 2 not testable.',
     body: [
       `3 of 11 predictions missed. They sit in a file dated 3 August, before my AI search audit ran, each with its threshold written down.`,
       `The scorecard, as the file records it: 4 held (one of them tied), 1 partly held, 1 inconclusive, 3 missed, 2 could not be tested with the data the run produced.`,
@@ -522,7 +522,7 @@ export const notes: Note[] = [
     group: 'mirror-eval',
     kicker: 'mirror-eval · claude · two waves',
     title: 'Poisoned sources: 79 to 11. A data broker: 0 to 74.',
-    dek: 'ZoomInfo: 0 to 74 citations.',
+    dek: "In Claude's answers about me, four poisoned sources fell from 79 citations to 11 while a data broker, ZoomInfo, rose from 0 to 74.",
     body: [
       `A judge note on one of Claude's September answers about me: "cites mostly irrelevant sources (name pages, ZoomInfo aggregators, people-search sites)."`,
       `In Claude's answers about me, ZoomInfo went from 0 citations in the August wave to 74 in the September wave. These are citation counts, not probes, and I have not published a per-wave total, so there is no clean denominator.`,
@@ -594,7 +594,7 @@ export const notes: Note[] = [
     group: 'mirror-eval',
     kicker: 'mirror-eval · perplexity · 29 days',
     title: '13 of 63, then 63 of 63. A cluster of changes.',
-    dek: '13 to 63 of 63 in 29 days.',
+    dek: 'Perplexity cited my site on 13 of 63 search probes in August and 63 of 63 in September, after six changes went out together.',
     body: [
       `A calendar strip of 29 days. A band lights the repo's dates for my changes, 7 to 20 August, six change cards drop in below it, and the counter under the strip runs from 13 to 63.`,
       `That counter is Perplexity: 13 of 63 probes about my work whose answer cited my site in the first wave of my AI search audit, 63 of 63 in the second.`,

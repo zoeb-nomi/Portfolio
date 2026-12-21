@@ -123,14 +123,15 @@ export const meta = {
       'AI product manager at Instead, Bengaluru. I ship multi-step AI workflows with evals, traces and guardrails built in. Builds: TradeFrame and six eval harnesses.',
   },
   builds: {
-    title: 'Builds · Zoeb Nomi',
+    title:
+      'Builds: AI systems, eval harnesses and an MCP server · Zoeb Nomi',
     description:
       'Every public build: what it does, how it is guarded, what it was measured against, and when it shipped against the date I set.',
   },
   crosssource: {
     title: 'CrossSource: RAG citation evaluation · Zoeb Nomi',
     description:
-      'Open legal-RAG citation benchmark. v0.3: 150 items over 45 public US court opinions, full provenance, two blind model raters. v0.1 (n = 25): precision 0.981→0.994.',
+      'Open legal-RAG citation benchmark. v0.3: 150 items over 45 public US court opinions, full provenance. v0.1 (n = 25): precision 0.981→0.994.',
   },
   writingJudgeBug: {
     title: "The judge caught a bug I didn't · Zoeb Nomi",
@@ -138,13 +139,14 @@ export const meta = {
       'A blind human check agreed 15/15 with an LLM judge and still caught a harness bug the judge could not see. From CrossSource, an open RAG evaluation harness.',
   },
   writingIndex: {
-    title: 'Writing · Zoeb Nomi',
+    title:
+      'Writing: essays and notes on checking AI systems · Zoeb Nomi',
     description: 'Essays on building and checking AI systems, each with its data and code.',
   },
   mirrorEval: {
     title: 'mirror-eval: what AI search says about a person · Zoeb Nomi',
     description:
-      'Three waves of what four AI search engines say about a person, the latest on 14 and 15 Dec 2026: Claude cited my GitHub in 15 of 21 answers and my site in 0, because its search index held 1 page of the site. Waves 1 and 2: Perplexity 13 → 63 of 63 probes, Claude 0 → 0.',
+      'Three waves of what four AI search engines say about a person. Wave 3, Dec 2026: Claude cited my site in 0 of 21 answers; its search index held 1 page of it.',
   },
   writingReflection: {
     title: 'I pointed an eval harness at my own reflection · Zoeb Nomi',
@@ -179,7 +181,7 @@ export const meta = {
   writingThreeWaves: {
     title: 'Three waves of asking AI engines about me · Zoeb Nomi',
     description:
-      'Reachable, found, right, convincing: three waves of asking ChatGPT, Claude, Perplexity and Gemini about me, one counted finding per stage, and what wave 4 will test.',
+      'Reachable, found, right, convincing: three waves of asking ChatGPT, Claude, Perplexity and Gemini about me, one counted finding per stage.',
   },
   designComponents: {
     title: 'The components · Zoeb Nomi',
@@ -202,7 +204,7 @@ export const meta = {
   mcp: {
     title: 'zoebnomi-mcp: a citation check any agent can call · Zoeb Nomi',
     description:
-      "An MCP server with three read-only tools. On CrossSource v0.3's held-out split it caught 10 of 10 wrong-document citations with no model call. Endpoint, examples, eval.",
+      "An MCP server with three read-only tools. On CrossSource v0.3's held-out split it caught 10 of 10 wrong-document citations with no model call.",
   },
   orderInTheCourt: {
     title: 'Order in the Court: a five-minute game about an AI that passes every check · Zoeb Nomi',
