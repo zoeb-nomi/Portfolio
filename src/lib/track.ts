@@ -27,8 +27,8 @@ export function repoName(href: string): string | null {
   }
   if (u.hostname.endsWith('npmjs.com')) return parts[0] === 'package' && parts[1] ? parts[1] : null;
   if (u.hostname === 'pypi.org') return parts[0] === 'project' && parts[1] ? parts[1] : null;
-  // huggingface.co/zoeb-nomi/<name> or /datasets/zoeb-nomi/<name>
-  const i = parts.indexOf('zoeb-nomi');
+  // huggingface.co/zoeb-nomi-hf/<name> or /datasets/zoeb-nomi-hf/<name>
+  const i = parts.indexOf('zoeb-nomi-hf');
   return i >= 0 && parts[i + 1] ? parts[i + 1] : null;
 }
 
