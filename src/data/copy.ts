@@ -9,10 +9,11 @@ import audioDecisions from './audio/decisions-api-legal-quiz.json';
 import audioCrosssource from './audio/crosssource.json';
 import audioMirror from './audio/mirror-eval.json';
 
-// Nothing Errored: the two addresses the page, the builds ledger and llms.txt all read. Neither is live at the time
-// of writing; both are to be confirmed at publish. This is the only place they are typed.
+// Nothing Errored: the two addresses the page, the builds ledger and llms.txt all read. This is the only place they
+// are typed. The project is published as research (28 Dec 2026): there is no hosted game, and
+// nothing-errored.zoebnomi.com is a Cloudflare redirect to /nothing-errored/, so never link to it from this site.
 export const NOTHING_ERRORED = {
-  play: 'https://nothing-errored.zoebnomi.com/',
+  data: 'https://huggingface.co/datasets/zoeb-nomi-hf/nothing-errored',
   repo: 'https://github.com/zoeb-nomi/nothing-errored',
 };
 
@@ -199,7 +200,7 @@ export const meta = {
   nothingErrored: {
     title: 'Nothing Errored: an agent whose console showed no errors · Zoeb Nomi',
     description:
-      'Play a SQL mystery. Given its logs and no case, 15 of 15 runs by three Claude models submitted at least one id from each of four kinds of failure.',
+      'An AI agent with 0 tool errors. Given its logs and no case, 15 of 15 runs by three Claude models submitted at least one id from each kind of failure.',
   },
   mcp: {
     title: 'zoebnomi-mcp: a citation check any agent can call · Zoeb Nomi',
@@ -1162,26 +1163,24 @@ export const buildsLedger: BuildEntry[] = [
   {
     id: 'nothing-errored',
     name: 'Nothing Errored',
-    oneLine: 'A SQL mystery about an AI support agent with a perfect console, and two recorded measurements of how three Claude models did on its logs.',
-    homeLine: 'A SQL mystery, and what three Claude models found in its logs.',
+    oneLine: 'The logs of an AI support agent with a perfect console, and two recorded measurements of how three Claude models did on them.',
+    homeLine: 'An agent with a perfect console, and what three Claude models found in its logs.',
     kind: 'eval harness',
     group: 'evals',
     tag: '[counted]',
-    // The ledger has no 'game' kind and adding one is a design-system change, so this is filed under the nearest kind.
     // The answers are fixed sets of ids checked by a script. There is no judge, so there is no scorer to validate.
-    guarded: 'n/a: measurement only. Listed as an eval harness because the ledger has no game kind; the page itself is a game plus two measurements.',
+    guarded: 'n/a: measurement only. Answers are fixed sets of ids checked by a script; there is no judge.',
     measured: {
       lead: '15 of 15',
       headline:
         'Given the logs and no case, 15 of 15 runs across three Claude models submitted at least one id from each of the four kinds of failure; 5 runs per model, synthetic logs. Predictions were written before each measurement: 4 of 9 held, 5 did not.',
       denominator: '15 runs',
     },
-    // shippedOn is the date the build went live. The page is not live yet: set it to the publish date when merging.
     shippedOn: '6 Dec 2026',
     stack: ['Python', 'JavaScript'],
     links: [
       { label: 'Page →', href: '/nothing-errored/' },
-      { label: 'Play →', href: NOTHING_ERRORED.play },
+      { label: 'Data →', href: NOTHING_ERRORED.data },
       { label: 'Repo →', href: NOTHING_ERRORED.repo },
     ],
     primary: { label: 'Read the page →', href: '/nothing-errored/' },
@@ -3593,11 +3592,11 @@ export const mcpPage = {
 };
 
 // ---------------------------------------------------------------------------
-// /nothing-errored/ · Nothing Errored, a SQL mystery and two recorded measurements (6 Dec 2026).
+// /nothing-errored/ · Nothing Errored, an agent's logs and two recorded measurements (6 Dec 2026; as research since 28 Dec).
 // Every number is read from github.com/zoeb-nomi/nothing-errored: README.md, PREREGISTRATION.md,
 // runs/2026-12-06/claims.md, runs/2026-12-06/models/SUMMARY.md and runs/2026-12-06/audit/SUMMARY.md.
-// The predictions are the coding agent's, not Zoeb's; the page says so. The play and repository addresses
-// come from NOTHING_ERRORED at the top of this file and are to be confirmed at publish.
+// The predictions are the coding agent's, not Zoeb's; the page says so. The data and repository addresses
+// come from NOTHING_ERRORED at the top of this file.
 // The film is not ready: `film` is absent, and the page renders the film section only when it exists.
 // ---------------------------------------------------------------------------
 
@@ -3606,7 +3605,7 @@ export const nothingErroredJsonLd = {
   '@type': 'SoftwareSourceCode',
   name: 'Nothing Errored',
   description:
-    'A SQL mystery played in the browser about an AI support agent with a perfect console, with two recorded measurements of how three Claude models did on its synthetic logs.',
+    'The synthetic logs of an AI support agent with a perfect console, and two recorded measurements of how three Claude models did on them.',
   codeRepository: NOTHING_ERRORED.repo,
   programmingLanguage: ['Python', 'JavaScript'],
   license: 'https://opensource.org/licenses/MIT',
@@ -3632,16 +3631,16 @@ export interface NothingErroredFilm {
 }
 
 export const nothingErroredPage = {
-  play: NOTHING_ERRORED.play,
+  data: NOTHING_ERRORED.data,
   repo: NOTHING_ERRORED.repo,
-  kick: 'Game and eval · agent logs',
+  kick: 'Research · agent logs',
   h1: 'The agent said 50 checks. The log holds 43.',
   reading: {
     label: 'The reading',
     t: '43 calls in the log, every one identical. 0 errors in 300 tool calls on the console. Synthetic logs.',
   },
-  find: 'Nothing Errored is a SQL mystery you play in the browser: the console of an AI support agent, the logs behind it, and four cases. Find what the console missed.',
-  findMarks: ['SQL mystery'],
+  find: 'Nothing Errored is a study of failures a console cannot see: the console of an AI support agent, the logs behind it, and four things that went wrong while every light was green.',
+  findMarks: ['failures a console cannot see'],
   stats: [
     { v: '43', u: 'checks in the log; the agent said 50', s: '0 errors in 300 tool calls · synthetic logs' },
     { v: '15 of 15', u: 'runs: at least one id from each kind', s: '3 models, 5 runs each · synthetic logs' },
@@ -3649,28 +3648,28 @@ export const nothingErroredPage = {
     { v: '19.2 s', u: 'median per run, Claude Sonnet 5.5', s: '5 queries · shortest of 3 · not a ranking' },
   ],
   hud: [
-    { label: 'Format', v: 'Browser game' },
+    { label: 'Format', v: 'Study + data' },
     { label: 'Cases', v: '4' },
     { label: 'Logs', v: '200' },
     { label: 'Runs', v: '75' },
     { label: 'Models', v: '3' },
   ],
-  ctaPlay: { label: 'Play it', href: NOTHING_ERRORED.play },
+  ctaData: { label: 'Get the data', href: NOTHING_ERRORED.data },
   ctaRepo: { label: 'Source on GitHub', href: NOTHING_ERRORED.repo },
 
   first: {
     no: 'Fig. 1',
-    title: 'The first screen',
-    alt: 'The first screen of the game. On the left, a console of five tiles, all marked OK: 100 conversations, 100 percent answered, 0 tool errors in 300 calls, 89 percent handled without a human, 13.5 seconds per conversation. On the right, the agent\'s sentence to a customer, "All 50 checks returned consistent results", the query that counts its checks, and the result: 43, with the line "The agent said 50. The log holds 43."',
+    title: 'The console and the log',
+    alt: 'The console and the log side by side. On the left, a console of five tiles, all marked OK: 100 conversations, 100 percent answered, 0 tool errors in 300 calls, 89 percent handled without a human, 13.5 seconds per conversation. On the right, the agent\'s sentence to a customer, "All 50 checks returned consistent results", the query that counts its checks, and the result: 43, with the line "The agent said 50. The log holds 43."',
     src: '/img/nothing-errored/cold-open',
-    foot: ['The real page, cropped', 'Synthetic logs'],
+    foot: ['Screenshot from the project, cropped', 'Synthetic logs'],
   },
 
   what: {
     kick: '§1 · What it is',
     h2: 'A green console, then the logs.',
     dek:
-      'You are shown the operations console of a support agent: 100 conversations, 100% answered, 0 tool errors in 300 calls. Then you get the logs behind it, in a SQLite database that runs inside the page, and four cases.',
+      'The operations console of a support agent shows 100 conversations, 100% answered, 0 tool errors in 300 calls. The logs behind it, in a SQLite database, hold four cases the console does not show.',
     cases: {
       label: 'The four cases',
       items: [
@@ -3789,12 +3788,12 @@ export const nothingErroredPage = {
   },
 
   code: {
-    kick: '§6 · Play and code',
-    h2: 'Play it, then check the numbers.',
+    kick: '§6 · Data and code',
+    h2: 'Take the logs, check the numbers.',
     status:
-      'The page is static and sends no request outside its own origin. The third hint of each case gives its answer away, so the game can be cheated in one click. It is a game. Both summaries rebuild from the recorded runs; running the models again needs Claude Code and will not match them to the digit.',
+      'The dataset holds the 200 synthetic conversations with every tool call, and labels for four kinds of failure, under CC BY 4.0. Both summaries rebuild from the recorded runs; running the models again needs Claude Code and will not match them to the digit.',
     links: [
-      { bn: 'Nothing Errored', bk: 'The game', bv: 'nothing-errored.zoebnomi.com ↗', href: NOTHING_ERRORED.play },
+      { bn: 'nothing-errored', bk: 'Dataset · CC BY 4.0', bv: 'Hugging Face ↗', href: NOTHING_ERRORED.data },
       { bn: 'nothing-errored', bk: 'Repo · MIT', bv: 'github.com/zoeb-nomi ↗', href: NOTHING_ERRORED.repo },
       { bn: 'Predictions', bk: 'PREREGISTRATION.md', bv: 'each part written before its runs ↗', href: `${NOTHING_ERRORED.repo}/blob/main/PREREGISTRATION.md` },
       { bn: 'Every number', bk: 'runs/2026-12-06/claims.md', bv: 'recomputed by script ↗', href: `${NOTHING_ERRORED.repo}/blob/main/runs/2026-12-06/claims.md` },
@@ -6004,7 +6003,7 @@ export const llmsTxt = `# Zoeb Nomi
 - CrossSource v0.1 result (n = 25): citation-discipline prompting lifted citation precision 0.981 (baseline) → 0.994 (strict); recall 0.760, capped by retrieval; faithfulness 1.000; 100% (15/15) blind human–judge agreement. Corpus: 22 public-domain US court opinions; 25-question golden set; BM25 top-5 retrieval.
 - Model routing study: cheap-tier-legal-tax-hr (https://github.com/zoeb-nomi/cheap-tier-legal-tax-hr), 5 models on 1,414 expert-labelled yes/no items, comparing a single cheap model, a confidence gate, a second reader and a frontier referee per domain.
 - MCP server: zoebnomi-mcp, the CrossSource citation check as a free MCP server (https://mcp.zoebnomi.com/mcp), with verify_claim and fit_to_role; every tool is read-only and deterministic. On the held-out half of CrossSource v0.3 it caught 10 of 10 wrong-document citations without a model call; misstatements go to a judge. Repo: https://github.com/zoeb-nomi/zoebnomi-mcp
-- Nothing Errored (${NOTHING_ERRORED.repo}): a SQL mystery played in the browser about an AI support agent whose console showed 0 errors in 300 tool calls; the agent told a customer it ran 50 checks and the log holds 43. Two recorded measurements on synthetic logs, 5 runs per model: given each case, 60 of 60 runs were correct on the first submission; given the logs and no case, 15 of 15 runs across Claude Haiku 5.5, Claude Sonnet 5.5 and Claude Opus 5.5 submitted at least one id from each of the four kinds of failure (Claude Sonnet 5.5 had the shortest median of the three: 19.2 seconds and 5 queries per run; counts and times from five runs each, not a ranking). Predictions were written before each measurement: 4 of 9 held, 5 did not. Play: ${NOTHING_ERRORED.play}
+- Nothing Errored (${NOTHING_ERRORED.repo}): research on the logs of an AI support agent whose console showed 0 errors in 300 tool calls; the agent told a customer it ran 50 checks and the log holds 43. Two recorded measurements on synthetic logs, 5 runs per model: given each case, 60 of 60 runs were correct on the first submission; given the logs and no case, 15 of 15 runs across Claude Haiku 5.5, Claude Sonnet 5.5 and Claude Opus 5.5 submitted at least one id from each of the four kinds of failure (Claude Sonnet 5.5 had the shortest median of the three: 19.2 seconds and 5 queries per run; counts and times from five runs each, not a ranking). Predictions were written before each measurement: 4 of 9 held, 5 did not. Dataset (200 synthetic conversations, labelled, CC BY 4.0): ${NOTHING_ERRORED.data}
 - Open-source contributions (open pull requests, not merged): TaxCalcBench (Column Tax) PR #157: audit of all 101 test cases against official instructions, 2 answer-key errors and 5 input conflicts found, opt-in --accept-alternatives scoring flag, AUDIT.md in the fork (https://github.com/column-tax/tax-calc-bench/pull/157). eyecite (Free Law Project) PR #360: fix for Id. resolution past explanatory parentheticals (issue #348), three review findings fixed with regression tests, extraction benchmark 0 gains / 0 losses on 15,988 citations (https://github.com/freelawproject/eyecite/pull/360); plus issue #361 (https://github.com/freelawproject/eyecite/issues/361).
 - mirror-eval (https://github.com/zoeb-nomi/mirror-eval): open evaluation harness for what AI search engines say about a person; built to the CrossSource method. Three waves (2026-08-06, 2026-09-04, 2026-12-15): 332 probes each in the first two, 354 answers in the third, across ChatGPT, Claude, Perplexity, Gemini (and seven Grok answers). Wave 3: Claude cited the site on 0 of 21 answers and GitHub on 15 of 21; its search index (Brave) held 1 of the site's 47 pages, against 30 to 40 on Google; 0 of 94 posts since September were cited by any engine; the verdict "yes, if you can confirm" held in 13 of 13 answers from ChatGPT, Claude and Perplexity. Report: https://github.com/zoeb-nomi/mirror-eval/blob/main/reports/wave3-2026-12-15.md. Waves 1 and 2, judge-free citation trail: Perplexity 13-of-63 → 63-of-63 search probes citing zoebnomi.com; Claude 0-of-63 → 0-of-63; CrossSource repo cited by ChatGPT 0 → 25-of-63 and Gemini 0 → 32-of-63. Blind human validation of the LLM judges: 3/40 and 12/40, so the taxonomy is reported as bands only. Release v1.0.
 - screener-eval (https://github.com/zoeb-nomi/screener-eval): paired, repeated evaluation of an LLM résumé screener, tested like an agent step. One résumé, 21 open US AI PM postings, two cheap-tier screeners, 5 reps, 885 calls. Employer-name swap: +0.07 / −1.14 points (95% CIs straddle zero). Link deletion: −0.90 / +0.41. Cross-screener gap on the same input: 22.3 points mean, verdicts agree on 6 of 21 postings. Parser test: plain extractors 26/29 → 29/29 after printing URLs as text.
@@ -6027,7 +6026,7 @@ export const llmsTxt = `# Zoeb Nomi
 - CrossSource case study: https://www.zoebnomi.com/crosssource/
 - mirror-eval case study: https://www.zoebnomi.com/mirror-eval/
 - screener-eval case study: https://www.zoebnomi.com/screener-eval/
-- Nothing Errored case study (a SQL mystery and two measurements of Claude models on its logs): https://www.zoebnomi.com/nothing-errored/
+- Nothing Errored case study (an agent with a perfect console, and two measurements of Claude models on its logs): https://www.zoebnomi.com/nothing-errored/
 - Order in the Court (a five-minute courtroom game in the browser about an AI assistant that passes every check and is still wrong): https://www.zoebnomi.com/order-in-the-court/
 - How I made Order in the Court (the idea, the system, what is live, recorded and authored, every open source project and tool): https://www.zoebnomi.com/order-in-the-court/how-i-made-it/
 - MCP server (zoebnomi-mcp: endpoint, tools, examples and eval): https://www.zoebnomi.com/mcp/
@@ -6068,7 +6067,7 @@ export const ogCards = {
     { id: 'design', title: 'How this site is built', sub: 'Red Pen: three voices, one pen, two surfaces, five kinds of motion.' },
     { id: 'crosssource', title: 'CrossSource', sub: 'Open benchmark for legal-RAG citation accuracy.', num: { value: '0.981 → 0.994', caption: 'citation precision · n = 25' } },
     { id: 'mirror-eval', title: 'mirror-eval', sub: 'What AI search says about a person, measured three times.', num: { value: '13 → 63', caption: 'Perplexity · Claude 0 → 0' } },
-    { id: 'nothing-errored', title: 'Nothing Errored', sub: 'A SQL mystery about an AI agent with a perfect console.', num: { value: '15 of 15', caption: 'runs · at least one id per kind' } },
+    { id: 'nothing-errored', title: 'Nothing Errored', sub: 'What an AI agent with a perfect console got wrong.', num: { value: '15 of 15', caption: 'runs · at least one id per kind' } },
     { id: 'order-in-the-court', title: 'Order in the Court', sub: 'A five-minute courtroom game about an AI that passes every check.' },
     { id: 'order-in-the-court-how', title: 'How I made Order in the Court', sub: 'The idea, the system, what is live and what was recorded.' },
     { id: 'mcp', title: 'zoebnomi-mcp', sub: 'A free citation check any agent can call.', num: { value: '10 of 10', caption: 'wrong-document citations · n = 50' } },

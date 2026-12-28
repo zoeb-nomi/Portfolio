@@ -1,9 +1,9 @@
 ---
-// /nothing-errored/ (The Pipeline case study, 6 Dec 2026): a SQL mystery played in the browser and two recorded
-// measurements of how three Claude models did on its logs.
-// Order, following the project README: the contradiction (the one red line), what it is, Play, the readings and
+// /nothing-errored/ (The Pipeline case study, 6 Dec 2026): the logs of an agent with a perfect console and two
+// recorded measurements of how three Claude models did on them. Published as research; there is no hosted game.
+// Order, following the project README: the contradiction (the one red line), what it is, the data, the readings and
 // the spec strip → the real first screen → what it is (the four cases) → the film (only when the data has one)
-// → then the models (the twist) → the predictions → limits → method → play and code.
+// → then the models (the twist) → the predictions → limits → method → data and code.
 // Copy and every number: `nothingErroredPage` in src/data/copy.ts, read from the nothing-errored repository.
 // Shared case-study classes come from case-study.css; this page's own from nothing-errored.css.
 // Motion: the kit's reveals only. Narration anchors (data-narr) are in place; the audio is not recorded yet.
@@ -40,7 +40,7 @@ const shot = (src: string, type: string) => `${src}-640.${type} 640w, ${src}-124
       <CsCall label={N.reading.label} long narr="s0-reading">{N.reading.t}</CsCall>
     </div>
     <div slot="cta" class="ctas ne-ctas">
-      <a class="btn" href={N.ctaPlay.href} {...ext}><span class="mi">{N.ctaPlay.label}</span><span class="ar" aria-hidden="true">{P.shared.ext}</span></a>
+      <a class="btn" href={N.ctaData.href} {...track(N.ctaData.href, 'case-study-code', true)} {...ext}><span class="mi">{N.ctaData.label}</span><span class="ar" aria-hidden="true">{P.shared.ext}</span></a>
       <a class="tl" href={N.ctaRepo.href} {...track(N.ctaRepo.href, 'case-study-code', true)} {...ext}>{N.ctaRepo.label} <span aria-hidden="true">{P.shared.ext}</span></a>
     </div>
   </CsHead>
