@@ -31,7 +31,7 @@ Before that:
 - [Meet Zoeb Nomi: The Rabbit-Hole Explorer and CoreHR Maestro](https://medium.com/keka-product/meet-zoeb-nomi-the-rabbit-hole-explorer-and-corehr-maestro-a252fedbe113), Keka Product blog, January 2025.
 - [Multiplier × Veremark](https://usemultiplier.com/marketplace/partner/veremark), the background-screening partner page from the Value-Added Services work.
 - [Keka Background Verification module](https://www.youtube.com/watch?v=rPYfTCj181w), Keka's product video.
-- Open pull requests upstream, not yet merged: [TaxCalcBench #157](https://github.com/column-tax/tax-calc-bench/pull/157) (an audit of all 101 test cases against the official instructions: 2 answer-key errors and 5 input conflicts) and [eyecite #360](https://github.com/freelawproject/eyecite/pull/360) (a fix for Id. resolution past explanatory parentheticals, with regression tests).
+- Pull requests upstream, neither merged: [TaxCalcBench #157](https://github.com/column-tax/tax-calc-bench/pull/157) (an audit of all 101 test cases against the official instructions: 2 answer-key errors and 5 input conflicts), closed in November 2026, and [eyecite #360](https://github.com/freelawproject/eyecite/pull/360) (a fix for Id. resolution past explanatory parentheticals, with regression tests), open.
 
 [LinkedIn](https://www.linkedin.com/in/zoebnomi) · [zoebnomi.com](https://www.zoebnomi.com/?utm_source=github&utm_medium=readme&utm_campaign=portfolio) · [GitHub profile](https://github.com/zoeb-nomi)
 

@@ -108,7 +108,7 @@ const POSITIVES = [
   '10.5281/zenodo.23493797',
   '10.5281/zenodo.21969577',
 
-  // Upstream contributions — added 2026-10-23. Both open, not merged.
+  // Upstream contributions — added 2026-10-23. Neither merged; #157 closed 11 Nov 2026.
   'github.com/column-tax/tax-calc-bench/pull/157',
   'github.com/freelawproject/eyecite/pull/360',
   'github.com/freelawproject/eyecite/issues/361',

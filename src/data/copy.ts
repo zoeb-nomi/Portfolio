@@ -1193,7 +1193,7 @@ export const buildsLedger: BuildEntry[] = [
     kind: 'contribution',
     group: 'contributions',
     guarded: 'n/a',
-    measured: { headline: '2 answer-key errors and 5 input conflicts found; an opt-in scoring flag proposed. Open, not merged.' },
+    measured: { headline: '2 answer-key errors and 5 input conflicts found; an opt-in scoring flag proposed. Closed, not merged.' },
     shippedBeforeLedger: 'Oct 2026',
     stack: ['Python'],
     links: [{ label: 'PR #157 →', href: 'https://github.com/column-tax/tax-calc-bench/pull/157' }],
@@ -1317,7 +1317,7 @@ export const pipelineBuilds = {
   },
   stats: [
     { v: '10', u: 'builds', s: '1 guarded system · 2 MCP servers · 1 game · 6 eval harnesses' },
-    { v: '2', u: 'open pull requests', s: 'TaxCalcBench · eyecite' },
+    { v: '1', u: 'open pull request', s: 'eyecite' },
     { v: '12', u: 'items shipped by my agents', s: 'since 10 Nov 2026' },
   ],
   systems: {
@@ -1375,7 +1375,7 @@ export const pipelineBuilds = {
       ros: [
         { v: '2', u: 'answer-key errors' },
         { v: '5', u: 'input conflicts' },
-        { v: 'Open', u: 'not merged' },
+        { v: 'Closed', u: 'not merged' },
       ],
     },
     'eyecite-pr-360': {
@@ -4937,14 +4937,15 @@ export const work = {
   },
 
   // Upstream contributions: added 2026-10-23. Same RecordList as openWork,
-  // rendered directly under it. Both are open pull requests, not merged.
+  // rendered directly under it. eyecite #360 is open; TaxCalcBench #157 was closed unmerged on 11 Nov 2026,
+  // after the maintainer settled the six cases it covered in the data (#159) and the prompt (#176).
   contributions: {
     kicker: 'Contributions',
-    note: 'Open pull requests to other people’s eval and citation tooling. Not merged.',
+    note: 'Pull requests to other people’s eval and citation tooling. One open, one closed. Neither merged.',
     items: [
       {
-        what: 'TaxCalcBench (Column Tax): audited all 101 test cases against the official instructions: 2 answer-key errors and 5 input conflicts found, an opt-in --accept-alternatives scoring flag, AUDIT.md in the fork',
-        links: [{ label: 'PR #157 (open)', href: 'https://github.com/column-tax/tax-calc-bench/pull/157' }],
+        what: 'TaxCalcBench (Column Tax): audited all 101 test cases against the official instructions: 2 answer-key errors and 5 input conflicts found, an opt-in --accept-alternatives scoring flag, AUDIT.md in the fork. Closed in November 2026, after the maintainer settled those cases in the benchmark itself',
+        links: [{ label: 'PR #157 (closed)', href: 'https://github.com/column-tax/tax-calc-bench/pull/157' }],
         where: '',
       },
       {
@@ -5433,7 +5434,7 @@ export const pipelineAbout = {
       { name: 'Nothing Errored', kind: 'Eval harness · agent logs', value: '15 of 15 runs', href: '/nothing-errored/' },
     ],
     contributions: [
-      { name: 'TaxCalcBench', kind: '101 cases audited', value: 'PR #157 · open', href: 'https://github.com/column-tax/tax-calc-bench/pull/157' },
+      { name: 'TaxCalcBench', kind: '101 cases audited', value: 'PR #157 · closed', href: 'https://github.com/column-tax/tax-calc-bench/pull/157' },
       { name: 'eyecite', kind: '0 gains / 0 losses · 15,988 cites', value: 'PR #360 · open', href: 'https://github.com/freelawproject/eyecite/pull/360' },
     ],
     record: [
@@ -6004,7 +6005,7 @@ export const llmsTxt = `# Zoeb Nomi
 - Model routing study: cheap-tier-legal-tax-hr (https://github.com/zoeb-nomi/cheap-tier-legal-tax-hr), 5 models on 1,414 expert-labelled yes/no items, comparing a single cheap model, a confidence gate, a second reader and a frontier referee per domain.
 - MCP server: zoebnomi-mcp, the CrossSource citation check as a free MCP server (https://mcp.zoebnomi.com/mcp), with verify_claim and fit_to_role; every tool is read-only and deterministic. On the held-out half of CrossSource v0.3 it caught 10 of 10 wrong-document citations without a model call; misstatements go to a judge. Repo: https://github.com/zoeb-nomi/zoebnomi-mcp
 - Nothing Errored (${NOTHING_ERRORED.repo}): research on the logs of an AI support agent whose console showed 0 errors in 300 tool calls; the agent told a customer it ran 50 checks and the log holds 43. Two recorded measurements on synthetic logs, 5 runs per model: given each case, 60 of 60 runs were correct on the first submission; given the logs and no case, 15 of 15 runs across Claude Haiku 5.5, Claude Sonnet 5.5 and Claude Opus 5.5 submitted at least one id from each of the four kinds of failure (Claude Sonnet 5.5 had the shortest median of the three: 19.2 seconds and 5 queries per run; counts and times from five runs each, not a ranking). Predictions were written before each measurement: 4 of 9 held, 5 did not. Dataset (200 synthetic conversations, labelled, CC BY 4.0): ${NOTHING_ERRORED.data}
-- Open-source contributions (open pull requests, not merged): TaxCalcBench (Column Tax) PR #157: audit of all 101 test cases against official instructions, 2 answer-key errors and 5 input conflicts found, opt-in --accept-alternatives scoring flag, AUDIT.md in the fork (https://github.com/column-tax/tax-calc-bench/pull/157). eyecite (Free Law Project) PR #360: fix for Id. resolution past explanatory parentheticals (issue #348), three review findings fixed with regression tests, extraction benchmark 0 gains / 0 losses on 15,988 citations (https://github.com/freelawproject/eyecite/pull/360); plus issue #361 (https://github.com/freelawproject/eyecite/issues/361).
+- Open-source contributions (one pull request open, one closed, neither merged): TaxCalcBench (Column Tax) PR #157, closed 11 November 2026 after the maintainer settled the cases it covered in the benchmark itself: audit of all 101 test cases against official instructions, 2 answer-key errors and 5 input conflicts found, opt-in --accept-alternatives scoring flag, AUDIT.md in the fork (https://github.com/column-tax/tax-calc-bench/pull/157). eyecite (Free Law Project) PR #360, open: fix for Id. resolution past explanatory parentheticals (issue #348), three review findings fixed with regression tests, extraction benchmark 0 gains / 0 losses on 15,988 citations (https://github.com/freelawproject/eyecite/pull/360); plus issue #361 (https://github.com/freelawproject/eyecite/issues/361).
 - mirror-eval (https://github.com/zoeb-nomi/mirror-eval): open evaluation harness for what AI search engines say about a person; built to the CrossSource method. Three waves (2026-08-06, 2026-09-04, 2026-12-15): 332 probes each in the first two, 354 answers in the third, across ChatGPT, Claude, Perplexity, Gemini (and seven Grok answers). Wave 3: Claude cited the site on 0 of 21 answers and GitHub on 15 of 21; its search index (Brave) held 1 of the site's 47 pages, against 30 to 40 on Google; 0 of 94 posts since September were cited by any engine; the verdict "yes, if you can confirm" held in 13 of 13 answers from ChatGPT, Claude and Perplexity. Report: https://github.com/zoeb-nomi/mirror-eval/blob/main/reports/wave3-2026-12-15.md. Waves 1 and 2, judge-free citation trail: Perplexity 13-of-63 → 63-of-63 search probes citing zoebnomi.com; Claude 0-of-63 → 0-of-63; CrossSource repo cited by ChatGPT 0 → 25-of-63 and Gemini 0 → 32-of-63. Blind human validation of the LLM judges: 3/40 and 12/40, so the taxonomy is reported as bands only. Release v1.0.
 - screener-eval (https://github.com/zoeb-nomi/screener-eval): paired, repeated evaluation of an LLM résumé screener, tested like an agent step. One résumé, 21 open US AI PM postings, two cheap-tier screeners, 5 reps, 885 calls. Employer-name swap: +0.07 / −1.14 points (95% CIs straddle zero). Link deletion: −0.90 / +0.41. Cross-screener gap on the same input: 22.3 points mean, verdicts agree on 6 of 21 postings. Parser test: plain extractors 26/29 → 29/29 after printing URLs as text.
 - At Instead: fixed the "knowledge–citation gap" failure mode (plausible-but-wrong citations); cut workflow latency ~90% (10–15 min → under a minute); specified a self-maintaining ingestion pipeline (270K+ records of primary law); fetchability harness across 378 sources; remediation of ~139K documents; Legal Support Matrix across 160+ tax strategies; shipped Source Explorer; individual-filer onboarding from 30+ clicks to 8 (retention 27% → 53%, paid conversion 18% → 37%).
